@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.ipynb_checkpoints/
+data/
+results/checkpoints/
+results/figures/*.png
+logs/
+*.pt
+*.pth
+*.pkl
+*.log
