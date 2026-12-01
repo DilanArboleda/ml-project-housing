@@ -1,0 +1,100 @@
+{
+  "heuristic_vs_heuristic": [
+    {
+      "deal_rate": 0.632,
+      "buyer_reward": -0.02623918507949351,
+      "seller_reward": 0.006385996094051966,
+      "price_ratio": 0.8871997220270357,
+      "rounds": 7.992,
+      "withdraw_rate": 0.0,
+      "expired_rate": 0.368
+    }
+  ],
+  "rl_vs_rl": [
+    {
+      "deal_rate": 0.538,
+      "buyer_reward": -0.03706361200602616,
+      "seller_reward": -0.04516880445871431,
+      "price_ratio": 0.8584401284994684,
+      "rounds": 10.974,
+      "withdraw_rate": 0.144,
+      "expired_rate": 0.318
+    },
+    {
+      "deal_rate": 0.682,
+      "buyer_reward": -0.013339162512316979,
+      "seller_reward": -0.033363816328643624,
+      "price_ratio": 0.8443185168130608,
+      "rounds": 10.476,
+      "withdraw_rate": 0.12,
+      "expired_rate": 0.198
+    },
+    {
+      "deal_rate": 0.518,
+      "buyer_reward": -0.06427319489295893,
+      "seller_reward": -0.026683486954998288,
+      "price_ratio": 0.9014991790731115,
+      "rounds": 12.34,
+      "withdraw_rate": 0.128,
+      "expired_rate": 0.354
+    }
+  ],
+  "rl_buyer_vs_heuristic_seller": [
+    {
+      "deal_rate": 0.61,
+      "buyer_reward": -0.03863029238641767,
+      "seller_reward": -0.013267050596452777,
+      "price_ratio": 0.8835339846779584,
+      "rounds": 10.062,
+      "withdraw_rate": 0.0,
+      "expired_rate": 0.39
+    },
+    {
+      "deal_rate": 0.496,
+      "buyer_reward": -0.04971871811384129,
+      "seller_reward": -0.04004669922983038,
+      "price_ratio": 0.8693311728420342,
+      "rounds": 11.994,
+      "withdraw_rate": 0.0,
+      "expired_rate": 0.504
+    },
+    {
+      "deal_rate": 0.604,
+      "buyer_reward": -0.0357109093878827,
+      "seller_reward": -0.013091191210814703,
+      "price_ratio": 0.8843365012445203,
+      "rounds": 10.466,
+      "withdraw_rate": 0.0,
+      "expired_rate": 0.396
+    }
+  ],
+  "heuristic_buyer_vs_rl_seller": [
+    {
+      "deal_rate": 0.584,
+      "buyer_reward": -0.042630980648312555,
+      "seller_reward": -0.018146475088088705,
+      "price_ratio": 0.8879420822168176,
+      "rounds": 9.968,
+      "withdraw_rate": 0.138,
+      "expired_rate": 0.278
+    },
+    {
+      "deal_rate": 0.81,
+      "buyer_reward": 0.007900843670903965,
+      "seller_reward": 0.019053196664738224,
+      "price_ratio": 0.8737033216965217,
+      "rounds": 5.762,
+      "withdraw_rate": 0.054,
+      "expired_rate": 0.136
+    },
+    {
+      "deal_rate": 0.614,
+      "buyer_reward": -0.03695036850124984,
+      "seller_reward": -0.010766235803236436,
+      "price_ratio": 0.8867410464992852,
+      "rounds": 9.656,
+      "withdraw_rate": 0.106,
+      "expired_rate": 0.28
+    }
+  ]
+}

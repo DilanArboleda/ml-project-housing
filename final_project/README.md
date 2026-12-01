@@ -1,37 +1,93 @@
 # Final Project — Medical Real Estate Market Simulator
-## Group 1 — Multi-Agent Learning System
+## Group 1 — Multi-Agent Learning System (Machine Learning 2026-III)
 
-A multi-agent reinforcement learning environment where buyers, sellers, and
-brokers negotiate medical real estate properties, learning optimal strategies
-through repeated interaction.
+A multi-agent reinforcement learning environment where a buyer and a seller
+negotiate the sale of a medical property (hospital, clinic, research facility),
+learning bidding and acceptance strategies through repeated interaction.
+A broker agent, a price-prediction MLP (W2), a state autoencoder (W4) and a
+WGAN-GP for synthetic properties (W5) are being integrated (see Status).
 
-### Structure
+## Structure
 
-
+```
 final_project/
 ├── src/
-│ ├── agents/ # Buyer, Seller, Broker agents + baselines
-│ ├── environment/ # Market environment (Gymnasium)
-│ ├── utils/ # Helpers (logging, metrics)
-│ └── train.py # Multi-agent training loop
-├── notebooks/ # EDA, experiments, visualization
-├── results/ # Figures, checkpoints, logs
-└── report/ # LaTeX report
+│   ├── agents/
+│   │   ├── rl_agents.py      # DQN agent (own Q-network + replay buffer per agent)
+│   │   └── heuristic.py      # W1 rule-based baselines
+│   ├── environment/
+│   │   └── market_env.py     # Turn-based market (buyer bids, seller responds)
+│   ├── utils/config.py       # All hyperparameters (MarketConfig)
+│   ├── train.py              # Multi-agent training loop
+│   └── evaluate.py           # Greedy held-out evaluation + policy diagnostics
+├── notebooks/                # Analysis and visualisation
+├── results/                  # Checkpoints, logs, figures
+└── report/                   # LaTeX report
+```
 
+## Setup
 
-
-
-### Setup
+Tested with Python 3.11. The networks are tiny, so CPU PyTorch is enough.
 
 ```bash
-pip install gymnasium torch numpy pandas matplotlib seaborn scikit-learn
+python -m venv venv
+# Windows: venv\Scripts\activate      Linux/macOS: source venv/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install gymnasium numpy pandas matplotlib seaborn scikit-learn
+```
 
+## Reproduce
 
-Reproduce
+Run from the `final_project/` folder.
 
+```bash
+# Train three independent seeds (2000 episodes each)
+python -m src.train --episodes 2000 --seed 42
+python -m src.train --episodes 2000 --seed 43
+python -m src.train --episodes 2000 --seed 44
 
-python -m src.train --config configs/default.yaml
-python -m src.evaluate --checkpoint results/checkpoints/
+# Greedy evaluation on held-out scenarios (+ learned-policy diagnostics)
+python -m src.evaluate --seeds 42 43 44 --diagnose
+```
 
+Outputs: `results/checkpoints/{buyer,seller}_dqn_seed<N>.pt`,
+`results/train_log_seed<N>.json`, `results/eval_summary.json`.
+Training seeds are `seed + episode`; evaluation seeds start at 1,000,000
+(no overlap).
 
+## Environment interface (shared contract for all modules)
 
+One negotiation = up to `max_steps_per_episode` rounds. Each round:
+`env.step_buyer(a_buyer)` then `env.step_seller(a_seller)`.
+
+**Observation** (both agents, shape 12, prices normalised by 2,000,000):
+
+| Index | Content |
+|---|---|
+| 0–7 | Property features in [-1, 1]: size, age, location, compliance, equipment, zoning, trend, demand |
+| 8 | Current bid |
+| 9 | Listing price |
+| 10 | Time remaining (fraction) |
+| 11 | Private info: buyer's value estimate (buyer) / reservation price (seller) |
+
+Index 11 is where the W2 price predictor plugs in for the buyer; indices 0–7
+are the input of the W4 autoencoder.
+
+**Buyer actions:** 0 = pass, 1 = bid 65% of listing, 2 = 75%, 3 = 85%.
+**Seller actions:** 0 = hold, 1 = accept, 2 = concede (listing moves halfway to the bid), 3 = withdraw.
+
+**Rewards** (units of 1M USD): on a deal, buyer = true value − price − compliance
+remediation cost, seller = price − reservation. Every round without a deal costs
+0.005 to both; reaching the deadline costs both 0.05; withdrawing costs what
+waiting out the deadline would have cost.
+
+**Compliance (W6):** c = (feature[3] + 1) / 2. If c < 0.7 the buyer pays
+`0.3 · (0.7 − c) · true_value` as remediation.
+
+## Status
+
+- [x] Turn-based environment, DQN buyer and seller, training loop
+- [x] W1 heuristic baselines, held-out evaluation, policy diagnostics
+- [ ] Broker agent
+- [ ] W2 price predictor (MLP), W4 state encoder (AE), W5 WGAN-GP
+- [ ] Ablations, emergent-behaviour analysis, report, video

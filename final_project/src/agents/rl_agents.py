@@ -1,17 +1,16 @@
 """
 DQN-based agents (Workshop 3 transfer).
 
-Each agent has its own Q-network and its own replay buffer.
+Each agent has its own Q-network, replay buffer and RNG.
 Agents share the environment but NOT the network weights.
+Runs on CPU (the networks are tiny; a GPU would not help).
 """
 from __future__ import annotations
 from collections import deque
-from typing import Tuple
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.optim as optim
-import random
 
 
 class QNetwork(nn.Module):
@@ -30,15 +29,16 @@ class QNetwork(nn.Module):
 
 
 class ReplayBuffer:
-    def __init__(self, capacity: int):
+    def __init__(self, capacity: int, rng: np.random.Generator):
         self.buffer = deque(maxlen=capacity)
+        self.rng = rng
 
     def push(self, s, a, r, s_next, done):
         self.buffer.append((s, a, r, s_next, done))
 
     def sample(self, batch_size: int):
-        batch = random.sample(self.buffer, batch_size)
-        s, a, r, s_next, d = zip(*batch)
+        idx = self.rng.choice(len(self.buffer), size=batch_size, replace=False)
+        s, a, r, s_next, d = zip(*(self.buffer[i] for i in idx))
         return (np.array(s, dtype=np.float32),
                 np.array(a, dtype=np.int64),
                 np.array(r, dtype=np.float32),
@@ -50,7 +50,7 @@ class ReplayBuffer:
 
 
 class DQNAgent:
-    """Single DQN agent with target network and epsilon-greedy."""
+    """Single DQN agent with target network and epsilon-greedy exploration."""
 
     def __init__(self, obs_dim: int, action_dim: int, hidden=(64, 64),
                  lr=1e-3, gamma=0.95, buffer_size=50_000,
@@ -64,36 +64,35 @@ class DQNAgent:
         self.target_update = target_update
         self.step_count = 0
 
-        torch.manual_seed(seed)
-        np.random.seed(seed)
-        random.seed(seed)
+        self.rng = np.random.default_rng(seed)
+        torch.manual_seed(seed)          # only affects weight initialisation order
 
         self.q_net = QNetwork(obs_dim, action_dim, hidden)
         self.target_net = QNetwork(obs_dim, action_dim, hidden)
         self.target_net.load_state_dict(self.q_net.state_dict())
         self.optimizer = optim.Adam(self.q_net.parameters(), lr=lr)
-        self.loss_fn = nn.MSELoss()
-        self.buffer = ReplayBuffer(buffer_size)
+        self.loss_fn = nn.SmoothL1Loss()  # Huber: robust to reward outliers
+        self.buffer = ReplayBuffer(buffer_size, self.rng)
 
-    def act(self, obs: np.ndarray, info=None) -> int:
-        if np.random.random() < self.eps:
-            return np.random.randint(self.action_dim)
+    def act(self, obs: np.ndarray, greedy: bool = False) -> int:
+        if not greedy and self.rng.random() < self.eps:
+            return int(self.rng.integers(self.action_dim))
         with torch.no_grad():
-            q = self.q_net(torch.tensor(obs, dtype=torch.float32).unsqueeze(0))
+            q = self.q_net(torch.as_tensor(obs, dtype=torch.float32).unsqueeze(0))
         return int(q.argmax().item())
 
     def store(self, s, a, r, s_next, done):
         self.buffer.push(s, a, r, s_next, done)
 
-    def learn(self, batch_size=64):
-        if len(self.buffer) < batch_size:
+    def learn(self, batch_size=64, warmup=0):
+        if len(self.buffer) < max(batch_size, warmup):
             return None
         s, a, r, s_next, d = self.buffer.sample(batch_size)
-        s = torch.tensor(s, dtype=torch.float32)
-        a = torch.tensor(a, dtype=torch.int64).unsqueeze(1)
-        r = torch.tensor(r, dtype=torch.float32).unsqueeze(1)
-        s_next = torch.tensor(s_next, dtype=torch.float32)
-        d = torch.tensor(d, dtype=torch.float32).unsqueeze(1)
+        s = torch.as_tensor(s)
+        a = torch.as_tensor(a).unsqueeze(1)
+        r = torch.as_tensor(r).unsqueeze(1)
+        s_next = torch.as_tensor(s_next)
+        d = torch.as_tensor(d).unsqueeze(1)
 
         q = self.q_net(s).gather(1, a)
         with torch.no_grad():
