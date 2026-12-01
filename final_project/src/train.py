@@ -1,12 +1,17 @@
 """
-Multi-agent training loop (turn-based: buyer bids, seller responds).
+Multi-agent training loop (turn-based: buyer bids, [broker forwards], seller responds).
 
 Each agent has its own Q-network and replay buffer. Transitions are stored
 from each agent's own decision points:
     buyer : (obs_before_bid, action, reward, obs_next_round, done)
-    seller: (obs_with_bid,   action, reward, obs_with_NEXT_bid, done)
-The seller's next state only exists after the buyer's next bid, so its
-transition is completed one turn late.
+    broker: (obs_with_offer, action, reward, obs_with_NEXT_offer, done)
+    seller: (obs_with_bid,   action, reward, obs_with_NEXT_bid,   done)
+The broker's and seller's next states only exist after the buyer's next bid, so
+their transitions are completed one turn late.
+
+Usage:
+    python -m src.train --episodes 2000 --seed 42             # buyer + seller
+    python -m src.train --episodes 2000 --seed 42 --broker    # buyer + broker + seller
 """
 from __future__ import annotations
 import argparse
@@ -20,121 +25,163 @@ from src.agents.rl_agents import DQNAgent
 from src.utils.config import CONFIG
 
 
+def run_name(config) -> str:
+    return "broker" if config.use_broker else "base"
+
+
+def with_overrides(config, **kw):
+    return type(config)(**{**config.__dict__, **kw})
+
+
 def make_agents(config, obs_dim):
-    buyer = DQNAgent(
-        obs_dim=obs_dim, action_dim=config.buyer_action_dim,
-        hidden=config.buyer_hidden, lr=config.buyer_lr, gamma=config.buyer_gamma,
-        buffer_size=config.replay_buffer_size, eps_start=config.epsilon_start,
-        eps_end=config.epsilon_end, eps_decay=config.epsilon_decay,
-        target_update=config.target_update_freq, seed=config.seed)
-    seller = DQNAgent(
-        obs_dim=obs_dim, action_dim=config.seller_action_dim,
-        hidden=config.seller_hidden, lr=config.seller_lr, gamma=config.seller_gamma,
-        buffer_size=config.replay_buffer_size, eps_start=config.epsilon_start,
-        eps_end=config.epsilon_end, eps_decay=config.epsilon_decay,
-        target_update=config.target_update_freq, seed=config.seed + 1)
-    return buyer, seller
+    def mk(role, action_dim, hidden, lr, gamma, seed_offset):
+        return DQNAgent(
+            obs_dim=obs_dim, action_dim=action_dim, hidden=hidden, lr=lr, gamma=gamma,
+            buffer_size=config.replay_buffer_size, eps_start=config.epsilon_start,
+            eps_end=config.epsilon_end, eps_decay=config.epsilon_decay,
+            target_update=config.target_update_freq, seed=config.seed + seed_offset)
+    agents = {
+        "buyer": mk("buyer", config.buyer_action_dim, config.buyer_hidden,
+                    config.buyer_lr, config.buyer_gamma, 0),
+        "seller": mk("seller", config.seller_action_dim, config.seller_hidden,
+                     config.seller_lr, config.seller_gamma, 1),
+    }
+    if config.use_broker:
+        agents["broker"] = mk("broker", config.broker_action_dim, config.broker_hidden,
+                              config.broker_lr, config.broker_gamma, 2)
+    return agents
 
 
-def play_episode(env, buyer, seller, seed, train=True, config=CONFIG):
+def play_episode(env, agents, seed, train=True, config=CONFIG):
     """Play one negotiation. Returns per-episode stats (and trains if train=True)."""
+    buyer, seller, broker = agents["buyer"], agents["seller"], agents.get("broker")
     obs_b, _ = env.reset(seed=seed)
-    done, pending = False, None
-    ep_rb = ep_rs = 0.0
-    losses_b, losses_s = [], []
-    rounds = 0
+    done = False
+    pend_s = pend_k = None
+    ep_r = {"buyer": 0.0, "seller": 0.0, "broker": 0.0}
+    losses = {"buyer": [], "seller": [], "broker": []}
+    rounds = blocked = 0
     info = {}
 
     while not done:
         a_b = buyer.act(obs_b, greedy=not train)
-        obs_s = env.step_buyer(a_b)
+        nxt = env.step_buyer(a_b)
 
-        if train and pending is not None:                  # complete seller's last transition
-            seller.store(*pending, obs_s, False)
+        if broker is not None:
+            obs_k = nxt
+            if train and pend_k is not None:               # complete broker's last transition
+                broker.store(*pend_k, obs_k, False)
+            a_k = broker.act(obs_k, greedy=not train)
+            obs_s = env.step_broker(a_k)
+        else:
+            obs_s = nxt
+            a_k = None
 
+        if train and pend_s is not None:                   # complete seller's last transition
+            seller.store(*pend_s, obs_s, False)
         a_s = seller.act(obs_s, greedy=not train)
-        next_obs_b, (rb, rs), terminated, truncated, info = env.step_seller(a_s)
+
+        next_obs_b, (rb, rs, rk), terminated, truncated, info = env.step_seller(a_s)
         done = terminated or truncated
         rounds += 1
+        blocked += int(info["blocked"])
 
         if train:
             buyer.store(obs_b, a_b, rb, next_obs_b, done)
             if done:
                 seller.store(obs_s, a_s, rs, env.seller_obs(), True)
+                if broker is not None:
+                    broker.store(obs_k, a_k, rk, env.broker_obs(), True)
             else:
-                pending = (obs_s, a_s, rs)
+                pend_s = (obs_s, a_s, rs)
+                if broker is not None:
+                    pend_k = (obs_k, a_k, rk)
             if rounds % config.learn_every == 0:
-                lb = buyer.learn(config.batch_size, config.warmup_steps)
-                ls = seller.learn(config.batch_size, config.warmup_steps)
-                if lb is not None:
-                    losses_b.append(lb)
-                if ls is not None:
-                    losses_s.append(ls)
+                for name, ag in agents.items():
+                    loss = ag.learn(config.batch_size, config.warmup_steps)
+                    if loss is not None:
+                        losses[name].append(loss)
 
         obs_b = next_obs_b
-        ep_rb += rb
-        ep_rs += rs
+        ep_r["buyer"] += rb
+        ep_r["seller"] += rs
+        ep_r["broker"] += rk
 
     if train:
-        buyer.decay_epsilon()
-        seller.decay_epsilon()
+        for ag in agents.values():
+            ag.decay_epsilon()
 
+    deal = bool(info["deal"])
+    mean_loss = lambda k: float(np.mean(losses[k])) if losses[k] else None
     return {
-        "buyer_reward": ep_rb, "seller_reward": ep_rs,
-        "deal": float(info["deal"]), "price": info["price"] if info["deal"] else np.nan,
+        "buyer_reward": ep_r["buyer"], "seller_reward": ep_r["seller"],
+        "broker_reward": ep_r["broker"],
+        "deal": float(deal), "price": info["price"] if deal else np.nan,
         "price_ratio": info.get("price_ratio", np.nan),
-        "rounds": rounds, "withdrew": float(info["withdrew"]),
-        "expired": float(info["expired"]),
-        "buyer_loss": float(np.mean(losses_b)) if losses_b else None,
-        "seller_loss": float(np.mean(losses_s)) if losses_s else None,
+        "commission_rate": info["commission_rate"] if deal else np.nan,
+        "rounds": rounds, "blocked_frac": blocked / rounds,
+        "withdrew": float(info["withdrew"]), "expired": float(info["expired"]),
+        "buyer_loss": mean_loss("buyer"), "seller_loss": mean_loss("seller"),
+        "broker_loss": mean_loss("broker"),
     }
 
 
-def train(config=None, n_episodes=None, seed=None, save=True):
+LOG_KEYS = ["episode", "buyer_reward", "seller_reward", "broker_reward", "deal", "price",
+            "price_ratio", "commission_rate", "rounds", "blocked_frac", "withdrew",
+            "expired", "buyer_loss", "seller_loss", "broker_loss", "eps"]
+
+
+def train(config=None, n_episodes=None, seed=None, use_broker=None, save=True):
     config = config or CONFIG
+    overrides = {}
     if seed is not None:
-        config = type(config)(**{**config.__dict__, "seed": seed})
+        overrides["seed"] = seed
+    if use_broker is not None:
+        overrides["use_broker"] = use_broker
+    config = with_overrides(config, **overrides)
     n_episodes = n_episodes or config.n_episodes
+    run = run_name(config)
 
     env = MedicalMarketEnv(config)
-    buyer, seller = make_agents(config, env.obs_dim)
-
-    keys = ["episode", "buyer_reward", "seller_reward", "deal", "price",
-            "price_ratio", "rounds", "withdrew", "expired",
-            "buyer_loss", "seller_loss", "eps"]
-    log = {k: [] for k in keys}
+    agents = make_agents(config, env.obs_dim)
+    log = {k: [] for k in LOG_KEYS}
+    clean = lambda v: None if isinstance(v, float) and np.isnan(v) else v
 
     for ep in range(1, n_episodes + 1):
-        stats = play_episode(env, buyer, seller, seed=config.seed + ep, train=True, config=config)
-        stats["episode"], stats["eps"] = ep, buyer.eps
-        for k in keys:
-            log[k].append(stats[k] if not isinstance(stats[k], float) or not np.isnan(stats[k]) else None)
+        stats = play_episode(env, agents, seed=config.seed + ep, train=True, config=config)
+        stats["episode"], stats["eps"] = ep, agents["buyer"].eps
+        for k in LOG_KEYS:
+            log[k].append(clean(stats[k]))
 
         if ep % 100 == 0:
             w = slice(-100, None)
-            deal = np.mean(log["deal"][w])
             ratios = [x for x in log["price_ratio"][w] if x is not None]
-            print(f"Ep {ep:4d} | deal_rate(last100)={deal:.2f} | "
-                  f"buyer_R={np.mean(log['buyer_reward'][w]):+.3f} | "
-                  f"seller_R={np.mean(log['seller_reward'][w]):+.3f} | "
-                  f"price/value={np.mean(ratios) if ratios else float('nan'):.2f} | "
-                  f"rounds={np.mean(log['rounds'][w]):.1f} | eps={buyer.eps:.2f}")
+            line = (f"[{run}] Ep {ep:4d} | deal_rate(last100)={np.mean(log['deal'][w]):.2f} | "
+                    f"buyer_R={np.mean(log['buyer_reward'][w]):+.3f} | "
+                    f"seller_R={np.mean(log['seller_reward'][w]):+.3f} | ")
+            if config.use_broker:
+                line += (f"broker_R={np.mean(log['broker_reward'][w]):+.3f} | "
+                         f"blocked={np.mean(log['blocked_frac'][w]):.2f} | ")
+            line += (f"price/value={np.mean(ratios) if ratios else float('nan'):.2f} | "
+                     f"rounds={np.mean(log['rounds'][w]):.1f} | eps={agents['buyer'].eps:.2f}")
+            print(line)
 
     if save:
         ckpt_dir = Path(config.checkpoint_dir)
         ckpt_dir.mkdir(parents=True, exist_ok=True)
         Path(config.results_dir).mkdir(parents=True, exist_ok=True)
-        torch.save(buyer.state_dict(), ckpt_dir / f"buyer_dqn_seed{config.seed}.pt")
-        torch.save(seller.state_dict(), ckpt_dir / f"seller_dqn_seed{config.seed}.pt")
-        with open(Path(config.results_dir) / f"train_log_seed{config.seed}.json", "w") as f:
+        for role, ag in agents.items():
+            torch.save(ag.state_dict(), ckpt_dir / f"{role}_dqn_{run}_seed{config.seed}.pt")
+        with open(Path(config.results_dir) / f"train_log_{run}_seed{config.seed}.json", "w") as f:
             json.dump(log, f)
-        print("\nSaved checkpoints and log.")
-    return buyer, seller, log
+        print(f"\nSaved checkpoints and log (run='{run}', seed={config.seed}).")
+    return agents, log
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--episodes", type=int, default=CONFIG.n_episodes)
     parser.add_argument("--seed", type=int, default=CONFIG.seed)
+    parser.add_argument("--broker", action="store_true", help="add the broker agent")
     args = parser.parse_args()
-    train(n_episodes=args.episodes, seed=args.seed)
+    train(n_episodes=args.episodes, seed=args.seed, use_broker=args.broker)

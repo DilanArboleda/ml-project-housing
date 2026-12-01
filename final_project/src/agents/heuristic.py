@@ -12,7 +12,7 @@ All agents accept `greedy` so they are interchangeable with DQNAgent.act().
 from __future__ import annotations
 import numpy as np
 
-BID, LISTING, TIME, PRIVATE = 8, 9, 10, 11
+BID, LISTING, TIME, PRIVATE, REL_BID = 8, 9, 10, 11, 12
 # Must match BID_FRACTIONS in market_env.py (index = buyer action)
 BID_FRACTIONS = (0.0, 0.65, 0.75, 0.85)
 
@@ -38,14 +38,16 @@ class ValueAwareBuyer:
 
 
 class HeuristicSeller:
-    """Fixed rule: accept any bid at or above the reservation price, else hold."""
+    """Fixed rule: accept any bid whose price net of the broker's fee reaches the
+    reservation price (obs[12] >= 0), else hold. Without a broker this is exactly
+    'bid >= reservation'."""
     def act(self, obs: np.ndarray, greedy: bool = True, info: dict | None = None) -> int:
-        if obs[BID] > 0 and obs[BID] >= obs[PRIVATE]:
+        if obs[BID] > 0 and obs[REL_BID] >= 0:
             return 1  # accept
         return 0      # hold
 
 
 class HeuristicBroker:
-    """Fixed rule: always charge mid commission."""
+    """Fixed rule: always forward the bid and charge the mid commission (action 2 = 2%)."""
     def act(self, obs: np.ndarray, greedy: bool = True, info: dict | None = None) -> int:
         return 2

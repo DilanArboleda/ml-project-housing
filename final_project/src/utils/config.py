@@ -40,8 +40,16 @@ class MarketConfig:
     seller_lr: float = 1e-3
     seller_hidden: Tuple[int, ...] = (64, 64)
 
-    # --- Broker agent (added in Phase 2) ---
-    broker_action_dim: int = 4              # 0=none, 1=low commission, 2=mid, 3=high
+    # --- Broker agent ---
+    use_broker: bool = False                # False = buyer-seller only (no-broker ablation)
+    # action 0 = withhold the bid; 1/2/3 = forward it and charge this fraction of
+    # the deal price, paid by the SELLER out of its proceeds (index 0 is unused).
+    # A higher fee lowers the seller's net, so it rejects more bids: that is the
+    # broker's trade-off between fee and closing the deal.
+    broker_action_dim: int = 4
+    broker_commission_rates: Tuple[float, ...] = (0.0, 0.02, 0.04, 0.06)
+    broker_step_cost: float = 0.002         # brokers carry much lower holding costs
+    broker_value_noise: float = 0.05        # brokers value properties better than buyers
     broker_gamma: float = 0.95
     broker_lr: float = 1e-3
     broker_hidden: Tuple[int, ...] = (64, 64)
@@ -60,11 +68,12 @@ class MarketConfig:
 
     # --- Rewards (all in units of reward_scale USD) ---
     reward_scale: float = 1_000_000.0       # 1 reward unit = 1M USD of surplus
-    step_cost: float = 0.005                # cost of every round without a deal
+    # Cost of every round without a deal. With 0.005 the seller's Q(accept)-Q(hold)
+    # was only ~8-15% of the surplus (waiting was almost free), so the DQN stayed
+    # near-indifferent and accepted only 20-30% of acceptable bids.
+    step_cost: float = 0.02
     expiry_penalty: float = 0.05            # no deal before the deadline
     compliance_remediation_rate: float = 0.30  # buyer cost = rate * gap * true_value
-    reward_broker_commission_weight: float = 1.0
-    reward_broker_lost_client_penalty: float = -0.2
 
     # --- Paths ---
     results_dir: str = "results"
