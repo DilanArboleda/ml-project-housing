@@ -33,3 +33,7 @@ Thumbs.db
 # Local editor settings
 .vscode/
 .idea/
+
+
+# Temporary merge validation results
+/results/merge_validation/

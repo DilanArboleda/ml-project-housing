@@ -1,0 +1,511 @@
+{
+  "game_theory": {
+    "buyer_strategies": [
+      "Fixed_65L",
+      "Fixed_75L",
+      "Fixed_85L",
+      "CMA_W6",
+      "DQN_RL"
+    ],
+    "seller_strategies": [
+      "Reserve_Rule",
+      "Markup120_Strict",
+      "Markup120_Concede",
+      "DQN_RL"
+    ],
+    "u_buyer": [
+      [
+        -0.30282,
+        -0.45,
+        -0.37002,
+        -0.28258
+      ],
+      [
+        -0.09096,
+        -0.38332,
+        -0.24336,
+        0.08109
+      ],
+      [
+        -0.05226,
+        -0.27311,
+        -0.18666,
+        0.00312
+      ],
+      [
+        -0.11563,
+        -0.38642,
+        -0.24598,
+        -0.00583
+      ],
+      [
+        -0.07416,
+        -0.3708,
+        -0.25294,
+        0.03872
+      ]
+    ],
+    "u_seller": [
+      [
+        -0.33559,
+        -0.45,
+        -0.40279,
+        -0.34117
+      ],
+      [
+        -0.08423,
+        -0.35521,
+        -0.23663,
+        0.01321
+      ],
+      [
+        0.1504,
+        -0.1062,
+        0.016,
+        0.1889
+      ],
+      [
+        -0.10963,
+        -0.36315,
+        -0.2445,
+        -0.04455
+      ],
+      [
+        -0.0885,
+        -0.31942,
+        -0.22166,
+        -0.02423
+      ]
+    ],
+    "social_welfare": [
+      [
+        -0.6384,
+        -0.9,
+        -0.7728,
+        -0.62374
+      ],
+      [
+        -0.17519,
+        -0.73854,
+        -0.47999,
+        0.0943
+      ],
+      [
+        0.09814,
+        -0.37931,
+        -0.17066,
+        0.19202
+      ],
+      [
+        -0.22526,
+        -0.74956,
+        -0.49048,
+        -0.05039
+      ],
+      [
+        -0.16267,
+        -0.69022,
+        -0.4746,
+        0.01448
+      ]
+    ],
+    "deal_rate_matrix": [
+      [
+        0.224,
+        0.0,
+        0.224,
+        0.3093
+      ],
+      [
+        0.644,
+        0.136,
+        0.644,
+        0.9213
+      ],
+      [
+        0.904,
+        0.456,
+        0.904,
+        1.0
+      ],
+      [
+        0.592,
+        0.128,
+        0.62,
+        0.8
+      ],
+      [
+        0.72,
+        0.2227,
+        0.6467,
+        0.916
+      ]
+    ],
+    "regret_matrix": [
+      [
+        0.25056,
+        0.17689,
+        0.18336,
+        0.36366
+      ],
+      [
+        0.09744,
+        0.36842,
+        0.24984,
+        0.0
+      ],
+      [
+        0.03851,
+        0.2951,
+        0.17291,
+        0.07797
+      ],
+      [
+        0.06508,
+        0.31859,
+        0.19995,
+        0.08692
+      ],
+      [
+        0.06427,
+        0.29519,
+        0.19742,
+        0.04237
+      ]
+    ],
+    "rl_vs_rl_epsilon_nash_regret": 0.04237097582493248,
+    "pure_nash_equilibria": [
+      {
+        "buyer": "Fixed_75L",
+        "seller": "DQN_RL",
+        "buyer_payoff": 0.08108685010900604,
+        "seller_payoff": 0.01320875601883923,
+        "social_welfare": 0.09429560612784527
+      }
+    ],
+    "mixed_nash_equilibrium": {
+      "buyer_probs": {
+        "Fixed_65L": 0.0001,
+        "Fixed_75L": 0.9994,
+        "Fixed_85L": 0.0003,
+        "CMA_W6": 0.0001,
+        "DQN_RL": 0.0001
+      },
+      "seller_probs": {
+        "Reserve_Rule": 0.0001,
+        "Markup120_Strict": 0.0001,
+        "Markup120_Concede": 0.0001,
+        "DQN_RL": 0.9997
+      },
+      "expected_buyer_payoff": 0.0809181715998457,
+      "expected_seller_payoff": 0.013144975931975776,
+      "expected_welfare": 0.09406314753182148,
+      "approximation_regret": 7.262664294693799e-05
+    },
+    "pareto_frontier": [
+      {
+        "buyer": "Fixed_75L",
+        "seller": "DQN_RL",
+        "buyer_payoff": 0.08108685010900604,
+        "seller_payoff": 0.01320875601883923,
+        "social_welfare": 0.09429560612784527,
+        "deal_rate": 0.9213333333333332
+      },
+      {
+        "buyer": "Fixed_85L",
+        "seller": "DQN_RL",
+        "buyer_payoff": 0.003116017611143418,
+        "seller_payoff": 0.18890484011568484,
+        "social_welfare": 0.19202085772682825,
+        "deal_rate": 1.0
+      }
+    ],
+    "social_optimum": {
+      "buyer": "Fixed_85L",
+      "seller": "DQN_RL",
+      "welfare": 0.19202085772682825
+    },
+    "price_of_anarchy_shifted": {
+      "shift_baseline": -0.45,
+      "poa_worst_pure_nash": 1.1795444433112494,
+      "poa_rl_self_play": 1.3822261388250379
+    },
+    "triadic_broker_game": {
+      "Fixed_Fee_2pct": {
+        "deal_rate": 0.9319999999999999,
+        "buyer_reward": 0.02880320224541158,
+        "seller_reward": -0.020009316112267587,
+        "broker_reward": 0.01036967402163621,
+        "social_welfare": 0.019163560154780195,
+        "price_ratio": 0.88842724181168,
+        "fee_rate": 0.02,
+        "blocked_frac": 0.0,
+        "rounds": 4.153333333333333,
+        "withdraw_rate": 0.016,
+        "expired_rate": 0.052,
+        "winners_curse_rate": 0.28219568811065826,
+        "seller_loss_rate": 0.4765901217832477
+      },
+      "Fixed_Fee_4pct": {
+        "deal_rate": 0.9053333333333334,
+        "buyer_reward": -0.001986178287851381,
+        "seller_reward": -0.04756540083198941,
+        "broker_reward": 0.02695809642044152,
+        "social_welfare": -0.022593482699399276,
+        "price_ratio": 0.8977686211741881,
+        "fee_rate": 0.04,
+        "blocked_frac": 0.0,
+        "rounds": 4.941333333333334,
+        "withdraw_rate": 0.021333333333333333,
+        "expired_rate": 0.07333333333333333,
+        "winners_curse_rate": 0.32567483009960885,
+        "seller_loss_rate": 0.5345754328055213
+      },
+      "Fixed_Fee_6pct": {
+        "deal_rate": 0.8733333333333334,
+        "buyer_reward": -0.038641278578282444,
+        "seller_reward": -0.08233186163731397,
+        "broker_reward": 0.04133440601267744,
+        "social_welfare": -0.07963873420291899,
+        "price_ratio": 0.9060422217333305,
+        "fee_rate": 0.060000000000000005,
+        "blocked_frac": 0.0,
+        "rounds": 6.041333333333333,
+        "withdraw_rate": 0.030666666666666665,
+        "expired_rate": 0.09600000000000002,
+        "winners_curse_rate": 0.38242208090541213,
+        "seller_loss_rate": 0.5786881713317623
+      },
+      "DQN_RL_Broker": {
+        "deal_rate": 0.8786666666666667,
+        "buyer_reward": -0.03636777036845885,
+        "seller_reward": -0.07900162379783689,
+        "broker_reward": 0.03606732363532566,
+        "social_welfare": -0.07930207053097008,
+        "price_ratio": 0.9047998930552085,
+        "fee_rate": 0.053677675066321366,
+        "blocked_frac": 0.12069286712599407,
+        "rounds": 6.069333333333333,
+        "withdraw_rate": 0.024000000000000004,
+        "expired_rate": 0.09733333333333334,
+        "winners_curse_rate": 0.38426939387638076,
+        "seller_loss_rate": 0.571721267572796
+      }
+    }
+  },
+  "emergent_behavior": {
+    "base": {
+      "1_exploration_1_500": {
+        "deal_rate_mean": 0.6366666666666667,
+        "deal_rate_std": 0.048835324191499836,
+        "buyer_reward_mean": -0.10828466905633212,
+        "seller_reward_mean": -0.1912466094618863,
+        "broker_reward_mean": 0.0,
+        "rounds_mean": 4.645333333333333,
+        "blocked_frac_mean": 0.0,
+        "commission_rate_mean": 0.0,
+        "price_ratio_bubble_peak": 0.9357150433912397,
+        "price_ratio_crash_trough": 0.6674028121639912,
+        "price_ratio_volatility": 0.17814650907832505
+      },
+      "2_adjustment_501_1000": {
+        "deal_rate_mean": 0.7893333333333333,
+        "deal_rate_std": 0.02876726534718853,
+        "buyer_reward_mean": -0.11523181314096946,
+        "seller_reward_mean": -0.09260513493066723,
+        "broker_reward_mean": 0.0,
+        "rounds_mean": 6.673333333333335,
+        "blocked_frac_mean": 0.0,
+        "commission_rate_mean": 0.0,
+        "price_ratio_bubble_peak": 0.9357597417840688,
+        "price_ratio_crash_trough": 0.8389480284301287,
+        "price_ratio_volatility": 0.10350426369407874
+      },
+      "3_convergence_1001_1500": {
+        "deal_rate_mean": 0.8246666666666668,
+        "deal_rate_std": 0.04007770230717102,
+        "buyer_reward_mean": -0.08075298000848617,
+        "seller_reward_mean": -0.08320682762891478,
+        "broker_reward_mean": 0.0,
+        "rounds_mean": 5.6386666666666665,
+        "blocked_frac_mean": 0.0,
+        "commission_rate_mean": 0.0,
+        "price_ratio_bubble_peak": 0.9117359239185427,
+        "price_ratio_crash_trough": 0.8247664739576309,
+        "price_ratio_volatility": 0.10050421944725137
+      },
+      "4_equilibrium_1501_2000": {
+        "deal_rate_mean": 0.8906666666666667,
+        "deal_rate_std": 0.015434449203720314,
+        "buyer_reward_mean": -0.03845541565410513,
+        "seller_reward_mean": -0.0377175090189191,
+        "broker_reward_mean": 0.0,
+        "rounds_mean": 4.575333333333334,
+        "blocked_frac_mean": 0.0,
+        "commission_rate_mean": 0.0,
+        "price_ratio_bubble_peak": 0.9187594622620017,
+        "price_ratio_crash_trough": 0.8232348214174362,
+        "price_ratio_volatility": 0.09129560451203113
+      }
+    },
+    "broker": {
+      "1_exploration_1_500": {
+        "deal_rate_mean": 0.5800000000000001,
+        "deal_rate_std": 0.04329742101634537,
+        "buyer_reward_mean": -0.165959033483958,
+        "seller_reward_mean": -0.22592111619716518,
+        "broker_reward_mean": -0.019882058781061814,
+        "rounds_mean": 5.216666666666666,
+        "blocked_frac_mean": 0.1637977546819652,
+        "commission_rate_mean": 0.03971947848476437,
+        "price_ratio_bubble_peak": 0.928460806625926,
+        "price_ratio_crash_trough": 0.7631549505751528,
+        "price_ratio_volatility": 0.14080379175564425
+      },
+      "2_adjustment_501_1000": {
+        "deal_rate_mean": 0.7473333333333333,
+        "deal_rate_std": 0.020805982045769666,
+        "buyer_reward_mean": -0.13610775158665012,
+        "seller_reward_mean": -0.14214904522567093,
+        "broker_reward_mean": 0.002760618847618966,
+        "rounds_mean": 7.338,
+        "blocked_frac_mean": 0.15172475467429028,
+        "commission_rate_mean": 0.04429711319088749,
+        "price_ratio_bubble_peak": 0.9390776165770839,
+        "price_ratio_crash_trough": 0.8274308579760429,
+        "price_ratio_volatility": 0.107730522221344
+      },
+      "3_convergence_1001_1500": {
+        "deal_rate_mean": 0.7673333333333333,
+        "deal_rate_std": 0.049134735393835456,
+        "buyer_reward_mean": -0.12545151761402387,
+        "seller_reward_mean": -0.14124342242088092,
+        "broker_reward_mean": 0.005625621455739406,
+        "rounds_mean": 7.273333333333333,
+        "blocked_frac_mean": 0.13269258135512005,
+        "commission_rate_mean": 0.04621640808456401,
+        "price_ratio_bubble_peak": 0.9240498898027635,
+        "price_ratio_crash_trough": 0.8291453099381197,
+        "price_ratio_volatility": 0.09840383591981348
+      },
+      "4_equilibrium_1501_2000": {
+        "deal_rate_mean": 0.844,
+        "deal_rate_std": 0.023720595832876282,
+        "buyer_reward_mean": -0.06536758826589732,
+        "seller_reward_mean": -0.10064586737145927,
+        "broker_reward_mean": 0.019482668974103425,
+        "rounds_mean": 5.391333333333333,
+        "blocked_frac_mean": 0.10111703984869619,
+        "commission_rate_mean": 0.048519704491336496,
+        "price_ratio_bubble_peak": 0.9242141829029563,
+        "price_ratio_crash_trough": 0.8283885877319377,
+        "price_ratio_volatility": 0.09788016550946232
+      }
+    },
+    "broker_collusion_diagnostics": {
+      "65%L": {
+        "withhold_prob_mean": 0.209,
+        "fee6pct_prob_mean": 0.326
+      },
+      "75%L": {
+        "withhold_prob_mean": 0.14366666666666664,
+        "fee6pct_prob_mean": 0.48933333333333334
+      },
+      "85%L": {
+        "withhold_prob_mean": 0.26999999999999996,
+        "fee6pct_prob_mean": 0.4163333333333334
+      }
+    }
+  },
+  "robustness": {
+    "noise_sensitivity_sweep": {
+      "0.02": {
+        "rl_gan_deal_rate": 0.9183333333333333,
+        "rl_gan_welfare": -0.020324736780769178,
+        "rl_gan_winners_curse": 0.35443550862545276,
+        "rl_unif_deal_rate": 0.9266666666666667,
+        "rl_unif_welfare": 0.02598726037746893,
+        "cma_deal_rate": 0.625,
+        "cma_welfare": -0.21534915193055862
+      },
+      "0.05": {
+        "rl_gan_deal_rate": 0.9,
+        "rl_gan_welfare": -0.047975476883930813,
+        "rl_gan_winners_curse": 0.3495474907396446,
+        "rl_unif_deal_rate": 0.9233333333333333,
+        "rl_unif_welfare": 0.025026246168025696,
+        "cma_deal_rate": 0.625,
+        "cma_welfare": -0.21775954528769093
+      },
+      "0.1": {
+        "rl_gan_deal_rate": 0.8833333333333333,
+        "rl_gan_welfare": -0.06340054354104481,
+        "rl_gan_winners_curse": 0.3580733857877263,
+        "rl_unif_deal_rate": 0.9199999999999999,
+        "rl_unif_welfare": 0.016268153063523277,
+        "cma_deal_rate": 0.595,
+        "cma_welfare": -0.25774997307502173
+      },
+      "0.15": {
+        "rl_gan_deal_rate": 0.8733333333333334,
+        "rl_gan_welfare": -0.07865932726088137,
+        "rl_gan_winners_curse": 0.3759080204112431,
+        "rl_unif_deal_rate": 0.89,
+        "rl_unif_welfare": -0.018129822520638456,
+        "cma_deal_rate": 0.555,
+        "cma_welfare": -0.307999972810246
+      },
+      "0.25": {
+        "rl_gan_deal_rate": 0.8383333333333334,
+        "rl_gan_welfare": -0.10899391990328677,
+        "rl_gan_winners_curse": 0.3705532504163711,
+        "rl_unif_deal_rate": 0.85,
+        "rl_unif_welfare": -0.06647181158832176,
+        "cma_deal_rate": 0.545,
+        "cma_welfare": -0.3248046702661267
+      }
+    },
+    "compliance_threshold_sweep": {
+      "0.5": {
+        "rl_gan_deal_rate": 0.86,
+        "rl_gan_buyer_reward": -0.021283802505006184,
+        "rl_gan_welfare": -0.08857565063824324,
+        "rl_gan_winners_curse": 0.30920912037246573,
+        "rl_unif_welfare": -0.0015137032984294432,
+        "rl_unif_winners_curse": 0.13677485596672787
+      },
+      "0.6": {
+        "rl_gan_deal_rate": 0.86,
+        "rl_gan_buyer_reward": -0.027719124576891404,
+        "rl_gan_welfare": -0.09501097271012844,
+        "rl_gan_winners_curse": 0.3248391157218917,
+        "rl_unif_welfare": -0.008058902489947638,
+        "rl_unif_winners_curse": 0.1442768943295678
+      },
+      "0.7": {
+        "rl_gan_deal_rate": 0.86,
+        "rl_gan_buyer_reward": -0.042214672025172435,
+        "rl_gan_welfare": -0.1095065201584095,
+        "rl_gan_winners_curse": 0.3614462169974871,
+        "rl_unif_welfare": -0.023155544587521063,
+        "rl_unif_winners_curse": 0.20250508171895942
+      },
+      "0.8": {
+        "rl_gan_deal_rate": 0.86,
+        "rl_gan_buyer_reward": -0.06674802336814502,
+        "rl_gan_welfare": -0.13403987150138208,
+        "rl_gan_winners_curse": 0.46362864150109245,
+        "rl_unif_welfare": -0.04861177108144438,
+        "rl_unif_winners_curse": 0.29417495254067033
+      },
+      "0.9": {
+        "rl_gan_deal_rate": 0.86,
+        "rl_gan_buyer_reward": -0.09659723921695045,
+        "rl_gan_welfare": -0.1638890873501875,
+        "rl_gan_winners_curse": 0.5737880138507081,
+        "rl_unif_welfare": -0.07944001636630481,
+        "rl_unif_winners_curse": 0.4140006559650253
+      }
+    }
+  }
+}

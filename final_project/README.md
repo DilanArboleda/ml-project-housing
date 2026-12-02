@@ -13,157 +13,174 @@ The medical real estate adaptation (W6) uses residential properties from Ames Ho
 final_project/
 ├── src/
 │   ├── agents/
-│   │   ├── rl_agents.py      # DQN agent (own Q-network + replay buffer per agent)
-│   │   └── heuristic.py      # W1 rule-based baselines
+│   │   ├── rl_agents.py           # Independent DQN agents
+│   │   ├── heuristic.py           # W1 rule-based baseline suite
+│   │   └── property_gan.py        # W5 medical property generator and GANMarketEnv
 │   ├── environment/
-│   │   └── market_env.py     # Turn-based market (buyer -> broker -> seller)
+│   │   └── market_env.py          # Turn-based negotiation environment
 │   ├── models/
-│   │   ├── price_model.py      # W2 MLP (Luisa), adds mlp_estimate to the pool
-│   │   ├── autoencoder.py      # W4 AE (Luisa), adds latent to the pool
-│   │   └── gan.py              # W5 WGAN-GP (Miguel), adds synthetic rows (split='synth')
+│   │   ├── common.py              # Shared preprocessing helpers
+│   │   ├── price_model.py         # W2 MLP valuation
+│   │   ├── autoencoder.py         # W4 latent representations
+│   │   └── gan.py                 # W5 Ames feature-space augmentation
 │   ├── data/
-│   │   ├── ames_preprocessing.py   # W1 AmesPreprocessor (unchanged copy)
-│   │   └── build_property_pool.py  # Ames CSV + splits.json -> data/property_pool.npz
-│   ├── utils/config.py       # All hyperparameters (MarketConfig)
-│   ├── train.py              # Multi-agent training loop
-│   ├── evaluate.py           # Greedy held-out evaluation + policy diagnostics
-│   └── plots.py              # Report figures (learning curves, eval, policies)
-├── data/                     # raw/AmesHousing.csv, splits.json, property_pool.npz
-├── notebooks/                # Analysis and visualisation
-├── results/                  # Checkpoints, logs, figures
-└── report/                   # LaTeX report
+│   │   ├── ames_preprocessing.py   # W1 preprocessing
+│   │   ├── build_property_pool.py  # Build the Ames property pool
+│   │   └── validate_property_pool.py # Data integrity checks
+│   ├── utils/config.py             # MarketConfig
+│   ├── train.py                   # Multi-agent training
+│   ├── evaluate.py                # Held-out evaluation and diagnostics
+│   ├── multi_agent_analysis.py    # Game theory, emergent behavior and robustness
+│   ├── plots.py                   # Learning and evaluation figures
+│   └── plots_miguel.py             # Multi-agent and generative diagnostics
+├── tests/                        # Automated environment tests
+├── data/                         # Raw dataset, fixed splits and generated pool
+├── notebooks/                    # Analysis and visualization
+├── results/                      # Checkpoints, logs, summaries and figures
+└── report/                       # Final report
 ```
 
 ## Setup
 
-Tested with Python 3.11. The networks are tiny, so CPU PyTorch is enough.
+Tested with Python 3.11. CPU PyTorch is sufficient for the existing models.
 
 ```bash
 python -m venv venv
-# Windows: venv\Scripts\activate      Linux/macOS: source venv/bin/activate
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-pip install gymnasium numpy pandas matplotlib seaborn scikit-learn
+# Windows PowerShell: .\venv\Scripts\Activate.ps1
+# Linux/macOS: source venv/bin/activate
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install gymnasium numpy pandas matplotlib seaborn scikit-learn
 ```
 
 ## Reproduce
 
-Run from the `final_project/` folder. Two runs: `base` (buyer + seller) and
-`broker` (buyer + broker + seller, the full system).
+Run all commands from `final_project/`. Existing checkpoints and evaluation results
+should be preserved before rerunning commands that overwrite artifacts.
+The `base` configuration uses a buyer and seller; `broker` adds the third agent.
+
+### Synthetic MVP
 
 ```bash
-# Buyer + seller, three independent seeds (2000 episodes each)
 python -m src.train --episodes 2000 --seed 42
 python -m src.train --episodes 2000 --seed 43
 python -m src.train --episodes 2000 --seed 44
-
-# Full system with the broker
 python -m src.train --episodes 2000 --seed 42 --broker
 python -m src.train --episodes 2000 --seed 43 --broker
 python -m src.train --episodes 2000 --seed 44 --broker
-
-# Greedy evaluation on held-out scenarios (+ learned-policy diagnostics)
 python -m src.evaluate --seeds 42 43 44 --diagnose --broker
-
-# Report figures -> results/figures/
 python -m src.plots
 ```
 
-### Real Ames properties
+### Ames property pool: W1, W2, W4 and W5
 
-Put `AmesHousing.csv` in `data/raw/` and `splits.json` in `data/`, then build the pool
-and add `--pool` to every command. Agents train on the `val` rows and are evaluated on
-the held-out `test` rows. Run names get the suffix `_ames` (checkpoints, logs,
-`eval_summary_ames.json`).
+Place the original `AmesHousing.csv` in `data/raw/` and use the repository's
+fixed `data/splits.json`. Run the following commands in order only when building
+or regenerating the pool. The builder replaces the existing pool, and the model
+scripts overwrite their corresponding checkpoints.
 
 ```bash
 python -m src.data.build_property_pool --csv data/raw/AmesHousing.csv --splits data/splits.json --out data/property_pool.npz
-python -m src.train --episodes 2000 --seed 42 --pool data/property_pool.npz
-python -m src.train --episodes 2000 --seed 42 --pool data/property_pool.npz --broker
-python -m src.evaluate --seeds 42 43 44 --diagnose --broker --pool data/property_pool.npz
-python -m src.plots --suffix _ames
-```
-
-### W2 / W4 / W5 and ablations
-
-```bash
-python -m src.models.price_model --pool data/property_pool.npz   # W2: buyer's value estimate
-python -m src.models.autoencoder --pool data/property_pool.npz   # W4: latent codes
-python -m src.models.gan --pool data/property_pool.npz           # W5: 2000 synthetic properties
-
-python -m src.train --seed 42 --pool data/property_pool.npz --broker            # full baseline
-python -m src.train --seed 42 --pool data/property_pool.npz --broker --ae       # + W4 latent in the state
-python -m src.train --seed 42 --pool data/property_pool.npz --broker --synth    # + W5 synthetic training data
-python -m src.train --seed 42 --pool data/property_pool.npz --broker --no-mlp   # ablation: no W2
-```
-
-### Property pool validation
-
-After building and enriching the property pool, verify its
-integrity before training the reinforcement learning agents.
-
-```bash
+python -m src.models.price_model --pool data/property_pool.npz
+python -m src.models.autoencoder --pool data/property_pool.npz
+python -m src.models.gan --pool data/property_pool.npz --n-synth 2000
 python -m src.data.validate_property_pool
 ```
 
-The validation checks array dimensions, numerical consistency,
-positive prices, compliance scores and the disjointness of
-the original dataset partitions.
+Preprocessing and model fitting use the original training partition; MLP and AE
+model selection uses the validation partition. RL agents train on validation
+properties, optionally augmented with synthetic rows, and are evaluated on real
+test properties only. The fixed partitions contain 2,050 training rows before
+outlier removal, 440 validation rows and 440 test rows.
 
-The resulting report is saved to:
+### Ames experiments and ablations
 
-`results/property_pool_validation.json`
-
-The current pool contains 440 real validation properties,
-440 real test properties and 2,000 synthetic properties.
-Synthetic properties are used exclusively for optional RL
-training augmentation.
-
-
-Run suffixes: `_ames`, `_ames_nomlp`, `_ames_ae`, `_ames_synth`. `evaluate` takes the same flags
-(`--ae`, `--synth`, `--no-mlp`) and always evaluates on the real held-out `test` rows.
-
-Outputs: `results/checkpoints/<role>_dqn_<run>_seed<N>.pt`,
-`results/train_log_<run>_seed<N>.json`, `results/eval_summary.json`.
-Training seeds are `seed + episode`; evaluation seeds start at 1,000,000
-(no overlap).
-
-### Environment testing
-
-The project includes automated functional tests for the market
-environment using Python's built-in unittest framework.
-
-Run all tests from the final_project directory:
+The commands below are examples for seed 42. Repeat the applicable training
+commands for seeds 43 and 44 before evaluating all three seeds. Omit `--broker`
+for the two-agent runs. Train both agent configurations before evaluation with
+`--broker`, which evaluates both configurations.
 
 ```bash
+python -m src.train --seed 42 --pool data/property_pool.npz
+python -m src.train --seed 42 --pool data/property_pool.npz --broker
+python -m src.train --seed 42 --pool data/property_pool.npz --broker --ae
+python -m src.train --seed 42 --pool data/property_pool.npz --broker --synth
+python -m src.train --seed 42 --pool data/property_pool.npz --broker --no-mlp
+```
+
+| Suffix | Configuration |
+|---|---|
+| `_ames` | MLP valuation and real properties |
+| `_ames_nomlp` | No MLP: simulated noisy valuation |
+| `_ames_ae` | MLP and AE representation |
+| `_ames_synth` | MLP and GAN augmentation |
+| `_ames_ae_synth` | MLP, AE and GAN augmentation (full training pending) |
+
+The broker no-MLP run remains pending in the existing experiment inventory.
+Evaluate available checkpoints with matching flags:
+
+```bash
+python -m src.evaluate --seeds 42 43 44 --diagnose --broker --pool data/property_pool.npz
+python -m src.evaluate --seeds 42 43 44 --diagnose --broker --pool data/property_pool.npz --ae
+python -m src.evaluate --seeds 42 43 44 --diagnose --broker --pool data/property_pool.npz --synth
+python -m src.evaluate --seeds 42 43 44 --diagnose --pool data/property_pool.npz --no-mlp
+python -m src.plots --suffix _ames
+```
+
+The existing outputs include `results/checkpoints/<role>_dqn_<run>_seed<N>.pt`,
+`results/train_log_<run>_seed<N>.json` and `results/eval_summary<suffix>.json`.
+Training scenario seeds are `seed + episode`; evaluation seeds start at 1,000,000.
+Training runs use different initializations but overlapping scenario seed ranges.
+
+### Extended evaluation and medical-property generator
+
+The incoming contribution adds a W1 heuristic suite (`FixedBuyer`, `CMABuyer`,
+`Markup120Seller`, `HeuristicBroker`), a medical property WGAN-GP and
+`GANMarketEnv`, comparative evaluation, ablations, six-regime failure analysis,
+and multi-agent analysis modules covering Nash/Pareto/Price of Anarchy,
+emergent behavior and robustness.
+
+The two generative modules have separate entry points:
+
+- `src.models.gan`: generates Ames feature-space scenarios, with MLP estimates
+  and AE codes stored in the enriched property pool.
+- `src.agents.property_gan`: additional synthetic medical-property generation
+  and `GANMarketEnv` workflow. Its compatibility with the enriched Ames workflow
+  remains to be verified; the two generators are not assumed interchangeable.
+
+The following commands are preserved from the incoming contribution. Their
+compatibility with the merged evaluator must be checked before execution.
+
+```bash
+python -m src.evaluate --seeds 42 43 44 --diagnose --broker --full
+python -m src.agents.property_gan --epochs 250 --seed 42
+python -m src.multi_agent_analysis --seeds 42 43 44 --episodes 250
+python -m src.plots_miguel
+```
+
+Incoming artifacts include `results/gan_property_metrics.json`,
+`results/miguel_evaluation_report.json`, `results/multi_agent_analysis.json` and
+`results/synthetic_medical_properties.npz`. Their results must be interpreted
+according to their original experimental settings.
+
+### Property pool validation and environment testing
+
+```bash
+python -m src.data.validate_property_pool
 python -m unittest discover -s tests -v
 ```
 
-The tests cover observation dimensions, reproducibility, bidding,
-seller concessions, broker commissions, blocked offers, transaction
-rewards, withdrawal penalties, episode expiration, medical
-compliance, economic surplus conservation, latent representations
-and combined workshop compatibility.
+The validator checks dimensions, finite values, positive prices, compliance
+consistency and original dataset partition disjointness. It writes
+`results/property_pool_validation.json`. Pool-dependent tests require the
+enriched pool.
 
-Pool-dependent tests require the enriched property_pool.npz file.
-
-### Validation Results
-
-The current implementation successfully passes all 14 automated environment tests, with no failures or skipped tests.
-
-The enriched property pool also passes all integrity checks:
-
-- 2,880 total properties.
-- 440 real validation properties.
-- 440 real held-out test properties.
-- 2,000 synthetic properties.
-- 260 preprocessed input features.
-- 64-dimensional latent representations.
-- Consistent compliance scores and positive property valuations.
-- Disjoint original dataset partitions.
-
-The combined MLP, autoencoder and synthetic-data configuration has been functionally validated with all three agents enabled. Full multi-seed training of this combined configuration remains pending.
-
-These checks establish functional correctness for the tested environment behaviors and data structures. They do not establish policy convergence or real-world medical regulatory validity.
+Before the merge, the pool passed all integrity checks (2,880 rows: 440 validation,
+440 test and 2,000 synthetic; 260 input features and 64 latent dimensions).
+All 14 environment tests passed with no failures or skips. They cover observation
+bounds, reproducibility, bidding, concessions, commissions, blocked offers,
+rewards, termination, compliance, surplus conservation and combined workshop
+compatibility. The tests and validator must be rerun after resolving the merge.
+These checks do not demonstrate policy convergence or real-world medical validity.
 
 ## Environment interface (shared contract for all modules)
 
@@ -183,6 +200,7 @@ Prices are normalized by 2,000,000 USD.
 | 10 | Time remaining (fraction) |
 | 11 | Private value: buyer's value estimate / seller's reservation price / broker's (less noisy) value estimate |
 | 12–13 | Relative price ratios, x10 scaled. Buyer: last bid/estimate−1, estimate/listing−1. Broker: offered bid/estimate−1, listing/estimate−1. Seller: bid·(1−commission)/reservation−1 (≥ 0 ⇔ acceptable net of the fee), listing/reservation−1 |
+| 14–77 | Optional standardized AE latent code (64 dimensions) |
 
 Index 11 contains the MLP-based private value estimate for the buyer when W2 is enabled. The corresponding relative-price features are derived from this estimate.
 
@@ -198,15 +216,15 @@ The autoencoder compresses the original property representation but augments, ra
 remediation cost; seller = price·(1 − commission) − reservation; broker =
 price·commission. Every round without a deal costs the buyer and seller 0.02 and
 the broker 0.002; reaching the deadline costs everybody 0.05; withdrawing costs
-what waiting out the deadline would have cost. The broker's trade-off: a higher
+the undiscounted cost of waiting out the deadline. The broker's trade-off: a higher
 commission raises its income per deal but lowers the seller's net, so the seller
 rejects more bids; withholding low bids delays the deal but can push the buyer to
-bid higher (the broker–seller collusion channel studied in the analysis).
+bid higher (a potential strategic interaction to be investigated, not proof of collusion).
 
 **Compliance (W6):** c = (feature[3] + 1) / 2. If c < 0.7 the buyer pays
-`rate · (0.7 − c) · true_value` as remediation; rate = 0.3 with synthetic properties
-and `pool_remediation_rate` = 1.0 with the Ames pool (real properties have a small
-compliance gap, so 0.3 made it irrelevant).
+`rate · (0.7 − c) · true_value` as remediation; rate = 0.3 with the original synthetic MVP
+and `pool_remediation_rate` = 1.0 with the Ames pool (including its generated rows).
+The compliance threshold is a simulated remediation rule, not a regulatory authorization requirement.
 
 ## Status
 
@@ -222,12 +240,16 @@ compliance gap, so 0.3 made it irrelevant).
 - [x] Held-out greedy evaluation and policy diagnostics
 - [x] Initial MLP, autoencoder and synthetic-data ablations
 - [x] Initial W6 compliance and remediation model
-- [x] Property pool and environment validation
+- [x] Property pool and environment validation before merge (14/14 tests)
+- [ ] Post-merge integration validation
 - [ ] Combined MLP, autoencoder and GAN experiments
+- [x] Extended heuristic suite and analysis modules contributed
+- [ ] Verify merged heuristic and evaluation compatibility
 - [ ] Extended adaptive baseline evaluation
 - [ ] Representation and generative quality analysis
 - [ ] Medical constraint validation and interpretability
-- [ ] Emergent behavior and multi-agent game-theoretic analysis
+- [x] Incoming ablation, failure, game-theoretic and robustness analysis artifacts
+- [ ] Validate and consolidate emergent behavior and game-theoretic analysis
 - [ ] Robustness, scalability and generalization experiments
 - [ ] Final report and reproducibility package
 - [ ] Video demonstration
@@ -236,7 +258,7 @@ compliance gap, so 0.3 made it irrelevant).
 
 ## Preliminary Experimental Results
 
-The current experiments evaluate greedy policies over 500 held-out episodes per training seed, using seeds 42, 43 and 44.
+The following pre-merge Ames experiments evaluate greedy policies over 500 held-out episodes per training seed, using seeds 42, 43 and 44.
 
 | Configuration | Agents | Deal rate | Buyer reward | Seller reward | Broker reward | Mean rounds |
 |---|---:|---:|---:|---:|---:|---:|
