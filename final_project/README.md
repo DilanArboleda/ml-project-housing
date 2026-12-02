@@ -13,17 +13,22 @@ a WGAN-GP for synthetic properties (W5) are being integrated (see Status).
 final_project/
 ├── src/
 │   ├── agents/
-│   │   ├── rl_agents.py      # DQN agent (own Q-network + replay buffer per agent)
-│   │   └── heuristic.py      # W1 rule-based baselines
+│   │   ├── rl_agents.py          # DQN agent (own Q-network + replay buffer per agent)
+│   │   ├── heuristic.py          # W1 rule-based baselines (Fixed, CMA, 1.2x Markup, Broker)
+│   │   └── property_gan.py       # W5 WGAN-GP synthetic medical property generator & GANMarketEnv
 │   ├── environment/
-│   │   └── market_env.py     # Turn-based market (buyer -> broker -> seller)
+│   │   └── market_env.py         # Turn-based market (buyer -> broker -> seller)
 │   ├── data/
 │   │   ├── ames_preprocessing.py   # W1 AmesPreprocessor (unchanged copy)
 │   │   └── build_property_pool.py  # Ames CSV + splits.json -> data/property_pool.npz
-│   ├── utils/config.py       # All hyperparameters (MarketConfig)
-│   ├── train.py              # Multi-agent training loop
-│   ├── evaluate.py           # Greedy held-out evaluation + policy diagnostics
-│   └── plots.py              # Report figures (learning curves, eval, policies)
+│   ├── models/
+│   │   └── price_model.py        # W2 MLP price predictor (HousingMLP)
+│   ├── utils/config.py           # All hyperparameters (MarketConfig)
+│   ├── train.py                  # Multi-agent training loop
+│   ├── evaluate.py               # Held-out evaluation, policy diagnostics, ablations & failure analysis
+│   ├── multi_agent_analysis.py   # Game theory (Nash/Pareto/PoA), emergent behavior & robustness sweeps
+│   ├── plots.py                  # Report figures (learning curves, eval, policies)
+│   └── plots_miguel.py           # Multi-agent & WGAN-GP diagnostic figures -> results/figures/
 ├── data/                     # raw/AmesHousing.csv, splits.json, property_pool.npz
 ├── notebooks/                # Analysis and visualisation
 ├── results/                  # Checkpoints, logs, figures
@@ -60,8 +65,18 @@ python -m src.train --episodes 2000 --seed 44 --broker
 # Greedy evaluation on held-out scenarios (+ learned-policy diagnostics)
 python -m src.evaluate --seeds 42 43 44 --diagnose --broker
 
+# Full comparative evaluation, controlled ablations & 6-regime failure analysis
+python -m src.evaluate --seeds 42 43 44 --diagnose --broker --full
+
+# Train & evaluate W5 WGAN-GP synthetic medical property manifold
+python -m src.agents.property_gan --epochs 250 --seed 42
+
+# Game theory (Nash, Pareto, Price of Anarchy), emergent dynamics & robustness sweeps
+python -m src.multi_agent_analysis --seeds 42 43 44 --episodes 250
+
 # Report figures -> results/figures/
 python -m src.plots
+python -m src.plots_miguel
 ```
 
 ### Real Ames properties
@@ -126,7 +141,8 @@ compliance gap, so 0.3 made it irrelevant).
 ## Status
 
 - [x] Turn-based environment, DQN buyer / seller / broker, training loop
-- [x] W1 heuristic baselines, held-out evaluation, policy diagnostics
-- [x] Real Ames property pool (train on val, evaluate on test)
-- [ ] W2 MLP estimate, W4 latent state, W5 synthetic properties (W2 MLP estimate, W4 latent state, W5 synthetic properties)
-- [ ] Ablations, emergent-behaviour analysis, W6 saliency, report, video
+- [x] W1 heuristic baselines (`FixedBuyer`, `CMABuyer`, `Markup120Seller`, `HeuristicBroker`), held-out evaluation, policy diagnostics
+- [x] Real Ames property pool (`--pool`, W2 MLP estimate via `src/models/price_model.py`, train on val, evaluate on test)
+- [x] W5 WGAN-GP synthetic medical properties (`src/agents/property_gan.py` & `GANMarketEnv`)
+- [x] Ablations (No-RL, No-GAN, No-Broker; W4 AE ablation pending `state_encoder.py`), 6-regime failure analysis, Nash/Pareto game theory, emergent-behaviour & robustness metrics
+- [ ] W4 latent state (`state_encoder.py`), W6 saliency, final merged report, video
