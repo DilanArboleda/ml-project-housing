@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 
 from src.environment.market_env import MedicalMarketEnv
-from src.train import play_episode, make_agents, with_overrides, run_name
+from src.train import play_episode, make_agents, with_overrides, run_name, variant_suffix
 from src.agents.heuristic import HeuristicBuyer, HeuristicSeller, HeuristicBroker
 from src.utils.config import CONFIG
 
@@ -132,8 +132,11 @@ def print_table(results, with_broker_cols):
         print(line)
 
 
-def main(seeds, n_episodes, run_diagnose=False, with_broker=False):
-    cfg0 = with_overrides(CONFIG, use_broker=False)
+def main(seeds, n_episodes, run_diagnose=False, with_broker=False, pool_path="", use_mlp=True):
+    # with a pool, evaluate on the held-out 'test' properties (agents trained on 'val')
+    base = with_overrides(CONFIG, pool_path=pool_path, pool_split="test", use_mlp_estimate=use_mlp)
+    suffix = variant_suffix(base)
+    cfg0 = with_overrides(base, use_broker=False)
     env0 = MedicalMarketEnv(cfg0)
     hb, hs, hk = HeuristicBuyer(), HeuristicSeller(), HeuristicBroker()
 
@@ -160,7 +163,7 @@ def main(seeds, n_episodes, run_diagnose=False, with_broker=False):
 
     results_b = {}
     if with_broker:
-        cfg1 = with_overrides(CONFIG, use_broker=True)
+        cfg1 = with_overrides(base, use_broker=True)
         env1 = MedicalMarketEnv(cfg1)
         results_b = {"heuristic_all": [evaluate_pair(env1, {"buyer": hb, "seller": hs, "broker": hk}, n_episodes, config=cfg1)],
                      "rl_all": [], "rl_buyer_seller+heuristic_broker": [],
@@ -186,7 +189,7 @@ def main(seeds, n_episodes, run_diagnose=False, with_broker=False):
         print_diagnosis(tag, d)
 
     out = Path(CONFIG.results_dir); out.mkdir(parents=True, exist_ok=True)
-    with open(out / "eval_summary.json", "w") as f:
+    with open(out / f"eval_summary{suffix}.json", "w") as f:
         json.dump({"no_broker": results, "broker": results_b, "diagnoses": diagnoses}, f, indent=2)
 
 
@@ -196,5 +199,7 @@ if __name__ == "__main__":
     p.add_argument("--episodes", type=int, default=500)
     p.add_argument("--diagnose", action="store_true")
     p.add_argument("--broker", action="store_true", help="also evaluate the broker run")
+    p.add_argument("--pool", default="", help="property pool (.npz): evaluate on its held-out test rows")
+    p.add_argument("--no-mlp", action="store_true", help="evaluate the no-W2 ablation run")
     a = p.parse_args()
-    main(a.seeds, a.episodes, a.diagnose, a.broker)
+    main(a.seeds, a.episodes, a.diagnose, a.broker, a.pool, not a.no_mlp)

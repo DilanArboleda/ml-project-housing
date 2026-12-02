@@ -3,6 +3,7 @@ Figures for the report, generated from the training logs and eval_summary.json.
 
     python -m src.plots                       # reads results/, writes results/figures/
     python -m src.plots --results-dir results --out results/figures
+    python -m src.plots --suffix _ames        # runs trained on real Ames properties
 
 Outputs (PNG, 200 dpi, white background, sized for a LaTeX page):
     learning_curves_base.png    buyer + seller run
@@ -115,7 +116,7 @@ def learning_curves(results_dir, run, out):
     if not logs:
         print(f"[plots] no logs for run '{run}', skipping learning curves")
         return
-    with_broker = run == "broker"
+    with_broker = run.startswith("broker")
     any_log = next(iter(logs.values()))
     x = any_log["episode"]
     n_seeds = len(logs)
@@ -183,8 +184,8 @@ METRICS = [("deal_rate", "Deals closed (%)", 100.0, False),
            ("rounds", "Rounds to close", 1.0, False)]
 
 
-def eval_comparison(results_dir, out):
-    p = Path(results_dir) / "eval_summary.json"
+def eval_comparison(results_dir, out, suffix=""):
+    p = Path(results_dir) / f"eval_summary{suffix}.json"
     if not p.exists():
         print("[plots] eval_summary.json not found, skipping eval_comparison")
         return
@@ -231,7 +232,7 @@ def eval_comparison(results_dir, out):
     fig.suptitle("Held-out evaluation (bar = mean over training seeds, dots = individual seeds)",
                  x=0.01, ha="left", fontsize=10, color=INK2)
     fig.tight_layout(rect=(0, 0.06, 1, 0.95))
-    fig.savefig(out / "eval_comparison.png", dpi=DPI)
+    fig.savefig(out / f"eval_comparison{suffix}.png", dpi=DPI)
     plt.close(fig)
 
 
@@ -241,8 +242,8 @@ def _diag_keys(ev, prefix):
     return sorted(ks, key=lambda k: int(re.search(r"seed(\d+)", k).group(1)))
 
 
-def seller_policy(results_dir, out):
-    p = Path(results_dir) / "eval_summary.json"
+def seller_policy(results_dir, out, suffix=""):
+    p = Path(results_dir) / f"eval_summary{suffix}.json"
     if not p.exists():
         return
     with open(p) as f:
@@ -277,13 +278,13 @@ def seller_policy(results_dir, out):
               loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=2, fontsize=8)
     ax.set_title("Does the seller accept the right bids?")
     fig.tight_layout()
-    fig.savefig(out / "seller_policy.png", dpi=DPI)
+    fig.savefig(out / f"seller_policy{suffix}.png", dpi=DPI)
     plt.close(fig)
 
 
 # ---- figure 4: broker policy --------------------------------------------- #
-def broker_policy(results_dir, out):
-    p = Path(results_dir) / "eval_summary.json"
+def broker_policy(results_dir, out, suffix=""):
+    p = Path(results_dir) / f"eval_summary{suffix}.json"
     if not p.exists():
         return
     with open(p) as f:
@@ -322,18 +323,18 @@ def broker_policy(results_dir, out):
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=4, fontsize=8, bbox_to_anchor=(0.5, -0.01))
     fig.tight_layout(rect=(0, 0.08, 1, 1))
-    fig.savefig(out / "broker_policy.png", dpi=DPI)
+    fig.savefig(out / f"broker_policy{suffix}.png", dpi=DPI)
     plt.close(fig)
 
 
-def main(results_dir, out_dir):
+def main(results_dir, out_dir, suffix=""):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    learning_curves(results_dir, "base", out)
-    learning_curves(results_dir, "broker", out)
-    eval_comparison(results_dir, out)
-    seller_policy(results_dir, out)
-    broker_policy(results_dir, out)
+    learning_curves(results_dir, "base" + suffix, out)
+    learning_curves(results_dir, "broker" + suffix, out)
+    eval_comparison(results_dir, out, suffix)
+    seller_policy(results_dir, out, suffix)
+    broker_policy(results_dir, out, suffix)
     print(f"Figures written to {out}")
 
 
@@ -341,5 +342,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--results-dir", default="results")
     ap.add_argument("--out", default="results/figures")
+    ap.add_argument("--suffix", default="", help="'_ames' for the runs on real Ames properties")
     a = ap.parse_args()
-    main(a.results_dir, a.out)
+    main(a.results_dir, a.out, a.suffix)

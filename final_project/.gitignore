@@ -11,3 +11,4 @@ logs/
 *.pth
 *.pkl
 *.log
+train_log_*.json

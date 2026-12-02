@@ -91,10 +91,29 @@ class MedicalMarketEnv(gym.Env):
         self.price_scale = float(hi)
         self.base_price = 0.5 * (lo + hi)
 
+        # Optional pool of real (Ames) properties built by src/data/build_property_pool.py.
+        # Without it the env samples synthetic properties (original MVP behaviour).
+        self.pool = None
+        if getattr(config, "pool_path", ""):
+            d = np.load(config.pool_path, allow_pickle=False)
+            keep = d["split"] == config.pool_split
+            mult = config.medical_price_multiplier
+            self.pool = {"features": d["features"][keep].astype(np.float32),
+                         "price": d["price"][keep].astype(np.float64) * mult}
+            if "mlp_estimate" in d.files and config.use_mlp_estimate:              # W2 MLP prediction, replaces the synthetic noise
+                self.pool["estimate"] = d["mlp_estimate"][keep].astype(np.float64) * mult
+            self.pool_n = int(keep.sum())
+            if self.pool_n == 0 or self.pool["features"].shape[1] != config.feature_dim:
+                raise ValueError(f"bad pool: {self.pool_n} rows for split '{config.pool_split}', "
+                                 f"{self.pool['features'].shape[1]} features")
+        self.property_id = -1
+
         obs_dim = config.feature_dim + 6
         self.obs_dim = obs_dim
+        # Features and ratios are not clipped; the x10 price ratios reach ~8.6, so the
+        # declared bounds are loose (they are not enforced).
         self.observation_space = spaces.Box(
-            low=-2.0, high=2.0, shape=(obs_dim,), dtype=np.float32
+            low=-10.0, high=10.0, shape=(obs_dim,), dtype=np.float32
         )
         self.buyer_action_space = spaces.Discrete(config.buyer_action_dim)
         self.seller_action_space = spaces.Discrete(config.seller_action_dim)
@@ -131,7 +150,9 @@ class MedicalMarketEnv(gym.Env):
 
     def _remediation_cost(self) -> float:
         gap = max(0.0, self.config.compliance_threshold - self.compliance_score(self.current_property))
-        return self.config.compliance_remediation_rate * gap * self.true_value
+        rate = (self.config.pool_remediation_rate if self.pool is not None
+                else self.config.compliance_remediation_rate)
+        return rate * gap * self.true_value
 
     def _market_obs(self, bid: float) -> np.ndarray:
         return np.concatenate([
@@ -167,12 +188,20 @@ class MedicalMarketEnv(gym.Env):
         if seed is not None:
             self.rng = np.random.default_rng(seed)
 
-        self.current_property = self._sample_property()
-        self.true_value = self._true_value(self.current_property)
+        if self.pool is not None:                       # a real property from the pool
+            self.property_id = int(self.rng.integers(self.pool_n))
+            self.current_property = self.pool["features"][self.property_id]
+            self.true_value = float(self.pool["price"][self.property_id])
+        else:                                           # synthetic property (MVP)
+            self.current_property = self._sample_property()
+            self.true_value = self._true_value(self.current_property)
         self.listing_price = self.true_value * self.rng.uniform(1.0, 1.3)
         self.reservation_price = self.true_value * self.rng.uniform(0.7, 0.95)
-        self.buyer_value_estimate = self.true_value * (
-            1.0 + self.rng.normal(0.0, self.config.buyer_value_noise))
+        if self.pool is not None and "estimate" in self.pool:
+            self.buyer_value_estimate = float(self.pool["estimate"][self.property_id])
+        else:
+            self.buyer_value_estimate = self.true_value * (
+                1.0 + self.rng.normal(0.0, self.config.buyer_value_noise))
         # drawn only when a broker exists so no-broker runs keep identical RNG streams
         self.broker_value_estimate = self.true_value * (
             1.0 + self.rng.normal(0.0, self.config.broker_value_noise)) if self.use_broker else 0.0

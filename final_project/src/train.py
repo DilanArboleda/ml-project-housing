@@ -25,8 +25,15 @@ from src.agents.rl_agents import DQNAgent
 from src.utils.config import CONFIG
 
 
+def variant_suffix(config) -> str:
+    if not config.pool_path:
+        return ""
+    return "_ames" if config.use_mlp_estimate else "_ames_nomlp"
+
+
 def run_name(config) -> str:
-    return "broker" if config.use_broker else "base"
+    """base / broker, plus '_ames' when real Ames properties are used."""
+    return ("broker" if config.use_broker else "base") + variant_suffix(config)
 
 
 def with_overrides(config, **kw):
@@ -131,13 +138,18 @@ LOG_KEYS = ["episode", "buyer_reward", "seller_reward", "broker_reward", "deal",
             "expired", "buyer_loss", "seller_loss", "broker_loss", "eps"]
 
 
-def train(config=None, n_episodes=None, seed=None, use_broker=None, save=True):
+def train(config=None, n_episodes=None, seed=None, use_broker=None, pool_path=None, save=True,
+          use_mlp_estimate=None):
     config = config or CONFIG
     overrides = {}
     if seed is not None:
         overrides["seed"] = seed
     if use_broker is not None:
         overrides["use_broker"] = use_broker
+    if pool_path is not None:
+        overrides["pool_path"] = pool_path
+    if use_mlp_estimate is not None:
+        overrides["use_mlp_estimate"] = use_mlp_estimate
     config = with_overrides(config, **overrides)
     n_episodes = n_episodes or config.n_episodes
     run = run_name(config)
@@ -183,5 +195,10 @@ if __name__ == "__main__":
     parser.add_argument("--episodes", type=int, default=CONFIG.n_episodes)
     parser.add_argument("--seed", type=int, default=CONFIG.seed)
     parser.add_argument("--broker", action="store_true", help="add the broker agent")
+    parser.add_argument("--pool", default=None,
+                        help="property pool (.npz) to use real Ames properties, e.g. data/property_pool.npz")
+    parser.add_argument("--no-mlp", action="store_true",
+                        help="ablation: buyer uses the synthetic noisy estimate instead of the W2 MLP")
     args = parser.parse_args()
-    train(n_episodes=args.episodes, seed=args.seed, use_broker=args.broker)
+    train(n_episodes=args.episodes, seed=args.seed, use_broker=args.broker, pool_path=args.pool,
+          use_mlp_estimate=not args.no_mlp)

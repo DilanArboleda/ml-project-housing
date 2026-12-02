@@ -28,6 +28,21 @@ class MarketConfig:
     # (relative std). Later this is replaced by the W2 MLP price predictor.
     buyer_value_noise: float = 0.10
 
+    # --- Real properties (Ames) ---
+    # pool_path "" keeps the synthetic properties of the MVP. With a pool, agents
+    # TRAIN on pool_split='val' and are EVALUATED on 'test' (the W2 MLP was fitted
+    # on the train split, so its estimates are honest only on unseen rows).
+    pool_path: str = ""
+    pool_split: str = "val"
+    medical_price_multiplier: float = 3.0   # Ames houses -> medical properties ($160k median -> $480k)
+    # With real properties the compliance gap is small (mean c = 0.72), so the synthetic-MVP
+    # rate (0.3) made remediation ~$6k per deal: irrelevant. At 1.0 a property with c = 0.5
+    # costs 20% of its value to bring up to standard (~$21k average over all deals, ~20% of the
+    # joint surplus), so compliance genuinely shapes bids (W6).
+    pool_remediation_rate: float = 1.0
+    # False = ablation 'no W2': the buyer's estimate is the synthetic noisy one, not the MLP.
+    use_mlp_estimate: bool = True
+
     # --- Buyer agent ---
     buyer_action_dim: int = 4               # 0=pass, 1=low (65%L), 2=mid (75%L), 3=high (85%L)
     buyer_gamma: float = 0.95

@@ -17,10 +17,14 @@ final_project/
 │   │   └── heuristic.py      # W1 rule-based baselines
 │   ├── environment/
 │   │   └── market_env.py     # Turn-based market (buyer -> broker -> seller)
+│   ├── data/
+│   │   ├── ames_preprocessing.py   # W1 AmesPreprocessor (unchanged copy)
+│   │   └── build_property_pool.py  # Ames CSV + splits.json -> data/property_pool.npz
 │   ├── utils/config.py       # All hyperparameters (MarketConfig)
 │   ├── train.py              # Multi-agent training loop
 │   ├── evaluate.py           # Greedy held-out evaluation + policy diagnostics
 │   └── plots.py              # Report figures (learning curves, eval, policies)
+├── data/                     # raw/AmesHousing.csv, splits.json, property_pool.npz
 ├── notebooks/                # Analysis and visualisation
 ├── results/                  # Checkpoints, logs, figures
 └── report/                   # LaTeX report
@@ -58,6 +62,21 @@ python -m src.evaluate --seeds 42 43 44 --diagnose --broker
 
 # Report figures -> results/figures/
 python -m src.plots
+```
+
+### Real Ames properties
+
+Put `AmesHousing.csv` in `data/raw/` and `splits.json` in `data/`, then build the pool
+and add `--pool` to every command. Agents train on the `val` rows and are evaluated on
+the held-out `test` rows. Run names get the suffix `_ames` (checkpoints, logs,
+`eval_summary_ames.json`).
+
+```bash
+python -m src.data.build_property_pool --csv data/raw/AmesHousing.csv --splits data/splits.json --out data/property_pool.npz
+python -m src.train --episodes 2000 --seed 42 --pool data/property_pool.npz
+python -m src.train --episodes 2000 --seed 42 --pool data/property_pool.npz --broker
+python -m src.evaluate --seeds 42 43 44 --diagnose --broker --pool data/property_pool.npz
+python -m src.plots --suffix _ames
 ```
 
 Outputs: `results/checkpoints/<role>_dqn_<run>_seed<N>.pt`,
@@ -100,11 +119,14 @@ rejects more bids; withholding low bids delays the deal but can push the buyer t
 bid higher (the broker–seller collusion channel studied in the analysis).
 
 **Compliance (W6):** c = (feature[3] + 1) / 2. If c < 0.7 the buyer pays
-`0.3 · (0.7 − c) · true_value` as remediation.
+`rate · (0.7 − c) · true_value` as remediation; rate = 0.3 with synthetic properties
+and `pool_remediation_rate` = 1.0 with the Ames pool (real properties have a small
+compliance gap, so 0.3 made it irrelevant).
 
 ## Status
 
 - [x] Turn-based environment, DQN buyer / seller / broker, training loop
 - [x] W1 heuristic baselines, held-out evaluation, policy diagnostics
-- [ ] Real Ames properties in the environment (W2 MLP estimate, W4 latent state, W5 synthetic properties)
+- [x] Real Ames property pool (train on val, evaluate on test)
+- [ ] W2 MLP estimate, W4 latent state, W5 synthetic properties (W2 MLP estimate, W4 latent state, W5 synthetic properties)
 - [ ] Ablations, emergent-behaviour analysis, W6 saliency, report, video
