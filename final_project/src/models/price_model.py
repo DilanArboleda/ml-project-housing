@@ -125,6 +125,13 @@ def add_estimates(pool_path, model, meta, out_ckpt):
     print(f"Added 'mlp_estimate' to {pool_path}; checkpoint -> {out_ckpt}")
 
 
+def load_price_model(path):
+    ck = torch.load(path, map_location="cpu", weights_only=False)
+    model = HousingMLP(ck["input_dim"])
+    model.load_state_dict(ck["model_state_dict"]); model.eval()
+    return model, ck
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default="data/raw/AmesHousing.csv")

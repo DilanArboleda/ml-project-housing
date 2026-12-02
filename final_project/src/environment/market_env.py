@@ -23,7 +23,7 @@ prices normalised by `price_scale`):
                           seller -> its reservation price
                           broker -> its (less noisy) estimate of the true value
     12-13 x10-scaled price ratios computed from the above
-          buyer : est/listing-1,   own last bid/est-1
+          buyer : own last bid/est-1, est/listing-1
           seller: bid*(1-commission)/reservation-1 (>= 0 means acceptable net of the
                   broker's fee),  listing/reservation-1
           broker: offered bid/est-1,  listing/est-1
@@ -96,25 +96,46 @@ class MedicalMarketEnv(gym.Env):
         self.pool = None
         if getattr(config, "pool_path", ""):
             d = np.load(config.pool_path, allow_pickle=False)
-            keep = d["split"] == config.pool_split
+            splits = [config.pool_split]
+            if config.use_synth and config.pool_split == "val":
+                splits.append("synth")
+            keep = np.isin(d["split"], splits)
             mult = config.medical_price_multiplier
             self.pool = {"features": d["features"][keep].astype(np.float32),
                          "price": d["price"][keep].astype(np.float64) * mult}
             if "mlp_estimate" in d.files and config.use_mlp_estimate:              # W2 MLP prediction, replaces the synthetic noise
                 self.pool["estimate"] = d["mlp_estimate"][keep].astype(np.float64) * mult
+            if config.use_latent:
+                if "latent" not in d.files:
+                    raise ValueError("use_latent needs 'latent' in the pool: run src.models.autoencoder")
+                self.pool["latent"] = d["latent"][keep].astype(np.float32)
             self.pool_n = int(keep.sum())
             if self.pool_n == 0 or self.pool["features"].shape[1] != config.feature_dim:
                 raise ValueError(f"bad pool: {self.pool_n} rows for split '{config.pool_split}', "
                                  f"{self.pool['features'].shape[1]} features")
         self.property_id = -1
 
-        obs_dim = config.feature_dim + 6
+        obs_dim = config.feature_dim + 6 + (config.latent_dim if config.use_latent else 0)
         self.obs_dim = obs_dim
-        # Features and ratios are not clipped; the x10 price ratios reach ~8.6, so the
-        # declared bounds are loose (they are not enforced).
+
+        # Property features are bounded, while normalized prices,
+        # relative price ratios and standardized latent codes are unbounded.
+        obs_low = np.full(obs_dim, -np.inf, dtype=np.float32)
+        obs_high = np.full(obs_dim, np.inf, dtype=np.float32)
+
+        obs_low[:config.feature_dim] = -1.0
+        obs_high[:config.feature_dim] = 1.0
+
+        # Remaining negotiation time is a fraction in [0, 1].
+        obs_low[10] = 0.0
+        obs_high[10] = 1.0
+
         self.observation_space = spaces.Box(
-            low=-10.0, high=10.0, shape=(obs_dim,), dtype=np.float32
+            low=obs_low,
+            high=obs_high,
+            dtype=np.float32,
         )
+
         self.buyer_action_space = spaces.Discrete(config.buyer_action_dim)
         self.seller_action_space = spaces.Discrete(config.seller_action_dim)
         self.broker_action_space = spaces.Discrete(config.broker_action_dim)
@@ -163,9 +184,11 @@ class MedicalMarketEnv(gym.Env):
         ]).astype(np.float32)
 
     def _assemble(self, bid: float, private: float, rel_bid: float, rel_listing: float):
-        return np.concatenate([self._market_obs(bid), [private / self.price_scale],
-                               [self.REL_SCALE * rel_bid, self.REL_SCALE * rel_listing]]
-                              ).astype(np.float32)
+        obs = np.concatenate([self._market_obs(bid), [private / self.price_scale],
+                              [self.REL_SCALE * rel_bid, self.REL_SCALE * rel_listing]])
+        if self.config.use_latent:                       # W4 code, appended after the 14 base entries
+            obs = np.concatenate([obs, self.pool["latent"][self.property_id]])
+        return obs.astype(np.float32)
 
     def buyer_obs(self) -> np.ndarray:
         est, listing, bid = self.buyer_value_estimate, self.listing_price, self.offered_bid

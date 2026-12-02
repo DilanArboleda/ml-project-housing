@@ -1,14 +1,35 @@
+# Python cache
 __pycache__/
 *.py[cod]
+
+# Virtual environments
 venv/
 .venv/
+
+# Jupyter
 .ipynb_checkpoints/
-data/
-results/checkpoints/
-results/figures/*.png
-logs/
+
+# Raw and generated datasets
+/data/raw/
+/data/*.npz
+
+# Temporary model artifacts
 *.pt
 *.pth
 *.pkl
+
+# Preserve trained project checkpoints
+!/results/checkpoints/
+!/results/checkpoints/*.pt
+
+# Runtime logs
+/logs/
 *.log
-train_log_*.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local editor settings
+.vscode/
+.idea/

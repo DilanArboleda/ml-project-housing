@@ -132,9 +132,11 @@ def print_table(results, with_broker_cols):
         print(line)
 
 
-def main(seeds, n_episodes, run_diagnose=False, with_broker=False, pool_path="", use_mlp=True):
+def main(seeds, n_episodes, run_diagnose=False, with_broker=False, pool_path="", use_mlp=True,
+         use_latent=False, use_synth=False):
     # with a pool, evaluate on the held-out 'test' properties (agents trained on 'val')
-    base = with_overrides(CONFIG, pool_path=pool_path, pool_split="test", use_mlp_estimate=use_mlp)
+    base = with_overrides(CONFIG, pool_path=pool_path, pool_split="test", use_mlp_estimate=use_mlp,
+                          use_latent=use_latent, use_synth=use_synth)
     suffix = variant_suffix(base)
     cfg0 = with_overrides(base, use_broker=False)
     env0 = MedicalMarketEnv(cfg0)
@@ -201,5 +203,7 @@ if __name__ == "__main__":
     p.add_argument("--broker", action="store_true", help="also evaluate the broker run")
     p.add_argument("--pool", default="", help="property pool (.npz): evaluate on its held-out test rows")
     p.add_argument("--no-mlp", action="store_true", help="evaluate the no-W2 ablation run")
+    p.add_argument("--ae", action="store_true", help="evaluate the run trained with the W4 latent")
+    p.add_argument("--synth", action="store_true", help="evaluate the run trained with W5 synthetic data")
     a = p.parse_args()
-    main(a.seeds, a.episodes, a.diagnose, a.broker, a.pool, not a.no_mlp)
+    main(a.seeds, a.episodes, a.diagnose, a.broker, a.pool, not a.no_mlp, a.ae, a.synth)

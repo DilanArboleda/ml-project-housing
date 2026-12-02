@@ -42,6 +42,12 @@ class MarketConfig:
     pool_remediation_rate: float = 1.0
     # False = ablation 'no W2': the buyer's estimate is the synthetic noisy one, not the MLP.
     use_mlp_estimate: bool = True
+    # W4: append the autoencoder code of the property (latent_dim values) to every observation.
+    use_latent: bool = False
+    latent_dim: int = 64
+    # W5: also train on WGAN-GP synthetic properties (split 'synth' of the pool). Evaluation
+    # (pool_split='test') never includes them.
+    use_synth: bool = False
 
     # --- Buyer agent ---
     buyer_action_dim: int = 4               # 0=pass, 1=low (65%L), 2=mid (75%L), 3=high (85%L)

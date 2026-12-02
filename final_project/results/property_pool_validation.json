@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "total_properties": 2880,
+  "validation_properties": 440,
+  "test_properties": 440,
+  "synthetic_properties": 2000,
+  "environment_feature_dim": 8,
+  "preprocessed_feature_dim": 260,
+  "latent_dim": 64,
+  "latent_min": -10.84207820892334,
+  "latent_max": 10.613901138305664,
+  "compliance_consistent": true,
+  "finite_arrays": true,
+  "positive_prices": true,
+  "positive_mlp_estimates": true,
+  "dataset_splits_disjoint": true
+}

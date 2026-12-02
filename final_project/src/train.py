@@ -28,7 +28,8 @@ from src.utils.config import CONFIG
 def variant_suffix(config) -> str:
     if not config.pool_path:
         return ""
-    return "_ames" if config.use_mlp_estimate else "_ames_nomlp"
+    return ("_ames" + ("" if config.use_mlp_estimate else "_nomlp")
+            + ("_ae" if config.use_latent else "") + ("_synth" if config.use_synth else ""))
 
 
 def run_name(config) -> str:
@@ -139,7 +140,7 @@ LOG_KEYS = ["episode", "buyer_reward", "seller_reward", "broker_reward", "deal",
 
 
 def train(config=None, n_episodes=None, seed=None, use_broker=None, pool_path=None, save=True,
-          use_mlp_estimate=None):
+          use_mlp_estimate=None, use_latent=None, use_synth=None):
     config = config or CONFIG
     overrides = {}
     if seed is not None:
@@ -150,6 +151,10 @@ def train(config=None, n_episodes=None, seed=None, use_broker=None, pool_path=No
         overrides["pool_path"] = pool_path
     if use_mlp_estimate is not None:
         overrides["use_mlp_estimate"] = use_mlp_estimate
+    if use_latent is not None:
+        overrides["use_latent"] = use_latent
+    if use_synth is not None:
+        overrides["use_synth"] = use_synth
     config = with_overrides(config, **overrides)
     n_episodes = n_episodes or config.n_episodes
     run = run_name(config)
@@ -199,6 +204,8 @@ if __name__ == "__main__":
                         help="property pool (.npz) to use real Ames properties, e.g. data/property_pool.npz")
     parser.add_argument("--no-mlp", action="store_true",
                         help="ablation: buyer uses the synthetic noisy estimate instead of the W2 MLP")
+    parser.add_argument("--ae", action="store_true", help="W4: append the autoencoder latent code to the state")
+    parser.add_argument("--synth", action="store_true", help="W5: also train on WGAN-GP synthetic properties")
     args = parser.parse_args()
     train(n_episodes=args.episodes, seed=args.seed, use_broker=args.broker, pool_path=args.pool,
-          use_mlp_estimate=not args.no_mlp)
+          use_mlp_estimate=not args.no_mlp, use_latent=args.ae, use_synth=args.synth)

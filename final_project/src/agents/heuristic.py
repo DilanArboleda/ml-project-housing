@@ -1,13 +1,22 @@
 """
 Heuristic baseline agents (Workshop 1 transfer).
-Non-learning baselines against which the RL agents are compared.
 
-Observation layout (both agents, shape = feature_dim + 4 = 12):
-    [0:8]  property features   [8] bid   [9] listing   [10] time   [11] private
-    private = buyer's value estimate (buyer) / reservation price (seller)
-All prices are normalised by the same price_scale.
+Non-learning policies against which the reinforcement learning
+agents are evaluated.
 
-All agents accept `greedy` so they are interchangeable with DQNAgent.act().
+Observation layout:
+    [0:8]  Interpretable property features
+    [8]    Visible bid
+    [9]    Listing price
+    [10]   Remaining negotiation time
+    [11]   Private agent information
+    [12:14] Relative price ratios
+    [14:]  Optional autoencoder latent representation
+
+All prices are normalized using the environment price scale.
+
+The agents accept the `greedy` argument for compatibility with
+DQNAgent.act().
 """
 from __future__ import annotations
 import numpy as np
@@ -48,6 +57,12 @@ class HeuristicSeller:
 
 
 class HeuristicBroker:
-    """Fixed rule: always forward the bid and charge the mid commission (action 2 = 2%)."""
-    def act(self, obs: np.ndarray, greedy: bool = True, info: dict | None = None) -> int:
+    """Forward every positive bid and charge a fixed 4% commission."""
+
+    def act(
+        self,
+        obs: np.ndarray,
+        greedy: bool = True,
+        info: dict | None = None,
+    ) -> int:
         return 2
