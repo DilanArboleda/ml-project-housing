@@ -242,7 +242,8 @@ The compliance threshold is a simulated remediation rule, not a regulatory autho
 - [x] Initial W6 compliance and remediation model
 - [x] Property pool and environment validation before merge (14/14 tests)
 - [ ] Post-merge integration validation
-- [ ] Combined MLP, autoencoder and GAN experiments
+- [x] Combined MLP, autoencoder and GAN experiments
+      (two-agent and three-agent configurations, seeds 42, 43 and 44)
 - [x] Extended heuristic suite and analysis modules contributed
 - [ ] Verify merged heuristic and evaluation compatibility
 - [ ] Extended adaptive baseline evaluation
@@ -268,6 +269,8 @@ The following pre-merge Ames experiments evaluate greedy policies over 500 held-
 | Heuristic baseline | 3 | 52.0% | -0.193 | -0.191 | -0.032 | 10.1 |
 | MLP + AE + DQN | 3 | 72.5% | -0.106 | -0.159 | -0.012 | 7.7 |
 | MLP + GAN + DQN | 3 | 88.8% | -0.031 | -0.084 | +0.007 | 4.8 |
+| MLP + AE + GAN + DQN | 2 | 78.1% | -0.070 | -0.103 | — | 6.2 |
+| MLP + AE + GAN + DQN | 3 | 78.5% | -0.092 | -0.121 | -0.004 | 6.8 |
 
 The evaluated DQN policies achieve higher agreement rates and shorter negotiations than the current fixed-rule heuristic baselines.
 
@@ -276,3 +279,14 @@ Synthetic-data augmentation produces favorable results on held-out real properti
 The autoencoder configuration exhibits greater variability across training seeds in the three-agent setting. This behavior motivates further analysis of representation complexity, policy stability and inter-agent adaptation.
 
 All rewards are cumulative undiscounted episode rewards, expressed in normalized units. Negative rewards may reflect negotiation costs, unsuccessful transactions or unfavorable transaction surplus.
+
+
+### Combined Workshop Integration
+
+The combined MLP, autoencoder and WGAN-GP configuration was trained for 2,000 episodes using three independent agent-training seeds (42, 43 and 44) in both two-agent and three-agent settings.
+
+Held-out evaluation yielded mean deal completion rates of 78.1% without the broker and 78.5% with the broker.
+
+Although the combined configuration outperformed the standard heuristic baselines, it did not outperform the MLP and GAN configuration without latent augmentation. This suggests that increasing representation dimensionality does not necessarily improve negotiation policies under the current training budget.
+
+The combined three-agent configuration exhibited lower between-seed variability than the configurations using the autoencoder or GAN individually. Further analysis is required to determine the contributions of representation complexity, synthetic-to-real distribution differences and training duration.
