@@ -14,6 +14,34 @@
         "expired_rate": 0.346
       }
     ],
+    "heuristic_markup120": [
+      {
+        "deal_rate": 0.152,
+        "buyer_reward": -0.37890967337899556,
+        "seller_reward": -0.3639968380096191,
+        "broker_reward": 0.0,
+        "price_ratio": 0.9385284515118554,
+        "fee_rate": 0.0,
+        "blocked_frac": 0.0,
+        "rounds": 17.112,
+        "withdraw_rate": 0.0,
+        "expired_rate": 0.848
+      }
+    ],
+    "heuristic_cma": [
+      {
+        "deal_rate": 0.616,
+        "buyer_reward": -0.14590663742347726,
+        "seller_reward": -0.13361446205622862,
+        "broker_reward": 0.0,
+        "price_ratio": 0.9049077399705243,
+        "fee_rate": 0.0,
+        "blocked_frac": 0.0,
+        "rounds": 8.296,
+        "withdraw_rate": 0.0,
+        "expired_rate": 0.384
+      }
+    ],
     "rl_vs_rl": [
       {
         "deal_rate": 0.958,
@@ -129,6 +157,423 @@
       }
     ]
   },
-  "broker": {},
-  "diagnoses": {}
+  "broker": {
+    "heuristic_all": [
+      {
+        "deal_rate": 0.52,
+        "buyer_reward": -0.19347349785930287,
+        "seller_reward": -0.19135352508875558,
+        "broker_reward": -0.032498700481177055,
+        "price_ratio": 0.8935299710382163,
+        "fee_rate": 0.04,
+        "blocked_frac": 0.0,
+        "rounds": 10.12,
+        "withdraw_rate": 0.0,
+        "expired_rate": 0.48
+      }
+    ],
+    "heuristic_markup120_all": [
+      {
+        "deal_rate": 0.084,
+        "buyer_reward": -0.4110964910869508,
+        "seller_reward": -0.4034693918298701,
+        "broker_reward": -0.08063653249422086,
+        "price_ratio": 0.9433258871338885,
+        "fee_rate": 0.04,
+        "blocked_frac": 0.0,
+        "rounds": 18.404,
+        "withdraw_rate": 0.0,
+        "expired_rate": 0.916
+      }
+    ],
+    "rl_all": [
+      {
+        "deal_rate": 0.95,
+        "buyer_reward": 0.025288074052360266,
+        "seller_reward": -0.06596709618761332,
+        "broker_reward": 0.013646718143703062,
+        "price_ratio": 0.8263089413743362,
+        "fee_rate": 0.04433684210526316,
+        "blocked_frac": 0.0663939726939727,
+        "rounds": 3.252,
+        "withdraw_rate": 0.004,
+        "expired_rate": 0.046
+      },
+      {
+        "deal_rate": 0.922,
+        "buyer_reward": -0.03201650565236443,
+        "seller_reward": -0.06160953670007817,
+        "broker_reward": 0.0126796460950805,
+        "price_ratio": 0.8839840290943308,
+        "fee_rate": 0.05010845986984816,
+        "blocked_frac": 0.1258790731198626,
+        "rounds": 4.414,
+        "withdraw_rate": 0.01,
+        "expired_rate": 0.068
+      },
+      {
+        "deal_rate": 0.938,
+        "buyer_reward": -0.002282274669277288,
+        "seller_reward": -0.06408120091149554,
+        "broker_reward": 0.013633945763635563,
+        "price_ratio": 0.851568657727603,
+        "fee_rate": 0.04652452025586354,
+        "blocked_frac": 0.10484816827479367,
+        "rounds": 3.84,
+        "withdraw_rate": 0.014,
+        "expired_rate": 0.048
+      }
+    ],
+    "rl_buyer_seller+heuristic_broker": [
+      {
+        "deal_rate": 0.956,
+        "buyer_reward": 0.0377511050860938,
+        "seller_reward": -0.05148536528571084,
+        "broker_reward": 0.012675271629168263,
+        "price_ratio": 0.8258197670222315,
+        "fee_rate": 0.039999999999999994,
+        "blocked_frac": 0.0,
+        "rounds": 2.676,
+        "withdraw_rate": 0.006,
+        "expired_rate": 0.038
+      },
+      {
+        "deal_rate": 0.96,
+        "buyer_reward": 0.0034740950907047818,
+        "seller_reward": -0.028492085998619014,
+        "broker_reward": 0.01356411334688328,
+        "price_ratio": 0.8793577180380697,
+        "fee_rate": 0.04000000000000001,
+        "blocked_frac": 0.0,
+        "rounds": 3.03,
+        "withdraw_rate": 0.01,
+        "expired_rate": 0.03
+      },
+      {
+        "deal_rate": 0.96,
+        "buyer_reward": 0.026266927065370396,
+        "seller_reward": -0.037309542173942785,
+        "broker_reward": 0.013976994001860947,
+        "price_ratio": 0.8507285269096588,
+        "fee_rate": 0.04,
+        "blocked_frac": 0.0,
+        "rounds": 2.654,
+        "withdraw_rate": 0.008,
+        "expired_rate": 0.032
+      }
+    ],
+    "heuristic_buyer_seller+rl_broker": [
+      {
+        "deal_rate": 0.504,
+        "buyer_reward": -0.2131996781628031,
+        "seller_reward": -0.21338860130338685,
+        "broker_reward": -0.03345015923373745,
+        "price_ratio": 0.892459698799745,
+        "fee_rate": 0.04587301587301588,
+        "blocked_frac": 0.09453842742225095,
+        "rounds": 11.038,
+        "withdraw_rate": 0.0,
+        "expired_rate": 0.496
+      },
+      {
+        "deal_rate": 0.496,
+        "buyer_reward": -0.22209425433323002,
+        "seller_reward": -0.22140901837822266,
+        "broker_reward": -0.03504021094257798,
+        "price_ratio": 0.8967327915956279,
+        "fee_rate": 0.04596774193548386,
+        "blocked_frac": 0.11725590357355063,
+        "rounds": 11.384,
+        "withdraw_rate": 0.0,
+        "expired_rate": 0.504
+      },
+      {
+        "deal_rate": 0.524,
+        "buyer_reward": -0.21209648394549854,
+        "seller_reward": -0.21290968860996196,
+        "broker_reward": -0.03259322002532647,
+        "price_ratio": 0.8907959928998439,
+        "fee_rate": 0.0450381679389313,
+        "blocked_frac": 0.11732074890194086,
+        "rounds": 11.092,
+        "withdraw_rate": 0.0,
+        "expired_rate": 0.476
+      }
+    ]
+  },
+  "diagnoses": {
+    "base_seed42": {
+      "buyer_bid_freq": [
+        0.462,
+        0.163,
+        0.278,
+        0.097
+      ],
+      "seller_action_freq": {
+        "no_bid": [
+          0.173,
+          0.512,
+          0.315,
+          0.0
+        ],
+        "acceptable": [
+          0.12,
+          0.88,
+          0.0,
+          0.0
+        ],
+        "unacceptable": [
+          0.636,
+          0.312,
+          0.048,
+          0.004
+        ]
+      },
+      "seller_decisions": {
+        "no_bid": 746,
+        "acceptable": 366,
+        "unacceptable": 503
+      }
+    },
+    "base_seed43": {
+      "buyer_bid_freq": [
+        0.432,
+        0.266,
+        0.204,
+        0.097
+      ],
+      "seller_action_freq": {
+        "no_bid": [
+          0.362,
+          0.366,
+          0.272,
+          0.0
+        ],
+        "acceptable": [
+          0.148,
+          0.852,
+          0.0,
+          0.0
+        ],
+        "unacceptable": [
+          0.647,
+          0.283,
+          0.07,
+          0.0
+        ]
+      },
+      "seller_decisions": {
+        "no_bid": 738,
+        "acceptable": 365,
+        "unacceptable": 604
+      }
+    },
+    "base_seed44": {
+      "buyer_bid_freq": [
+        0.166,
+        0.477,
+        0.252,
+        0.105
+      ],
+      "seller_action_freq": {
+        "no_bid": [
+          0.495,
+          0.421,
+          0.079,
+          0.005
+        ],
+        "acceptable": [
+          0.329,
+          0.671,
+          0.0,
+          0.0
+        ],
+        "unacceptable": [
+          0.656,
+          0.318,
+          0.02,
+          0.006
+        ]
+      },
+      "seller_decisions": {
+        "no_bid": 214,
+        "acceptable": 413,
+        "unacceptable": 660
+      }
+    },
+    "broker_seed42": {
+      "buyer_bid_freq": [
+        0.282,
+        0.375,
+        0.271,
+        0.073
+      ],
+      "seller_action_freq": {
+        "no_bid": [
+          0.461,
+          0.238,
+          0.297,
+          0.003
+        ],
+        "acceptable": [
+          0.325,
+          0.664,
+          0.011,
+          0.0
+        ],
+        "unacceptable": [
+          0.534,
+          0.461,
+          0.005,
+          0.0
+        ]
+      },
+      "seller_decisions": {
+        "no_bid": 713,
+        "acceptable": 265,
+        "unacceptable": 648
+      },
+      "broker_action_freq_by_bid_level": {
+        "65%L": [
+          0.174,
+          0.298,
+          0.285,
+          0.243
+        ],
+        "75%L": [
+          0.248,
+          0.073,
+          0.17,
+          0.509
+        ],
+        "85%L": [
+          0.339,
+          0.093,
+          0.11,
+          0.458
+        ]
+      },
+      "broker_decisions_by_bid_level": {
+        "65%L": 610,
+        "75%L": 440,
+        "85%L": 118
+      }
+    },
+    "broker_seed43": {
+      "buyer_bid_freq": [
+        0.246,
+        0.319,
+        0.267,
+        0.168
+      ],
+      "seller_action_freq": {
+        "no_bid": [
+          0.46,
+          0.38,
+          0.158,
+          0.003
+        ],
+        "acceptable": [
+          0.101,
+          0.899,
+          0.0,
+          0.0
+        ],
+        "unacceptable": [
+          0.72,
+          0.269,
+          0.009,
+          0.003
+        ]
+      },
+      "seller_decisions": {
+        "no_bid": 1142,
+        "acceptable": 277,
+        "unacceptable": 788
+      },
+      "broker_action_freq_by_bid_level": {
+        "65%L": [
+          0.328,
+          0.107,
+          0.185,
+          0.381
+        ],
+        "75%L": [
+          0.353,
+          0.053,
+          0.256,
+          0.339
+        ],
+        "85%L": [
+          0.434,
+          0.046,
+          0.21,
+          0.31
+        ]
+      },
+      "broker_decisions_by_bid_level": {
+        "65%L": 704,
+        "75%L": 590,
+        "85%L": 371
+      }
+    },
+    "broker_seed44": {
+      "buyer_bid_freq": [
+        0.307,
+        0.31,
+        0.262,
+        0.12
+      ],
+      "seller_action_freq": {
+        "no_bid": [
+          0.19,
+          0.564,
+          0.246,
+          0.001
+        ],
+        "acceptable": [
+          0.347,
+          0.653,
+          0.0,
+          0.0
+        ],
+        "unacceptable": [
+          0.49,
+          0.494,
+          0.004,
+          0.011
+        ]
+      },
+      "seller_decisions": {
+        "no_bid": 1075,
+        "acceptable": 323,
+        "unacceptable": 522
+      },
+      "broker_action_freq_by_bid_level": {
+        "65%L": [
+          0.211,
+          0.221,
+          0.346,
+          0.221
+        ],
+        "75%L": [
+          0.493,
+          0.044,
+          0.221,
+          0.243
+        ],
+        "85%L": [
+          0.481,
+          0.078,
+          0.195,
+          0.247
+        ]
+      },
+      "broker_decisions_by_bid_level": {
+        "65%L": 596,
+        "75%L": 503,
+        "85%L": 231
+      }
+    }
+  }
 }

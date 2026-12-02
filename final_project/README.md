@@ -271,6 +271,8 @@ The following pre-merge Ames experiments evaluate greedy policies over 500 held-
 | MLP + GAN + DQN | 3 | 88.8% | -0.031 | -0.084 | +0.007 | 4.8 |
 | MLP + AE + GAN + DQN | 2 | 78.1% | -0.070 | -0.103 | — | 6.2 |
 | MLP + AE + GAN + DQN | 3 | 78.5% | -0.092 | -0.121 | -0.004 | 6.8 |
+| Ames without MLP + DQN | 2 | 96.5% | +0.011 | -0.018 | — | 3.1 |
+| Ames without MLP + DQN | 3 | 93.7% | -0.003 | -0.064 | +0.013 | 3.8 |
 
 The evaluated DQN policies achieve higher agreement rates and shorter negotiations than the current fixed-rule heuristic baselines.
 
@@ -290,3 +292,16 @@ Held-out evaluation yielded mean deal completion rates of 78.1% without the brok
 Although the combined configuration outperformed the standard heuristic baselines, it did not outperform the MLP and GAN configuration without latent augmentation. This suggests that increasing representation dimensionality does not necessarily improve negotiation policies under the current training budget.
 
 The combined three-agent configuration exhibited lower between-seed variability than the configurations using the autoencoder or GAN individually. Further analysis is required to determine the contributions of representation complexity, synthetic-to-real distribution differences and training duration.
+
+
+### W2 Price Estimation Ablation
+
+The price estimation ablation was completed for both two-agent and three-agent configurations using training seeds 42, 43 and 44.
+
+The configuration without the learned MLP achieved mean held-out deal rates of 96.5% and 93.7%, respectively.
+
+In this ablation, the learned price predictor is replaced by a noisy estimate derived from the true property value. Therefore, the experiment compares learned valuation against noisy oracle valuation rather than the complete removal of valuation information.
+
+Further prediction-error analysis is required to establish whether differences in valuation accuracy explain the observed negotiation performance.
+
+The main experimental matrix now includes all twelve planned configurations, with three training seeds and 2,000 training episodes per configuration and seed.
