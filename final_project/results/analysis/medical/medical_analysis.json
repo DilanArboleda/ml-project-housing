@@ -1,0 +1,78 @@
+{
+  "episodes_per_seed": 500,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "saliency_episodes_per_seed": 100,
+  "actual_threshold": 0.7,
+  "remediation_rate": 1.0,
+  "reward_scale": 1000000.0,
+  "medical_price_multiplier": 3.0,
+  "scope": "Simulated Ames compliance proxies, not observed medical certification.",
+  "counterfactual": "Frozen trajectories; only remediation and resulting buyer/joint rewards change. No policy adaptation or hard regulatory gate.",
+  "saliency": "Local gradients, not causal attribution; off-manifold perturbations and correlated latent features limit interpretation.",
+  "baseline": [
+    {
+      "architecture": "MLP",
+      "group": "no_broker",
+      "threshold": 0.7,
+      "deal_rate": 0.926,
+      "buyer_reward": -0.01861301720963757,
+      "seller_reward": -0.028240098558024927,
+      "broker_reward": 0.0,
+      "joint_reward": -0.0468531157676625,
+      "mean_rounds": 3.84,
+      "below_threshold_deal_rate": 0.34984392586105645,
+      "mean_remediation_on_deals": 18969.400374508667,
+      "negative_buyer_transaction_margin_rate": 0.2594730141380493,
+      "negative_seller_transaction_margin_rate": 0.2939765120860257
+    },
+    {
+      "architecture": "MLP",
+      "group": "broker",
+      "threshold": 0.7,
+      "deal_rate": 0.9073333333333333,
+      "buyer_reward": -0.029210407166007844,
+      "seller_reward": -0.08282730823136918,
+      "broker_reward": 0.010620030141393037,
+      "joint_reward": -0.10141768525598399,
+      "mean_rounds": 4.8693333333333335,
+      "below_threshold_deal_rate": 0.34235798476864804,
+      "mean_remediation_on_deals": 18104.965005466704,
+      "negative_buyer_transaction_margin_rate": 0.2121635421241541,
+      "negative_seller_transaction_margin_rate": 0.5174823184869993
+    },
+    {
+      "architecture": "MLP + AE + GAN",
+      "group": "no_broker",
+      "threshold": 0.7,
+      "deal_rate": 0.7813333333333334,
+      "buyer_reward": -0.06998111214222513,
+      "seller_reward": -0.10270582181545107,
+      "broker_reward": 0.0,
+      "joint_reward": -0.1726869339576762,
+      "mean_rounds": 6.21,
+      "below_threshold_deal_rate": 0.3614376848356375,
+      "mean_remediation_on_deals": 19179.968368595164,
+      "negative_buyer_transaction_margin_rate": 0.22389758991557066,
+      "negative_seller_transaction_margin_rate": 0.3855524273144793
+    },
+    {
+      "architecture": "MLP + AE + GAN",
+      "group": "broker",
+      "threshold": 0.7,
+      "deal_rate": 0.7846666666666667,
+      "buyer_reward": -0.09156629625773398,
+      "seller_reward": -0.12106910137274658,
+      "broker_reward": -0.003560298429810992,
+      "joint_reward": -0.21619569606029157,
+      "mean_rounds": 6.758666666666667,
+      "below_threshold_deal_rate": 0.360838499170496,
+      "mean_remediation_on_deals": 19354.862439328823,
+      "negative_buyer_transaction_margin_rate": 0.2782030709682073,
+      "negative_seller_transaction_margin_rate": 0.44404649863375806
+    }
+  ]
+}

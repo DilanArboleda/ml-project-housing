@@ -337,3 +337,20 @@ On the held-out test set, the MLP achieved an MAE of $15,693.59, a MAPE of 8.81%
 Synthetic properties exhibited distribution differences, reduced latent diversity and fractional binary features. These findings provide evidence of representation limitations that may contribute to the observed performance degradation in the combined architecture.
 
 Outputs are stored in `results/analysis/representation/` and `results/figures/`.
+
+
+### Medical Compliance and Interpretability (W6)
+
+The `src/medical_analysis.py` module evaluates simulated compliance, remediation costs, transaction margins, regulatory threshold sensitivity and gradient-based model interpretability.
+
+```bash
+python -m src.medical_analysis
+```
+
+The analysis reproduces the held-out negotiation results and evaluates counterfactual compliance thresholds between 0.5 and 0.9.
+
+Higher compliance thresholds increase remediation costs and the proportion of transactions with negative buyer margins.
+
+Compliance is modeled as a soft economic constraint. The medical attributes are simulated proxies rather than validated clinical or regulatory measurements.
+
+Outputs are stored in `results/analysis/medical/` and `results/figures/`.
