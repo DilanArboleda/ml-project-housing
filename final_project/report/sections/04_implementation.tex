@@ -1,0 +1,94 @@
+\chapter{Technical Implementation}
+\label{ch:implementation}
+\section{Software architecture and artifact lifecycle}
+The implementation is organized into independent Python modules for data processing, supervised valuation, representation learning, generative modeling, negotiation and evaluation. The shared environment exposes a role-specific turn interface rather than the conventional single-agent Gymnasium step function. The buyer, broker and seller interact with a single property during each episode. This decomposition permits the same training loop to be reused with different information channels and property pools without changing the action space or the reward definitions.
+
+The main data artifact is a compressed NumPy archive containing eight environment features, a compliance score, a price, the preprocessed feature vector, a partition identifier and the original row index. MLP predictions and autoencoder codes are appended after model fitting. The Ames WGAN-GP subsequently adds generated rows. The original rows are retained when the synthetic rows are replaced. These steps must be performed in order, since rebuilding the base pool removes the derived arrays. A separate medical-property generator operates in the eight-dimensional environment space and is not interchangeable with the Ames feature-space generator.
+
+\begin{table}[H]\centering\small
+\caption{Implementation modules and their principal responsibilities.}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Module & Responsibility\\\midrule
+\texttt{data/ames\_preprocessing.py} & Fit and apply W1 transformations.\\
+\texttt{data/build\_property\_pool.py} & Construct normalized property features and fixed partitions.\\
+\texttt{models/price\_model.py} & Fit and apply neural valuation.\\
+\texttt{models/autoencoder.py} & Reconstruct features and standardize latent codes.\\
+\texttt{models/gan.py} & Generate and enrich synthetic Ames scenarios.\\
+\texttt{agents/property\_gan.py} & Separate medical-proxy generation workflow.\\
+\texttt{environment/market\_env.py} & Execute the negotiation protocol and compute rewards.\\
+\texttt{agents/rl\_agents.py} & Independent DQN, replay and target networks.\\
+\texttt{train.py}, \texttt{evaluate.py} & Training and held-out policy evaluation.\\
+\texttt{strategy\_training.py} & Controlled experiments with intermediate snapshots.\\
+\texttt{strategy\_evolution.py} & Greedy temporal cross-play and perception ablation.\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Data processing and learned valuation}
+The original 2,930 Ames observations are partitioned into 2,050 training, 440 validation and 440 test rows. Two atypical training observations are removed using the rule of living area greater than 4,000 square feet and price below USD 300,000. Categorical missing values, ordinal quality indicators, engineered property summaries and one-hot encodings are processed using a transformation fitted on the training partition. Numerical attributes are robustly scaled. Identifiers and the target are excluded from the predictor inputs. The final encoded dimension is 260.
+
+The valuation model uses the architecture $260\rightarrow64\rightarrow32\rightarrow1$, with ReLU activations and dropout of 0.05 in the hidden layers. The input is standardized again using training means and standard deviations. For sale price $y$, the regression target is $t=(\log(1+y)-\mu_t)/\sigma_t$. The network minimizes mean squared error in this target space. Predictions in currency units are obtained by the inverse transform $\widehat y=\exp(\sigma_t\widehat t+\mu_t)-1$, with clipping of the logarithmic argument for numerical stability. The model is selected using validation MAE rather than training loss. Its predictions are stored in original Ames dollars; the environment subsequently scales valuations to its simulated price domain. This distinction is retained when interpreting prediction and negotiation errors.
+
+\section{Latent representation and generative augmentation}
+The symmetric autoencoder maps the standardized feature vector through layers of width 192 and 128 to a linear 64-dimensional code. The decoder reverses this mapping. Training minimizes reconstruction MSE; validation MSE determines the retained checkpoint. The code is standardized using its training mean and variance. The DQN receives this code in addition to the fourteen base channels, so representation compression at the property level does not imply compression of the agent observation. A reconstruction objective is unsupervised with respect to negotiation returns and therefore does not guarantee task-relevant information retention \cite{hinton2006}.
+
+The Ames generator learns the joint vector of 260 features and log sale price. A training-fitted min--max transformation maps this vector to $[-1,1]$. The generator has hidden widths 128, 256 and 256 with batch normalization, LeakyReLU and a final Tanh activation. The critic uses widths 256, 128 and 64 with layer normalization. The objective follows WGAN-GP \cite{gulrajani2017}:
+\begin{align}
+L_D&=\mathbb E[D(G(z))]-\mathbb E[D(x)]+10\mathbb E[(\|\nabla_{\tilde x}D(\tilde x)\|_2-1)^2],\\
+L_G&=-\mathbb E[D(G(z))].
+\end{align}
+Here $\tilde x$ interpolates between a real and generated sample. The final generator checkpoint is retained. Generated prices are clipped to the real training price range after inverse transformation. A ridge model fitted to real training data maps generated input vectors to the eight environment features; these outputs are clipped to their prescribed ranges. MLP predictions and AE codes are then computed on the generated vectors. Because the generator has continuous outputs, binary columns can become fractional and the synthetic vectors are not guaranteed to correspond to physically realizable properties.
+
+\begin{table}[H]\centering\small
+\caption{Model fitting hyperparameters for the Ames workflow.}
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}\toprule
+Parameter & MLP & AE & WGAN-GP\\\midrule
+Optimizer & AdamW & Adam & Adam\\
+Learning rate & $10^{-3}$ & $10^{-3}$ & $2\times10^{-4}$\\
+Batch size & 32 & 64 & 64\\
+Epoch budget & 250 & 50 & 150\\
+Selection & Validation MAE & Validation MSE & Final epoch\\
+Patience & 30 & 10 (after epoch 30) & None\\
+Additional settings & Weight decay $10^{-5}$; dropout .05 & Latent width 64 & Noise width 64; 5 critic steps; penalty 10\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Independent DQN training}
+Each role has an online and a target network. Both networks consist of two hidden layers of 64 ReLU units and a linear output of four action values. For observation width $d$, the number of trainable parameters is $64d+4484$. This yields 5,380 parameters at $d=14$ and 9,476 at $d=78$, a 76.1\% increase. The role networks do not share parameters, optimizer state or replay buffers. The target network is copied from the online network at initialization and subsequently synchronized every 100 gradient updates.
+
+The update follows the DQN formulation \cite{mnih2015}. A uniformly sampled replay minibatch is used to construct the terminal-aware target from the maximum target-network action value. The Huber loss limits the effect of large temporal-difference residuals. Gradient norms are clipped at five. Replay stabilizes sampling from prior experiences, but stored transitions may originate from opponents with older policies, which is a source of non-stationarity \cite{foerster2017}.
+
+\begin{table}[H]\centering\small
+\caption{Main DQN hyperparameters, shared across roles.}
+\begin{tabular}{@{}ll@{}}\toprule
+Parameter & Value\\\midrule
+Hidden layers & 64, 64\\
+Optimizer and learning rate & Adam, $10^{-3}$\\
+Discount factor & 0.95\\
+Replay capacity & 50,000 transitions\\
+Minibatch size / warm-up & 64 / 500 transitions\\
+Target update interval & 100 gradient updates\\
+Initial / minimum exploration & 1.0 / 0.05\\
+Exploration decay per episode & 0.995\\
+Gradient clipping & 5.0\\
+Training budget & 2,000 episodes per run\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Role-specific transition construction}
+The transition boundaries follow the decision points of each agent. The buyer acts at the start of each round and receives the observation for its next round after the seller responds. The broker and seller cannot obtain their next decision observations until the buyer submits a new offer. Their previous transitions are therefore held in pending variables and completed when the corresponding next observation becomes available. At termination, the terminal flag prevents further bootstrapping. This avoids using a buyer observation as the next state of a seller or broker.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=7mm, every node/.style={font=\small}, block/.style={draw,rounded corners,align=center,text width=9.3cm,inner sep=5pt}, >=Latex]
+\node[block] (reset) {Reset property and obtain buyer observation};
+\node[block,below=of reset] (buyer) {Buyer chooses an offer; optional broker forwards or blocks it};
+\node[block,below=of buyer] (seller) {Complete pending role transitions; seller selects response};
+\node[block,below=of seller] (reward) {Environment returns rewards and terminal flag};
+\node[block,below=of reward] (learn) {Store buyer transition; defer or finalize other transitions; update DQNs};
+\node[block,below=of learn] (end) {On termination: decay exploration and record episode metrics};
+\foreach \a/\b in {reset/buyer,buyer/seller,seller/reward,reward/learn,learn/end}{\draw[->] (\a)--(\b);}
+\draw[->] (learn.east)--++(.65,0)|- node[pos=.25,right,font=\scriptsize]{Next round} (buyer.east);
+\end{tikzpicture}
+\caption{Decision-point alignment in the training loop. The lower exit is taken at episode termination.}\label{fig:trainingloop}
+\end{figure}
+
+\section{Evaluation and reproducibility interfaces}
+The evaluator disables exploration and gradient updates. A fixed sequence of scenario seeds provides common random scenarios within each comparison. The original training logs contain episode rewards, deal outcomes, prices, commission rates, round counts, losses and exploration rates. Main checkpoints store online and target weights and epsilon, not optimizer or replay state; they are suitable for greedy evaluation but not exact training continuation. Supplementary snapshots additionally enable temporal policy comparisons.
+
+Four independent analysis modules consolidate experiment statistics, representation quality, medical outcomes and cross-play interactions. The reproduction script provides an entry point for re-evaluating saved policies. The source repository contains the fixed partitions, model weights, training logs and analysis artifacts, while raw data and the enriched property pool are reconstructed separately. Fourteen automated environment tests cover observation shapes, reproducibility, bid forwarding, commission, concessions, compliance costs, reward accounting, termination and exclusion of synthetic rows from evaluation. These are functional checks rather than tests of statistical convergence.

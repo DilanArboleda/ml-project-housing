@@ -1,0 +1,21 @@
+\chapter{Introduction}
+\section{Motivation}
+A property transaction requires agreement between participants with different information and incentives. Buyers seek favorable acquisition costs, sellers protect their proceeds, and intermediaries seek compensation for completed transactions. Property characteristics inform valuation, but valuation alone does not determine whether an agreement occurs. Hedonic pricing provides a useful conceptual connection between property attributes and observed prices \cite{rosen1974}; sequential bargaining models explain why the timing and distribution of gains matter \cite{rubinstein1982,nashbargaining1950}. These two perspectives motivate a simulator in which prediction and negotiation are separate components.
+
+Medical real estate adds a further dimension: a facility's suitability depends on its infrastructure, location and intended function, not simply its purchase price. Healthcare facility location research treats accessibility and service planning as distinct operational concerns \cite{ahmadi2017}. The present project does not estimate actual hospital construction costs or certify facilities. Rather, it uses a controlled economic model to examine how a simulated infrastructure deficit changes the attractiveness of a property transaction.
+
+Independent reinforcement learning offers a way to investigate negotiation without fixing every participant's decision rule in advance. Each participant observes a local state and updates a policy from individual rewards. The resulting learning problem is non-stationary because the other participants change their behavior during training \cite{foerster2017,busoniu2008}. Consequently, improvement in an individual policy need not imply improvement in the combined system.
+\section{Research problem and objectives}
+The central problem is to determine how learned valuation, representation and training scenarios affect strategic negotiation under conflicting incentives. The project integrates six workshop methodologies into a single experimental framework rather than treating the workshops as isolated demonstrations. Its general objective is to construct and evaluate a reproducible multi-agent negotiation simulator with an explicit economic interpretation of medical compliance.
+
+The specific research questions are:
+\begin{enumerate}
+\item[RQ1.] How does independent multi-agent reinforcement learning affect negotiation performance relative to heuristic strategies?
+\item[RQ2.] How do learned valuation, latent representations and synthetic training data influence negotiation outcomes?
+\item[RQ3.] What strategic interactions and collective behaviors arise during simultaneous agent learning?
+\item[RQ4.] How do simulated medical compliance requirements affect negotiation outcomes and economic utility?
+\end{enumerate}
+\section{Scope and contributions}
+The system uses the Ames Housing dataset \cite{decock2011} as a residential reference, not a sample of medical facilities. The principal contributions are a role-specific turn-based environment, a unified preprocessing and representation pipeline, independent DQN policies, controlled architectural comparisons and a medical remediation model. Supplementary experiments remove private buyer valuation channels and evaluate intermediate policy snapshots. A separate eight-feature medical generator provides additional scenario-based experiments and is not interchangeable with the Ames augmentation pipeline.
+
+The study evaluates agreement, reward, negotiation duration, policy actions and representation quality. These quantities are simulation outcomes. They do not measure patient outcomes, regulatory approval or realized investment returns. Results across three training seeds are descriptive; the experiment does not establish universal statistical superiority or market-wide equilibrium.

@@ -1,0 +1,200 @@
+\chapter{Experimental Methodology and Results}
+\label{ch:experiments}
+\section{Experimental questions and controls}
+The experimental design separates the effect of learning a negotiation policy from the effect of changing the information available to that policy. The main matrix comprises six scenario and perception configurations, two agent configurations and three training seeds (42, 43 and 44). Every run contains 2,000 negotiations. A supplementary matrix compares learned buyer valuation with masked buyer valuation, using the same agent architectures, hyperparameters and training seeds. The two matrices contain 36 and 12 runs, respectively, for a total of 96,000 training episodes. This count excludes the separate medical generator experiments and smoke tests.
+
+The fixed Ames partitions are used for two different purposes. The original training partition fits the preprocessing, valuation, reconstruction and generative models. The validation partition selects the MLP and AE checkpoints and supplies the real properties for subsequent RL training. The test partition is reserved for greedy negotiation evaluation. Thus the real property pool contains 440 validation and 440 test rows; the enriched pool also contains 2,000 synthetic rows. The latter are excluded from all main test evaluations. When synthetic augmentation is enabled, its proportion in the training pool is $2000/2440=81.97\%$. This is a substantial change to the scenario distribution rather than a small perturbation of real training data.
+
+\begin{table}[H]\centering\small
+\caption{Main experimental configurations. All learned policies use independent DQNs.}
+\begin{tabularx}{\linewidth}{@{}lXXXc@{}}\toprule
+Configuration & Scenario pool & Buyer valuation & Latent augmentation & Width\\\midrule
+Uniform & Procedural & Noisy true value & No & 14\\
+MLP & Ames real & Learned MLP & No & 14\\
+Noisy oracle & Ames real & Noisy true value & No & 14\\
+MLP + AE & Ames real & Learned MLP & Yes & 78\\
+MLP + GAN & Ames enriched & Learned MLP & No & 14\\
+MLP + AE + GAN & Ames enriched & Learned MLP & Yes & 78\\\bottomrule
+\end{tabularx}\end{table}
+
+The uniform scenario reference uses a different property and valuation process, so it is not interpreted as an isolated component ablation. The noisy oracle has privileged information about the simulation's true value. It provides a useful error-controlled reference, but not a deployable alternative to learned valuation. The supplementary masked condition eliminates the three buyer valuation channels instead of replacing them with true-value information. The standard heuristic policies are used to quantify the benefit of learned decisions; the extended heuristic suite is examined separately.
+
+\section{Evaluation protocol and metrics}
+Main evaluation uses 500 greedy episodes per seed and configuration. Scenario seeds begin at 1,000,000 and are reused across matchups, permitting paired comparisons on common simulated negotiations. Ames test properties are sampled with replacement; 500 evaluation episodes therefore do not imply 500 distinct properties. Training uses scenario seeds equal to the training seed plus episode index. These ranges overlap across training seeds, even though the initial network weights and agent exploration streams differ. Consequently, three training seeds are treated as three runs rather than as independent samples of every underlying property.
+
+Let $D_e$ indicate completion of a transaction, $T_e$ denote the number of rounds and $G_{i,e}=\sum_{t=1}^{T_e}r_{i,t}$ denote an agent's undiscounted episode reward. The reported evaluation metrics include
+\begin{equation}
+\widehat p_D=\frac{1}{N}\sum_{e=1}^ND_e,\qquad
+\overline G=\frac{1}{N}\sum_{e=1}^N\sum_iG_{i,e},\qquad
+\overline T=\frac{1}{N}\sum_{e=1}^NT_e.
+\end{equation}
+The mean joint reward includes negotiation penalties and is not merely transaction surplus. Price ratios and commissions are measured on completed transactions. Conditional policy diagnostics distinguish seller decisions on absent bids, acceptable bids and below-reservation bids, and broker decisions conditioned on offer level. Frequencies for absent categories are undefined, rather than zero.
+
+Metrics are first aggregated within each training seed, then averaged across seeds. The sample standard deviation uses denominator $n-1$ with $n=3$. The seed-paired contrasts are computed as the difference between corresponding run-level results. These statistics are descriptive; neither treating every negotiation as an independent training replicate nor interpreting a difference of means as a significance test is justified.
+
+\section{Main negotiation results}
+\begin{table}[H]\centering\small
+\caption{Held-out greedy evaluation. Agreement is in percent and its sample standard deviation is in percentage points; rewards are normalized cumulative joint rewards.}
+\label{tab:mainresults}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Configuration & Agents & Deal (\%) & SD (pp) & Joint reward & Rounds\\\midrule
+Uniform & 2 & 91.07 & 2.23 & $-0.0627$ & 4.78\\
+MLP & 2 & 92.60 & 4.06 & $-0.0469$ & 3.84\\
+Noisy oracle & 2 & 96.53 & 0.81 & $-0.0070$ & 3.07\\
+MLP + AE & 2 & 85.00 & 3.30 & $-0.1170$ & 5.18\\
+MLP + GAN & 2 & 93.20 & 4.36 & $-0.0532$ & 4.09\\
+MLP + AE + GAN & 2 & 78.13 & 4.10 & $-0.1727$ & 6.21\\\midrule
+Uniform & 3 & 84.13 & 5.46 & $-0.1377$ & 5.83\\
+MLP & 3 & 90.73 & 1.75 & $-0.1014$ & 4.87\\
+Noisy oracle & 3 & 93.67 & 1.40 & $-0.0536$ & 3.84\\
+MLP + AE & 3 & 72.47 & 14.45 & $-0.2764$ & 7.74\\
+MLP + GAN & 3 & 88.80 & 3.70 & $-0.1075$ & 4.85\\
+MLP + AE + GAN & 3 & 78.47 & 2.39 & $-0.2162$ & 6.76\\\bottomrule
+\end{tabular}\end{table}
+
+Table~\ref{tab:mainresults} shows that adding neural components does not systematically increase negotiation performance. Among the learned-valuation configurations, the MLP alone achieves the highest joint reward in both agent settings. The GAN-only augmentation gives a slightly higher bilateral agreement rate, but a lower joint reward. Adding the autoencoder is associated with lower agreement rates and longer negotiations. The three-agent AE configuration is particularly variable: the between-seed standard deviation of agreement reaches 14.45 percentage points. The combined architecture is more stable in the three-agent setting, but stability alone is not evidence of better outcomes.
+
+\resultfigure{architecture_comparison.png}{Agreement rates across the main experimental matrix.}{fig:architecture_results}
+\resultfigure{reward_comparison.png}{Cumulative joint rewards across the main experimental matrix.}{fig:reward}
+
+The noisy oracle performs best on agreement and joint reward among the six main configurations. However, because its value signal is derived from the true price, this finding motivates an information-ablation experiment rather than a claim that neural perception has no practical value. Adding a broker generally decreases collective reward relative to the corresponding bilateral configuration. The commission itself is a transfer between agents; the decrease in total return must therefore arise from changes in negotiation outcomes, delay, remediation exposure or the additional broker penalty, rather than the commission transfer alone.
+
+\section{Heuristic baselines and learning curves}
+The standard baseline uses a buyer bidding 75\% of listing, a seller that accepts only when net proceeds meet its reservation price, and, when present, a broker charging 4\%. On the main Ames evaluation, the baseline achieves 65.4\% agreement without broker and 52.0\% with broker. The corresponding mean rounds are 7.57 and 10.12. Relative to this baseline, the MLP-based learned policies increase agreement by 27.20 and 38.73 percentage points and reduce the mean negotiation length. This is evidence for the value of learned decisions relative to the specified fixed policies, not a proof of superiority over every possible heuristic.
+
+\begin{table}[H]\centering\small
+\caption{Standard heuristic and MLP-based DQN comparisons on Ames test scenarios.}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Agents & Policy & Deal (\%) & Joint reward & Rounds\\\midrule
+2 & Heuristic & 65.40 & $-0.2446$ & 7.57\\
+2 & MLP DQN & 92.60 & $-0.0469$ & 3.84\\
+3 & Heuristic & 52.00 & $-0.4173$ & 10.12\\
+3 & MLP DQN & 90.73 & $-0.1014$ & 4.87\\\bottomrule
+\end{tabular}\end{table}
+
+The training plots use a trailing window of 100 episodes and show the range of values across training seeds. These traces contain exploratory actions. The epsilon schedule decays from one to 0.05, so early and late training episodes cannot be interpreted as evaluations under an identical action-selection process. Temporal greedy evaluation, discussed below and in the multi-agent analysis, provides a complementary control for exploration.
+
+\resultfigure{learning_curves_all_base.png}{Learning dynamics for bilateral negotiations; 100-episode trailing statistics.}{fig:learningbase}
+\resultfigure{learning_curves_all_broker.png}{Learning dynamics for three-agent negotiations; 100-episode trailing statistics.}{fig:learningbroker}
+
+\section{Component ablations}
+The primary paired ablations compare adjacent configurations rather than attributing the entire difference between the full and uniform models to one workshop. With the MLP as a common reference, AE and GAN effects can be examined with and without the other component. Table~\ref{tab:ablation} reports the resulting mean agreement differences.
+\begin{table}[H]\centering\small
+\caption{Seed-paired differences in agreement, in percentage points. Positive values favor the added component.}
+\label{tab:ablation}
+\begin{tabular}{@{}lrr@{}}\toprule
+Contrast & Two agents & Three agents\\\midrule
+W2: learned vs. noisy oracle & $-3.93$ & $-2.93$\\
+W4: add AE & $-7.60$ & $-18.27$\\
+W5: add GAN & $+0.60$ & $-1.93$\\
+W4: add AE with GAN & $-15.07$ & $-10.33$\\
+W5: add GAN with AE & $-6.87$ & $+6.00$\\\bottomrule
+\end{tabular}\end{table}
+\resultfigure{ablation_effects.png}{Paired component contrasts derived from the original evaluation summaries.}{fig:ablation}
+The four comparisons that add AE channels produce negative mean agreement differences. Adding GAN has context-dependent effects: the bilateral MLP configuration gains 0.60 points, whereas the three-agent configuration loses 1.93 points. When the AE is already present, the GAN decreases bilateral agreement but increases three-agent agreement. These findings support an interaction between augmentation and representation under the tested budget, not a universal ranking of modeling techniques. Moreover, AE augmentation changes the parameter count as well as the available information, so it is not an isolated test of representation quality alone.
+
+\subsection{Controlled removal of buyer valuation}
+The supplementary ablation preserves the same 14-dimensional input and masks buyer indices 11--13, which contain the private value estimate and ratios derived from it. Seller and broker information remains unchanged. Both masked and MLP control policies are trained from scratch for 2,000 episodes with matched seeds. Final evaluation uses 500 episodes per seed; the supplementary control reproduces the main MLP agreement and reward means. The test therefore isolates removal of these specific channels more directly than replacing them with a noisy oracle.
+\begin{table}[H]\centering\small
+\caption{Matched perception ablation, means across three seeds.}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Agents & Mode & Deal (\%) & Joint reward & Buyer reward & Rounds\\\midrule
+2 & MLP & 92.60 & $-0.0469$ & $-0.0186$ & 3.84\\
+2 & Masked & 93.33 & $-0.0487$ & $-0.0049$ & 3.96\\
+3 & MLP & 90.73 & $-0.1014$ & $-0.0292$ & 4.87\\
+3 & Masked & 94.07 & $-0.0502$ & $-0.0050$ & 3.80\\\bottomrule
+\end{tabular}\end{table}
+\begin{table}[H]\centering\small
+\caption{Masked minus MLP differences for individual seeds.}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Agents & Seed & Agreement (pp) & Joint reward\\\midrule
+2 & 42 & $+7.60$ & $+0.09325$\\
+2 & 43 & $-1.40$ & $-0.05151$\\
+2 & 44 & $-4.00$ & $-0.04731$\\
+3 & 42 & $+7.60$ & $+0.14372$\\
+3 & 43 & $+2.20$ & $-0.01304$\\
+3 & 44 & $+0.20$ & $+0.02302$\\\bottomrule
+\end{tabular}\end{table}
+
+With three agents, removing the valuation channels increases mean agreement by 3.33 percentage points and joint reward by 0.0512. In the bilateral case, the corresponding changes are 0.73 points and $-0.00186$. The improvement in agreement with broker occurs across all three seeds, but the joint reward improvement does not. The remaining channels provide informative property characteristics and listing price, which is itself correlated with true value by design. Thus the experiment indicates that explicit private neural valuation is not essential to achieve effective bargaining in this environment. It does not show that valuation is irrelevant in a market where listing prices or property characteristics are less informative.
+\resultfigure{perception_ablation.png}{Controlled private valuation ablation with matched training seeds.}{fig:mask}
+
+\section{Perception and reconstruction quality}
+\subsection{Valuation accuracy}
+The valuation analysis uses original Ames sale-price dollars rather than the scaled negotiation valuation. The MLP predictions and latent codes stored in the property pool are checked against their saved checkpoints before calculating metrics. For real targets $y_j$ and predictions $\widehat y_j$, MAE, RMSE and MAPE are defined as
+\begin{align}
+\mathrm{MAE}&=\frac1n\sum_j|\widehat y_j-y_j|,\\
+\mathrm{RMSE}&=\sqrt{\frac1n\sum_j(\widehat y_j-y_j)^2},\\
+\mathrm{MAPE}&=\frac{100}{n}\sum_j\left|\frac{\widehat y_j-y_j}{y_j}\right|.
+\end{align}
+The coefficient of determination compares squared prediction error with variation about the observed target mean. The noisy-oracle comparison uses 100 Monte Carlo draws of independent relative Gaussian noise with standard deviation 0.10. It is not an exact replay of valuation noise from the RL evaluator.
+\begin{table}[H]\centering\small
+\caption{Valuation accuracy in original Ames dollars. Oracle metrics are Monte Carlo means. Synthetic labels are generated prices, not observed sales.}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Partition & Estimator & MAE (USD) & RMSE (USD) & MAPE (\%) & $R^2$\\\midrule
+Validation & MLP & 15,017.73 & 21,354.90 & 9.24 & .9412\\
+Test & MLP & 15,693.59 & 34,573.03 & 8.81 & .8444\\
+Synthetic & MLP & 49,216.46 & 63,665.64 & 30.95 & .4854\\
+Validation & Oracle & 14,543.05 & 20,251.45 & 8.00 & .9470\\
+Test & Oracle & 15,202.84 & 21,025.98 & 7.99 & .9423\\\bottomrule
+\end{tabular}\end{table}
+
+The oracle's test RMSE is approximately 39.2\% lower than the MLP's, whereas the MAE difference is smaller. The test MLP mean signed error is approximately $-40.73$ USD, despite a relative error standard deviation of 0.1873 compared with the oracle's 0.1002. Near-zero average bias therefore does not imply precise individual estimates. The larger RMSE indicates sensitivity to relatively large errors and helps explain why a privileged noisy valuation may outperform the learned signal in the negotiation experiments. This explanation is consistent with the evidence but does not isolate a causal mechanism linking each error to a policy decision.
+\resultfigure{representation_mlp_prediction.png}{MLP predictions against reference prices in validation, test and generated partitions.}{fig:mlp}
+\resultfigure{representation_mlp_residuals.png}{Residual distributions for the valuation model.}{fig:residuals}
+
+\subsection{Autoencoder reconstruction}
+The reconstruction error is measured in training-standardized feature space. Flattened Pearson correlation summarizes association across all reconstructed entries and is not an average of individual feature correlations.
+\begin{table}[H]\centering\small
+\caption{Reconstruction metrics across property partitions.}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Partition & $n$ & MSE & MAE & Pearson & 95th pct. row MSE\\\midrule
+Validation & 440 & .4906 & .3873 & .7291 & 1.5065\\
+Test & 440 & .4217 & .3665 & .7513 & .9971\\
+Synthetic & 2,000 & .3794 & .3967 & .5750 & .8226\\\bottomrule
+\end{tabular}\end{table}
+The synthetic partition has lower reconstruction MSE but higher MAE and lower flattened correlation than the test partition. These metrics need not agree because they characterize different properties of the error and the underlying feature variance. A lower MSE on less diverse generated samples cannot by itself establish better generalization. PCA fitted on training latent codes shows that the first two components explain 25.38\% of the training latent variance. A two-dimensional projection is therefore informative but necessarily incomplete.
+\resultfigure{representation_ae_reconstruction.png}{Autoencoder reconstruction error across partitions.}{fig:ae}
+\resultfigure{representation_latent_pca.png}{Latent-space projection using training-fitted PCA.}{fig:pca}
+
+\section{Synthetic data fidelity and failure mechanisms}
+The fidelity analysis compares each varying dimension after standardization using the reference distribution. The mean marginal Wasserstein distance measures distribution differences dimension by dimension. Mean absolute off-diagonal correlation error assesses linear dependence differences. Diversity is the ratio of root total marginal variance in the sample to that of the reference, expressed in reference-standardized coordinates. Constant reference dimensions are excluded from these aggregates. These measures capture complementary aspects of fidelity and are not evidence of physical feasibility or complete multivariate distribution equivalence.
+\begin{table}[H]\centering\small
+\caption{Generated and real distribution comparisons. A dash indicates that correlation error is undefined for a one-dimensional price vector.}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Space & Reference vs. sample & Wasserstein & Corr. error & Diversity\\\midrule
+Preprocessed & Train vs. val & .0420 & .0322 & 1.0179\\
+Preprocessed & Train vs. test & .0515 & .0313 & .9787\\
+Preprocessed & Train vs. synth & .2020 & .0731 & .7362\\
+Latent & Train vs. val & .0699 & .0772 & .9643\\
+Latent & Train vs. test & .0872 & .0757 & .8960\\
+Latent & Train vs. synth & .2616 & .1346 & .5917\\
+Environment & Val vs. test & .1073 & .0391 & 1.0123\\
+Environment & Val vs. synth & .1601 & .0664 & .8599\\
+Price & Val vs. test & .1234 & -- & .9837\\
+Price & Val vs. synth & .1834 & -- & 1.1214\\\bottomrule
+\end{tabular}\end{table}
+
+The generated sample exhibits larger marginal distribution differences and correlation error than held-out real properties in both preprocessed and latent spaces. Its latent diversity ratio is approximately 0.592, indicating lower spread under the chosen metric. This does not establish mode collapse, which would require further evidence about mode coverage. Additionally, 53.79\% of generated cells in the identified binary columns are fractional. The generator is trained with a continuous adversarial objective and does not enforce categorical validity. This limitation is consistent with the difficulty of modeling mixed-type tabular distributions \cite{xu2019}.
+
+The generated price targets also differ from the MLP predictions: synthetic MAPE is 30.95\%, compared with 8.81\% on test sales. Since the synthetic price is itself a generated label, the difference measures disagreement between models rather than error against an independently observed sale. Together, these results indicate a possible synthetic-to-real mismatch, which may be particularly relevant because synthetic rows dominate the augmented training pool. The deterioration in the combined AE and GAN configuration cannot, however, be assigned uniquely to the generator, the latent code or the increased network complexity without further controlled experiments.
+\resultfigure{representation_gan_price.png}{Observed and generated price distributions.}{fig:ganprice}
+
+\section{Temporal greedy evaluation and experimental limitations}
+Intermediate policies from episodes 0, 500, 1000, 1500 and 2000 are evaluated using common test scenarios. Unlike ordinary training logs, these evaluations use greedy action selection at every stage. Each temporal profile uses 100 episodes per seed. The profile averages should not be directly substituted for the main 500-episode evaluation means.
+\begin{table}[H]\centering\small
+\caption{Same-stage MLP policy evaluation, means across three training seeds.}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+&\multicolumn{2}{c}{Two agents}&\multicolumn{2}{c}{Three agents}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Episode & Deal (\%) & Joint reward & Deal (\%) & Joint reward\\\midrule
+0 & 84.67 & $-0.0855$ & 82.67 & $-0.1282$\\
+500 & 70.67 & $-0.2988$ & 65.67 & $-0.3967$\\
+1000 & 92.00 & $-0.0836$ & 88.00 & $-0.1555$\\
+1500 & 94.33 & $-0.0531$ & 86.67 & $-0.1666$\\
+2000 & 94.33 & $-0.0474$ & 89.33 & $-0.1476$\\\bottomrule
+\end{tabular}\end{table}
+The initial snapshots are untrained greedy networks rather than uniformly random action policies. Their agreement rate can be high because of the small action space and the environment's permissive acceptance dynamics. Both groups experience a deterioration at episode 500 followed by recovery. In the three-agent group the final agreement rate exceeds the initial rate, but the final joint reward remains below its initial value. The results therefore do not establish monotonic learning or convergence to an efficient equilibrium. They motivate the role-specific and cross-stage analysis in the next chapter.
+\resultfigure{strategy_evolution.png}{Temporal greedy policy evaluation at fixed training milestones.}{fig:temporal}
+
+The experimental scope is limited by three seeds, a fixed training budget, a single Ames split and the particular reward and action definitions. The broader stress tests use a separate medical-proxy generation workflow and are not pooled with the main Ames results. Regulatory thresholds are simulated, and an improvement in agreement does not imply a feasible or desirable medical facility acquisition. The next chapters examine strategic interaction, empirical game-theoretic comparisons and domain-specific economic exposure.

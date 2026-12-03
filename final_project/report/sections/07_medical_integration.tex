@@ -1,0 +1,98 @@
+\chapter{Medical Domain Integration and Validation}
+\label{ch:medical}
+\section{Clinical infrastructure as an acquisition problem}
+Medical facility acquisition involves more than the purchase price of a building. Location influences accessibility, while the layout, building systems and potential renovation requirements influence operational feasibility. Facility location research \cite{ahmadi2017} and reviews of healthcare layout and evidence-based design \cite{ulrich2008,benitez2019,halawa2020} provide a basis for treating these aspects separately. The simulator represents a narrow economic decision within this broader planning problem: negotiating the acquisition of a candidate property subject to uncertain valuation and a simulated remediation burden. It does not evaluate patient outcomes, clinical treatment decisions, or the legal authorization of a facility.
+
+The buyer may be interpreted as an organization seeking a facility, the seller as the property owner, and the broker as an intermediary. A real decision would also involve clinical engineering, architects, finance, local authorities, and the healthcare professionals responsible for operations. None of those stakeholders is modeled as a separate learning agent here. Consequently, a successful agreement in the simulator means that a price was accepted; it does not imply that a facility is ready for clinical use.
+
+\section{Mapping residential attributes to medical proxies}
+The Ames dataset contains residential transactions, not a validated inventory of hospitals. The main experimental workflow derives eight normalized features from those records and uses their sale prices as a valuation substrate. The simulated medical value is three times the residential sale price. The multiplier is an experimental modeling assumption and not an estimate calibrated from commercial healthcare transactions. The separate medical generator instead produces synthetic archetype vectors and uses a procedural valuation function. Table~\ref{tab:medicalmapping} distinguishes the proxy interpretation from the measurements required for deployment.
+\begin{table}[htbp]\centering\small
+\caption{Interpretation of simulated features and required external evidence.}\label{tab:medicalmapping}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+Feature & Simulation interpretation & Required real-world evidence\\\midrule
+Size & Residential floor and basement area & Usable clinical area, room capacities and service-specific layouts\\
+Age & Building age & Structural and building-system inspections, renovation records\\
+Location & Neighborhood price signal & Travel-time accessibility, catchment demand and service coverage\\
+Compliance & Synthetic quality and condition score & Verified requirements and inspection outcomes by facility type\\
+Equipment & Residential kitchen, heating and related indicators & Inventories of medical equipment, utilities and supporting systems\\
+Zoning & Residential zoning encoding & Applicable land-use and healthcare authorizations\\
+Trend & Transaction month index & Commercial market and infrastructure investment trends\\
+Demand & Training neighborhood transaction count & Population needs, referral flows and service demand forecasts\\\bottomrule
+\end{tabularx}\end{table}
+For example, a high equipment proxy must not be interpreted as evidence of a functioning intensive-care unit or a certified laboratory. A hospital, an outpatient clinic and a research facility require different infrastructure and operational controls. The separate generator includes synthetic medical archetypes, but their distributions and correlations are manually specified approximations. They offer scenarios for sensitivity testing, not empirical estimates of prevalence or facility quality.
+
+\section{Compliance and remediation economics}
+Let $c\in[0,1]$ be the synthetic compliance score, $\tau$ the target threshold and $V$ the simulated true property value. The cost rule is
+\begin{equation}
+C(c,\tau,V)=\lambda V\max(0,\tau-c),
+\end{equation}
+where $\lambda=1$ in the Ames pool and $\lambda=0.3$ in the procedural environment. The default threshold is 0.7. A transaction below threshold is allowed, and the buyer pays the modeled remediation amount. This is a soft constraint in the payoff, not a regulatory gate. It represents an economic exposure to additional work rather than a quotation for actual repairs.
+
+For a given transaction price $P$, the buyer's terminal transaction margin is $M_b=V-P-C$. If $P>V-C$, the transaction has a negative buyer margin. This condition does not include costs accumulated in earlier rounds; it therefore differs from a negative cumulative episode return. A buyer can have a positive transaction margin but a negative cumulative return after a long negotiation. Likewise, a policy can rationally accept an unfavorable terminal margin to avoid an even worse continuation under the modeled penalties.
+
+\begin{table}[htbp]\centering\small
+\caption{Medical analysis on real held-out Ames-derived properties, default threshold 0.7. Conditional metrics are evaluated on completed deals.}\label{tab:medbaseline}
+\begin{tabularx}{\linewidth}{@{}Xcrrr@{}}\toprule
+Architecture & Agents & Below threshold (\%) & Mean cost (USD) & Negative margin (\%)\\\midrule
+MLP &2&34.98&18,969&25.95\\
+MLP &3&34.24&18,105&21.22\\
+MLP + AE + GAN &2&36.14&19,180&22.39\\
+MLP + AE + GAN &3&36.08&19,355&27.82\\\bottomrule
+\end{tabularx}\end{table}
+The medical analysis reproduces the primary agreement rates over 6,000 evaluation episodes (two architectures, two agent configurations, three seeds and 500 episodes per profile). About one third of completed agreements involve a score below the target. This is important because optimizing agreement rates alone would conceal these exposures. A decision support output should distinguish acceptable simulated economics from verified operational eligibility.
+\resultfigure{medical_compliance_distribution.png}{Simulated compliance distributions in the property pool. Scores represent constructed proxies, not inspection results.}{fig:medcomp}
+
+\section{Counterfactual threshold sensitivity}
+The threshold experiment keeps the observed decisions and transactions fixed and recomputes the remediation expense for alternative values of $\tau$. In this sense it measures the exposure of existing policies to different requirements, rather than their ability to learn a new response. For a completed deal the incremental cost of changing the threshold from $\tau_1$ to $\tau_2$ is
+\begin{equation}
+\Delta C=\lambda V\left[\max(0,\tau_2-c)-\max(0,\tau_1-c)\right].
+\end{equation}
+For $\tau_2\geq\tau_1$, this difference is nonnegative. The buyer's normalized cumulative reward falls by $\Delta C/10^6$, and the seller and broker rewards do not change in the counterfactual. The agreement rate is unchanged by construction. This algebra explains the monotonic economic effect without attributing it to learning.
+\begin{table}[htbp]\centering\small
+\caption{Negative buyer transaction margin rates (percent) under alternative thresholds.}\label{tab:threshold}
+\begin{tabular}{rrrrr}\toprule
+Threshold & \multicolumn{2}{c}{MLP} & \multicolumn{2}{c}{MLP + AE + GAN}\\
+ & 2 agents & 3 agents & 2 agents & 3 agents\\\midrule
+0.5&13.71&10.07&10.42&16.18\\
+0.6&18.42&13.61&13.99&20.00\\
+0.7&25.95&21.22&22.39&27.82\\
+0.8&37.78&32.52&34.01&39.73\\
+0.9&57.08&49.92&50.64&56.77\\\bottomrule
+\end{tabular}\end{table}
+At threshold 0.9, approximately half or more of the transactions exhibit negative buyer margins in each configuration, compared with roughly one fifth to one quarter at the original threshold. The MLP two-agent mean buyer reward changes from -0.00350 at threshold 0.5 to -0.07007 at threshold 0.9; in the combined three-agent configuration it moves from -0.07822 to -0.13576. These are normalized simulated economic quantities. Their absolute dollar equivalents should not be applied to actual construction or procurement budgets.
+\resultfigure{medical_threshold_sensitivity.png}{Counterfactual economic effects of increasing the simulated compliance threshold with fixed policies.}{fig:medthreshold}
+
+A separate robustness sweep using the medical generator also reports an unchanged agreement rate of 86\% for GAN-trained policies across thresholds 0.5--0.9, while cumulative joint reward falls from -0.08858 to -0.16389. The threshold is not observed directly by those policies. The two experiments agree qualitatively on economic sensitivity, but their scenario distributions, remediation coefficients and metrics differ. In particular, the original generator report's negative buyer-return statistic includes negotiation costs, unlike the transaction margin in Table~\ref{tab:threshold}.
+
+\section{Interpretability and its limitations}
+The medical analysis evaluates local gradients of the MLP and the trained Q-networks with respect to their inputs. For a differentiable valuation function $g(x)$, the absolute partial derivative $|\partial g/\partial x_j|$ represents the first-order local sensitivity in the chosen input and output coordinates. For the agent, the differentiated quantity is the Q-value margin between the greedy action and its best alternative. The implementation reports both raw absolute gradients and gradients scaled by the empirical observation standard deviation. The MLP sensitivity is expressed in log-price units per standardized input. Aggregating these quantities over observations permits comparisons of input sensitivity, but the magnitude depends on scaling, correlations, the selected action and the states visited.
+\resultfigure{medical_mlp_saliency.png}{Local valuation sensitivity aggregated over evaluated inputs. This is not a causal attribution of property value.}{fig:mlpsaliency}
+\resultfigure{medical_dqn_saliency_mlp.png}{Role-specific Q-network input sensitivity in the MLP configuration.}{fig:dqnsaliency}
+\resultfigure{medical_dqn_saliency_combined.png}{Q-network input sensitivity with latent augmentation. Latent coordinates are not individually equivalent to clinical attributes.}{fig:dqncombinedsaliency}
+Gradient-based attribution is distinct from establishing a causal feature contribution. Integrated gradients \cite{sundararajan2017} offer a path-based alternative, while sanity-check studies \cite{adebayo2018} demonstrate why attribution maps should be subjected to model-dependence and robustness checks. Neither integrated gradients nor a comprehensive saliency randomization study is claimed to have been performed here. The masks and role substitutions in the experimental analysis offer complementary behavioral evidence, but even these interventions address only the tested policy classes and information channels. No specific ranking of clinical factors is inferred from the saliency plots without inspecting their numerical output.
+
+\section{Proposed integration with real facility planning}
+A future deployment should be an offline decision-support tool rather than an autonomous transaction executor. The proposed architecture in Figure~\ref{fig:deployment} separates verified external constraints from simulated economic optimization. This is a design recommendation, not an implemented clinical interface.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=7mm,box/.style={draw,rounded corners,align=center,text width=11cm,minimum height=10mm},>=Stealth]
+\node[box] (a) {Verified facility records, demand forecasts and inspection reports};
+\node[box,below=of a] (b) {Human-reviewed eligibility checks and hard regulatory constraints};
+\node[box,below=of b] (c) {Calibrated valuation, scenario generation and negotiation simulation};
+\node[box,below=of c] (d) {Decision-support outputs: price range, risk, costs and policy alternatives};
+\node[box,below=of d] (e) {Expert review, documented approval and monitored decisions};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);\draw[->] (d)--(e);
+\end{tikzpicture}
+\caption{Proposed human-supervised infrastructure decision-support workflow.}\label{fig:deployment}
+\end{figure}
+
+The first requirement is a representative dataset of actual medical properties, with facility type, transaction history, verified infrastructure and cost estimates. A second requirement is a jurisdiction-specific eligibility model maintained by qualified professionals. Mandatory requirements must be evaluated as hard constraints outside the financial objective; they cannot be traded for a lower price. A third requirement is validation of the price predictor and simulator against independent commercial transactions, ideally with time-based and geographic splits. Synthetic scenarios must be checked for feasibility by domain experts rather than accepted solely because a generator reproduces statistical correlations.
+
+For an eligible candidate, the decision-support interface could report the simulated range of transaction costs, expected renovation exposure, probability of agreement under specified counterpart policies and alternative offers. It should expose uncertainties and assumptions, permit human correction, and retain an audit trail. Connection to clinical systems would normally concern aggregated service demand, capacity and infrastructure planning rather than patient-level decision making. Patient-identifying records are unnecessary for the current problem and are not present in the data. Any future integration must minimize access and enforce applicable data governance requirements.
+
+\section{Validation status and responsible use}
+The project provides computational validation of the negotiation mechanics, consistency of the enriched property pool and repeatable evaluation of trained policies. The 14 automated environment tests examine observation shape, deterministic reset, actions, reward accounting, compliance costs, terminal conditions and exclusion of synthetic test rows. The medical analysis verifies sensitivity of modeled economic outcomes to the remediation rule. None of these tests establishes real-world safety, legal compliance or clinical effectiveness.
+
+Responsible healthcare machine learning requires evaluation in the intended context and explicit attention to deployment risk \cite{wiens2019}. System-level dependencies also require monitoring: a change in preprocessing, feature definitions, or scenario distribution can affect multiple downstream models \cite{sculley2015}. In this project, errors in valuation and synthetic generation propagate into policies trained on those inputs. That dependency is an important result of the workshop integration rather than a reason to interpret all learned policies as equally reliable.
+
+A real implementation would require stakeholder review, a retrospective external validation, uncertainty analysis, and a monitored prospective evaluation before any operational use. Fairness should be evaluated using accessibility and underserved-population measures that are absent from the residential proxy. The existing neighborhood price and transaction-count signals may reproduce socioeconomic differences without capturing actual healthcare needs. The current system should therefore be described as an educational simulation for studying negotiation and economic constraints, not as a clinically validated recommendation system.

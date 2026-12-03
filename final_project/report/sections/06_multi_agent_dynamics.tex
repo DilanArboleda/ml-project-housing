@@ -1,0 +1,111 @@
+\chapter{Multi-Agent Dynamics and Game Theory}
+\label{ch:dynamics}
+\section{From individual learning to collective outcomes}
+The negotiation environment is a mixed-interest game. Each party benefits from completing some transactions, but a higher transfer price redistributes utility from buyer to seller, and commission redistributes utility from seller to broker. Delays destroy utility rather than merely redistributing it. This distinction motivates examining both individual cumulative returns and their sum. Independent learning, as distinguished from coordinated learning in \cite{tan1993}, is a natural baseline for this setting because the parties do not share an objective. The non-stationarity and partial observability discussed in \cite{gronauer2022,foerster2017} are relevant limitations of this choice.
+
+Three kinds of evidence are used here: changes in greedy action frequencies across training snapshots, interventions that replace particular policies, and empirical games defined over a finite set of trained or heuristic policies. The first two use the Ames experiments; the empirical game and stress tests use the separate eight-feature medical generator workflow. Their payoffs must not be combined as if they came from the same population.
+
+\section{Temporal strategy evolution}
+The supplementary training experiments save policies at episodes 0, 500, 1000, 1500 and 2000. Evaluation uses greedy decisions and common scenario seeds across temporal profiles, rather than the exploratory actions executed during training. This provides a direct view of policy changes, subject to the finite sample of scenarios and three training seeds. Table~\ref{tab:strategyfreq} reports conditional frequencies, averaged over seeds, rounded to one decimal place. The seller statistic is conditional on an offer below the net reservation threshold; the broker statistics are conditional on a positive bid. These denominators differ from the episode-level deal and blocking rates.
+\begin{table}[htbp]\centering\small
+\caption{Conditional action frequencies during matched-stage MLP evaluation (percent).}\label{tab:strategyfreq}
+\begin{tabular}{rrrrrrr}\toprule
+Episode & \multicolumn{2}{c}{Seller accepts} & \multicolumn{4}{c}{Broker action}\\
+& 2 agents & 3 agents & Hold back & 2\% & 4\% & 6\%\\\midrule
+0 &69.7&69.8&22.0&74.7&0.0&3.2\\
+500&4.5&8.3&38.7&11.1&24.2&26.0\\
+1000&15.4&29.8&45.1&14.4&18.2&22.3\\
+1500&24.7&32.5&53.9&10.5&11.9&23.7\\
+2000&34.0&37.1&44.9&9.1&12.4&33.6\\\bottomrule
+\end{tabular}\end{table}
+
+The seller's initial willingness to accept offers below its reservation price falls sharply by episode 500. Later snapshots accept a greater fraction of such offers than the intermediate snapshot, but remain more selective than the initial network. A plausible interpretation is that the learned policy balances transaction margins against the cost of waiting. Accepting a negative transaction margin may still be preferable to the expected cost of continuing. The learning objective is discounted cumulative reward, not a rule that enforces the reservation price at every decision. Because the states visited by the different profiles also change, conditional action frequencies do not isolate a causal response to a fixed observation.
+
+The broker moves away from an initial preference for the 2\% commission toward greater withholding and higher commissions. Its reward is commission income less negotiation costs; there is no term directly rewarding the buyer or seller's welfare. The observed policy is consistent with that incentive. However, withholding is an explicitly available action, and high commissions are explicitly available alternatives. What is learned is their selection pattern, not the existence of the mechanism. The results do not identify collusion, communication between agents, or a deliberate intention to manipulate a human market.
+
+\section{Temporal cross-play and adaptation}
+A temporal profile assigns each role a policy snapshot. For two agents, the full five-by-five grid comprises 25 profiles per seed. For three agents, 65 distinct profiles are evaluated per seed, rather than the full $5^3$ factorial. Across both configurations and three seeds this yields 270 temporal profiles. These are not independent training replications: multiple profiles reuse the same networks and scenarios.
+\begin{table}[htbp]\centering\small
+\caption{Selected temporal cross-play endpoints, MLP two-agent setting.}\label{tab:temporalend}
+\begin{tabular}{rrrr}\toprule Buyer episode & Seller episode & Deal rate (\%) & Joint reward\\\midrule
+0&0&84.67&-0.0855\\
+0&2000&71.67&-0.2786\\
+2000&0&92.67&-0.0403\\
+2000&2000&94.33&-0.0474\\\bottomrule\end{tabular}\end{table}
+The trained buyer reaches high agreement rates against both the initial and final seller, whereas the initial buyer performs substantially worse against the final seller. This asymmetry is evidence that the effectiveness of a policy depends on the opponent and that the final buyer is more compatible with the evaluated seller snapshots. It does not identify which opponent changes caused the buyer to learn. A stronger causal experiment would hold one opponent fixed during training, repeat the same initial conditions, and compare the resulting policies with those obtained under simultaneous learning.
+\resultfigure{temporal_cross_play_no_broker.png}{Temporal policy compatibility in the two-agent setting. Source: supplementary temporal evaluation.}{fig:temporalbase}
+\resultfigure{temporal_cross_play_broker.png}{Temporal policy compatibility with the broker. Only the selected three-role profiles are evaluated.}{fig:temporalbroker}
+
+\section{Cross-seed generalization and role substitution}
+Cross-seed evaluation tests whether final policies remain useful when paired with independently initialized partners from the other training runs. In the MLP setting, mixed-seed deal rates are 93.50\% without a broker and 90.67\% with one, compared with 93.33\% and 90.67\% for matched seeds. For the combined MLP, AE and GAN setting, the respective changes are from 81.33\% to 79.50\% and from 83.00\% to 82.29\%. These small descriptive differences support compatibility within the same training procedure, not generalization to arbitrary opponents or real markets. Scenario seed ranges overlap during training, and the profiles share trained networks.
+\resultfigure{interaction_cross_play.png}{Same-seed and mixed-seed policy evaluation. Source: interaction analysis.}{fig:crossseed}
+
+To identify which role contributes most to negotiation outcomes, each learned policy is replaced in turn by its standard heuristic. With $m$ roles there are $2^m$ possible assignments. All four two-agent and all eight three-agent assignments are evaluated in each of the two selected architectures. The letters H and R denote heuristic and reinforcement-learning policies in buyer, seller, broker order.
+\begin{table}[htbp]\centering\small
+\caption{Three-agent role substitution: descriptive mean deal rates and cumulative joint rewards.}\label{tab:roles}
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{MLP}&\multicolumn{2}{c}{MLP + AE + GAN}\\
+Profile & Deal (\%) & Joint reward & Deal (\%) & Joint reward\\\midrule
+HHH&54.00&-0.3954&54.00&-0.3954\\
+HHR&51.67&-0.4529&51.33&-0.4559\\
+HRH&99.33&0.0663&91.33&-0.0128\\
+HRR&95.33&-0.0323&88.00&-0.0808\\
+RHH&68.00&-0.3093&62.00&-0.3627\\
+RHR&68.33&-0.3512&59.00&-0.4135\\
+RRH&95.00&-0.0083&85.00&-0.1234\\
+RRR&90.67&-0.0917&83.00&-0.1716\\\bottomrule\end{tabular}\end{table}
+Replacing the heuristic seller with a DQN in HHH raises the MLP deal rate by 45.33 percentage points and the joint reward by 0.4618. Substituting the buyer alone raises the deal rate by 14 percentage points, while substituting the broker alone reduces it by 2.33 points. The strongest hybrid profile, HRH, therefore does not require learning every role. Without a broker, HR likewise achieves 99.00\% agreements and a positive joint reward of 0.0564, compared with 93.33\% and -0.0400 for RR. The learned seller can concede and accept offers that a fixed reservation rule rejects. This larger effective decision repertoire is part of the explanation, so the result is not a comparison between equally expressive policy classes.
+\resultfigure{interaction_role_substitution.png}{Policy substitution across buyer, seller and broker roles. Source: interaction analysis.}{fig:roles}
+
+\section{Empirical game and equilibrium}
+An empirical game approximates strategic interaction through simulated payoffs for a restricted set of policies \cite{wellman2006}. In the separate medical generator workflow, five buyer strategies (three fixed bid fractions, a comparable-market heuristic and a DQN) are evaluated against four seller strategies (reservation rule, strict markup, concessive markup and DQN). The two-agent DQNs in this game were trained on procedural scenarios. Each payoff is a sample mean of cumulative episode rewards. Denote the two matrices by $U_b$ and $U_s$. For a profile $(i,j)$, unilateral regrets are
+\begin{align}
+\rho_b(i,j)&=\max_{i'}U_b(i',j)-U_b(i,j),\\
+\rho_s(i,j)&=\max_{j'}U_s(i,j')-U_s(i,j),\\
+\rho(i,j)&=\max\{\rho_b(i,j),\rho_s(i,j)\}.
+\end{align}
+A pure Nash equilibrium in this restricted empirical game satisfies $\rho=0$ up to the numerical tolerance \cite{nash1950}. A low regret on a finite matrix does not rule out better policies outside the evaluated set or deviations within individual negotiations.
+\begin{table}[htbp]\centering\small
+\caption{Selected profiles from the separate medical-proxy empirical game.}\label{tab:nashresults}
+\begin{tabular}{llrrr}\toprule Buyer & Seller & Buyer payoff & Seller payoff & Welfare\\\midrule
+Fixed 75\% & DQN &0.08109&0.01321&0.09430\\
+Fixed 85\% & DQN &0.00312&0.18890&0.19202\\
+DQN & DQN &0.03872&-0.02423&0.01448\\\bottomrule\end{tabular}\end{table}
+The unique reported pure equilibrium is the fixed 75\% buyer against the DQN seller. Both receive positive mean rewards, and the agreement rate is 92.13\%. The DQN--DQN profile instead has a maximum unilateral regret of 0.04237; learning both policies does not yield a restricted equilibrium. Fictitious play over 10,000 iterations concentrates empirical buyer probability 0.9994 on the fixed 75\% policy and seller probability 0.9997 on the DQN. The reported approximation regret is $7.26\times10^{-5}$. Classical fictitious-play convergence results for zero-sum games \cite{robinson1951} do not guarantee convergence in this mixed-interest game. The reported result is a numerical outcome, not a theorem about the training algorithm.
+
+\section{Pareto efficiency and welfare}
+A profile is Pareto dominated if another evaluated profile gives both agents at least as much utility and one strictly more. The empirical Pareto frontier contains the two fixed-bid/DQN-seller profiles in Table~\ref{tab:nashresults}. The fixed 85\% profile reaches 100\% agreements and the largest observed joint reward, 0.19202. It raises seller utility but lowers buyer utility relative to the restricted equilibrium, illustrating the conflict between social maximization and individual incentives. The additive welfare gap between the two is 0.09773 normalized reward units. The original analysis also computes a shifted price-of-anarchy ratio; because the shift is arbitrary and the underlying rewards can be negative, this ratio is not used as a meaningful efficiency measure. The additive gap is invariant to a common additive shift of the welfare scores.
+
+\section{The broker's incentive conflict}
+The separate broker intervention holds trained buyer and seller policies fixed while varying brokerage policy. This is not a full three-player equilibrium computation. It isolates the observed effect of selecting the intermediary policy within this particular profile.
+\begin{table}[htbp]\centering\small
+\caption{Broker policy intervention in the separate medical-proxy workflow.}\label{tab:brokerfee}
+\begin{tabular}{lrrrr}\toprule Broker & Deal (\%) & Broker reward & Joint reward & Rounds\\\midrule
+Fixed 2\%&93.20&0.01037&0.01916&4.15\\
+Fixed 4\%&90.53&0.02696&-0.02259&4.94\\
+Fixed 6\%&87.33&0.04133&-0.07964&6.04\\
+DQN&87.87&0.03607&-0.07930&6.07\\\bottomrule\end{tabular}\end{table}
+The DQN broker receives a mean commission rate of 5.37\% on completed deals and a mean blocked-round fraction of 12.07\%. Moving from fixed 2\% to fixed 6\% increases intermediary utility but lowers aggregate welfare by about 0.0988. Commission itself cancels from the terminal joint reward; the welfare difference must come from changed transaction selection, delay, or termination. This illustrates why a locally rewarded intermediary may not maximize the joint objective. It also suggests that a fee cap or a reward linked to successful, economically feasible transactions could be investigated in future work, rather than treated as an already tested intervention.
+
+\section{Failure analysis and robustness}
+The medical generator workflow supplies additional synthetic stress regimes. Its GAN is distinct from the Ames WGAN-GP: it generates eight proxy features, not preprocessed residential records and latent codes. The original medical-generator ablation obtains 85.89\% agreements for GAN-trained three-agent policies and 90.67\% for procedural-trained three-agent policies. Their welfare values are -0.0934 and -0.0116, respectively. Fidelity to a synthetic reference does not automatically imply better decision policies. Removing the broker in this workflow changes the interaction structure as well as the policy count; it is not an isolated GAN comparison.
+\begin{table}[htbp]\centering\small
+\caption{Stress-regime agreement rates (percent), separate medical generator workflow.}\label{tab:stress}
+\begin{tabular}{lrr}\toprule Regime & Procedural-trained RL & GAN-trained RL\\\midrule
+Reference scenarios & 89.33 & 87.67\\
+Low compliance & 90.00 & 86.44\\
+Tight surplus & 80.89 & 75.67\\
+High valuation noise & 83.67 & 83.33\\
+Adversarial feature tail & 82.00 & 72.67\\
+6\% fee and strict seller & 11.11 & 14.11\\
+\bottomrule\end{tabular}\end{table}
+The most severe regime combines a fixed 6\% commission with a strict seller. Its collapse in agreements cannot be attributed to the commission alone. The tight-surplus regime makes positive joint returns more difficult by increasing reservation prices relative to simulated value. The feature-tail experiment tests a distribution shift rather than a strategically optimizing adversary. No claim of worst-case adversarial robustness is warranted.
+\resultfigure{fig3_failure_analysis_stress.png}{Stress-regime evaluation from the medical-proxy generator workflow.}{fig:stress}
+In the independent valuation-noise sweep, raising relative noise from 0.02 to 0.25 reduces agreement from 91.83\% to 83.83\% for GAN-trained agents, and from 92.67\% to 85.00\% for procedural-trained agents. The comparable-market heuristic falls from 62.50\% to 54.50\%. The corresponding welfare measures deteriorate, from -0.0203 to -0.1090 for GAN-trained agents and from 0.0260 to -0.0665 for procedural-trained agents. These tests support sensitivity to imperfect information within the synthetic scenario model. They do not establish generalization to actual hospitals or to unseen market institutions.
+
+\section{Scalability and the scope of emergence}
+For a fixed observation dimension $d$ and hidden width 64, each DQN has $64d+4484$ parameters. Increasing the number of roles from two to three increases the number of networks, replay buffers and decisions per round by 50\% under identical widths. It also changes the game through fees and offer withholding. Empirically, the main MLP configuration moves from 92.60\% to 90.73\% agreement and from 3.84 to 4.87 rounds. The observed difference cannot be interpreted solely as a computational scaling effect. No experiments with larger populations, concurrent properties or distributed execution were performed. A joint discrete action space would grow as $4^m$ for $m$ roles; independent value networks avoid enumerating that space but do not remove the difficulty of interacting policies. Cooperative value factorization methods such as QMIX \cite{rashid2018} illustrate alternative scaling approaches, but their shared-reward assumptions do not directly match this market.
+
+The market resets its property, listing and reservation variables each episode. Consequently, the recorded price movements do not establish a persistent market bubble or crash. There is no cross-episode inventory, endogenous price index or market-wide credit mechanism. Likewise, the observation that a broker withholds bids is not evidence of collusion. The most defensible emergent properties are the learned changes in acceptance and commission selection, the non-monotonic evolution of greedy policy performance, and the superiority of particular hybrid profiles despite simultaneous learning under individual objectives. These are measured outcomes of the designed incentives rather than manually imposed target strategies.
+
+Finally, uncertainty is primarily associated with three training seeds, not with the number of episodes in a shared evaluation set. The methodological warnings in \cite{henderson2018,agarwal2021} motivate reporting seed-level variation and avoiding claims of statistical superiority based on descriptive means. The present evidence establishes strategic interaction and policy compatibility within a reproducible simulation, while leaving causal co-adaptation, global equilibrium and large-scale market emergence open.

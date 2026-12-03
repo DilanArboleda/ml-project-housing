@@ -1,0 +1,96 @@
+\chapter{System Design}
+\label{ch:design}
+\section{Problem formulation}
+The environment models one property negotiation per episode. The active agent set is $\mathcal I=\{b,s\}$ or $\{b,k,s\}$, where $b$, $s$ and $k$ denote buyer, seller and broker. The game is finite horizon and partially observed from each role's perspective. An underlying state includes the property vector, true value, reservation price, listing price, private estimates, offered and forwarded bids, commission and remaining rounds. Agents observe role-specific projections rather than the entire state. Each policy seeks to maximize its own expected discounted cumulative reward,
+\begin{equation}J_i(\pi_i,\pi_{-i})=\mathbb E_{\pi}\left[\sum_{t=0}^{T-1}\gamma_i^t r_{i,t}\right],\qquad T\leq20.\end{equation}
+This is a mixed-interest game: completion avoids further delay, whereas the division of monetary surplus induces competing incentives. The seller's reservation price is sampled at reset and remains fixed; the learned policy controls acceptance and concessions, not the reservation price itself.
+\section{Architecture and workshop integration}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=8mm, every node/.style={font=\small}, block/.style={draw,rounded corners,align=center,text width=4.6cm,minimum height=10mm}, arr/.style={-Latex,thick}]
+\node[block] (raw) {W1: Ames data and fixed partitions};
+\node[block,below=of raw] (prep) {Train-fitted preprocessing\\260 model inputs};
+\node[block,below left=of prep,xshift=4mm] (mlp) {W2: MLP valuation};
+\node[block,below right=of prep,xshift=-4mm] (ae) {W4: 64-dimensional AE};
+\node[block,below=22mm of prep] (gan) {W5: synthetic augmentation};
+\node[block,below=of gan,text width=8cm] (pool) {Property pool: real and generated features, estimates and codes};
+\node[block,below=of pool,text width=8cm] (env) {W6: market environment and remediation};
+\node[block,below=of env,text width=8cm] (agents) {W3: buyer, seller and optional broker DQNs\\W1: heuristic alternatives};
+\draw[arr] (raw)--(prep);\draw[arr] (prep)--(mlp);\draw[arr] (prep)--(ae);\draw[arr] (prep)--(gan);\draw[arr] (gan)--(pool);\draw[arr] (mlp.south)|-(pool.west);\draw[arr] (ae.south)|-(pool.east);\draw[arr] (pool)--(env);\draw[arr] (env)--(agents);\draw[arr] (agents.east) -- ++(.7,0) |- (env.east);
+\end{tikzpicture}
+\caption{Conceptual architecture of the main Ames-based experimental pipeline. Generated rows also receive MLP estimates and AE codes.}
+\label{fig:architecture}
+\end{figure}
+The data layer and the negotiation layer are separated. The former prepares attributes and learned representations offline. The latter samples a scenario and performs sequential agent interactions. This separation allows controlled comparisons without fitting a new valuation model inside each negotiation. The learned components reproduce workshop methods in the final-project feature space rather than assuming the original workshop checkpoints are directly compatible.
+\section{Property data and scenario generation}
+The fixed residential split contains 2,050 training records, 440 validation records and 440 test records. Two atypical training observations are removed during preprocessing. Imputation, categorical encoding and numerical transformations are fitted using training data. The environment pool contains 440 validation, 440 test and 2,000 generated rows. RL training samples validation rows, optionally with generated rows; evaluation samples real test rows with replacement. The test set is not used to optimize the policies.
+
+\begin{table}[H]\centering\small
+\caption{Environment features and their residential-data proxies.}
+\begin{tabularx}{\textwidth}{@{}lX@{}}\toprule
+Feature & Construction and interpretation \\\midrule
+Size & Above-ground living area plus basement area.\\
+Age & Years between construction and sale.\\
+Location & Neighborhood median training sale price.\\
+Compliance & Simulated score using quality, condition, renovation age and noise.\\
+Equipment & Kitchen and heating quality, central air and fireplaces; not medical devices.\\
+Zoning & Numerical encoding of residential zoning categories.\\
+Trend & Month index derived from year and month of sale.\\
+Demand & Neighborhood frequency in the training partition.\\\bottomrule
+\end{tabularx}\end{table}
+The eight features are mapped to $[-1,1]$ using training reference percentiles (5th and 95th) and clipping, except compliance, which is mapped directly from $[0,1]$. Let $c$ denote the compliance score. Its simulated construction is
+\begin{equation}c=\operatorname{clip}_{[0,1]}(0.70+0.06(q-6)+0.04(h-5)-0.004(a_r-20)+\eta),\end{equation}
+where $q$ is overall quality, $h$ overall condition, $a_r$ renovation age, and $\eta\sim\mathcal N(0,0.07^2)$. These coefficients are modeling assumptions, not estimated clinical relationships.
+
+For Ames rows, the hidden simulation value is three times the residential sale price. For the uniform synthetic reference, eight features are sampled uniformly and a deterministic weighted valuation is used:
+\begin{equation}V=1.05\times10^6\operatorname{clip}_{[0.3,2]}(1+w^\top f),\end{equation}
+with $w=(.30,.10,.25,.20,.15,.10,.05,.10)^\top$. Thus the uniform and Ames configurations differ in scenario construction and cannot be treated as a single-component ablation.
+\section{Negotiation protocol}
+At reset, $L_0=VU_L$ and $S=VU_S$, with $U_L\sim\mathcal U(1,1.3)$ and $U_S\sim\mathcal U(0.7,0.95)$. The buyer submits an offer, the optional broker decides whether to forward it, and the seller determines the round outcome. A seller concession updates the listing to $(L+B)/2$ for a positive forwarded bid $B$. An acceptance requires a positive forwarded bid, but the DQN seller is not forced to respect its reservation price. Withdrawal and expiry terminate the episode without a transaction.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=7mm, every node/.style={font=\small}, b/.style={draw,rounded corners,align=center,text width=6cm,minimum height=9mm}, a/.style={-Latex,thick}]
+\node[b] (reset) {Reset: sample property and private values};
+\node[b,below=of reset] (buyer) {Buyer: pass or bid};
+\node[b,below=of buyer] (broker) {Optional broker: withhold or forward};
+\node[b,below=of broker] (seller) {Seller: hold, accept, concede or withdraw};
+\node[b,below=of seller] (end) {Resolve rewards and termination};
+\node[b,below=of end] (finish) {Episode ends on deal, withdrawal or expiry};
+\draw[a] (reset)--(buyer);\draw[a](buyer)--(broker);\draw[a](broker)--(seller);\draw[a](seller)--(end);\draw[a](end)--(finish);\draw[a](end.east)--++(1.5,0)|-node[pos=.25,right]{Continue}(buyer.east);
+\end{tikzpicture}\caption{Sequential negotiation protocol. The broker stage is bypassed in bilateral episodes.}\end{figure}
+The environment exposes custom role-specific step methods. It does not implement the full PettingZoo or standard Gymnasium interaction contract. The round resolves all three reward components together, and learning transitions are constructed at each agent's own decision points.
+\section{Agent observations and actions}
+The common observation structure is
+\begin{equation}o_i=(f_0,\ldots,f_7,B_i/P_0,L/P_0,\tau/20,v_i/P_0,10\rho_{i,1},10\rho_{i,2}),\end{equation}
+where $P_0=2\times10^6$ USD, $\tau$ is remaining time, $B_i$ is the role-visible bid and $v_i$ the role-specific private value. The buyer observes its last submitted offer; the broker observes the current offered bid; the seller observes only the forwarded bid. The buyer estimate is the scaled MLP prediction or a noisy true-value reference. The broker estimate is a noisy true-value reference with relative noise standard deviation 0.05; the buyer noisy-oracle standard deviation is 0.10.
+\begin{table}[H]\centering\small
+\caption{Role-dependent observation channels. The first ratio is zero when there is no positive bid.}
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}\toprule
+Role & Private value & First ratio & Second ratio\\\midrule
+Buyer & $\widehat V_b$ & $B_b/\widehat V_b-1$ & $\widehat V_b/L-1$\\
+Seller & $S$ & $B_s(1-f_k)/S-1$ & $L/S-1$\\
+Broker & $\widehat V_k$ & $B_k/\widehat V_k-1$ & $L/\widehat V_k-1$\\\bottomrule
+\end{tabularx}\end{table}
+The AE configuration appends a 64-dimensional standardized code, yielding 78 observation channels instead of 14. The supplementary masked perception configuration sets buyer indices 11, 12 and 13 to zero while preserving the original 14-dimensional interface and environment dynamics. It does not remove the buyer's property features, listing price or the broker's valuation.
+\begin{table}[H]\centering\small
+\caption{Discrete action spaces.}
+\begin{tabularx}{\textwidth}{@{}cXXX@{}}\toprule
+Action & Buyer & Seller & Broker\\\midrule
+0 & Pass & Hold & Withhold\\
+1 & Bid $0.65L$ & Accept & Forward at 2\%\\
+2 & Bid $0.75L$ & Concede & Forward at 4\%\\
+3 & Bid $0.85L$ & Withdraw & Forward at 6\%\\\bottomrule
+\end{tabularx}\end{table}
+The standard heuristics use a fixed 75\% buyer offer, seller acceptance conditional on net proceeds meeting reservation, and a fixed 4\% broker commission. Additional heuristic strategies implement alternative fixed offers and adaptive rules. In contrast, the DQNs select actions from their learned action values. All roles have four actions and independent network parameters.
+\section{Reward structure and medical constraints}
+Let $P$ be the completed transaction price, $f_k$ the commission fraction (zero in bilateral episodes), $V$ the true simulation value and $S$ the seller reservation. The medical remediation cost is
+\begin{equation}C=\lambda V\max(0,\theta-c),\end{equation}
+where $\theta=0.7$ by default, $\lambda=1$ in the Ames pool and $\lambda=0.3$ in the uniform reference. It is a soft economic constraint rather than a prohibition on purchasing noncompliant properties. At completion, the normalized rewards are
+\begin{align}r_b&=(V-P-C)/10^6,\\r_s&=(P(1-f_k)-S)/10^6,\\r_k&=Pf_k/10^6.\end{align}
+Commission is paid from the seller's proceeds. The transfer price and commission cancel in the sum, giving
+\begin{equation}r_b+r_s+r_k=(V-S-C)/10^6.\end{equation}
+This equality holds for the deal round, not for cumulative returns including waiting costs. Non-deal rounds cost buyer and seller 0.02 each and broker 0.002 when present. Expiry adds 0.05 per active agent. Withdrawal charges the remaining undiscounted waiting cost and expiry penalty immediately. Consequently, withdrawal and waiting are equivalent in undiscounted cost but not necessarily in discounted value. The distinction is important when interpreting learned withdrawal behavior.
+
+The joint evaluation metric is the sum of undiscounted episode rewards, while individual training uses discounted action-value targets. Negative transaction margin and negative cumulative reward are different outcomes: the latter may include delay costs even for a favorable deal.
+\section{Strategic hypotheses and design limitations}
+Three mechanisms motivate the experiments. First, agents may learn to balance the benefit of favorable prices against the cost of waiting. Second, a broker may favor higher fees even when these reduce seller acceptance. Third, extra representation channels and generated training scenarios may improve information availability but also introduce unnecessary variation or distribution shift. These are testable hypotheses, not outcomes imposed by a rule on the learned policies.
+
+The environment resets the property and market variables each episode. It contains no persistent inventory, aggregate demand response or price formation process across episodes. Consequently, episode-level price fluctuations cannot establish a market bubble or crash. The medical proxies also do not capture actual hospital zoning requirements, equipment certification or patient safety. These limits define the scope of the subsequent experimental and domain analysis.

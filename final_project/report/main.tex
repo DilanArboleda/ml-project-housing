@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.08}
+\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx,array,graphicx,float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}{../results/figures/}{../results/supplementary/figures/}}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+% Locate repository figures; a standalone draft remains compilable.
+\newcommand{\resultfigure}[3]{%
+\begin{figure}[htbp]\centering
+\IfFileExists{../results/figures/#1}{\includegraphics[width=.94\linewidth,height=.36\textheight,keepaspectratio]{../results/figures/#1}}{%
+\IfFileExists{../results/supplementary/figures/#1}{\includegraphics[width=.94\linewidth,height=.36\textheight,keepaspectratio]{../results/supplementary/figures/#1}}{%
+\IfFileExists{figures/#1}{\includegraphics[width=.94\linewidth,height=.36\textheight,keepaspectratio]{figures/#1}}{%
+\ifdefined\FinalSubmission\PackageError{report}{Missing required figure: #1}{Copy the original experiment figure into the repository before final compilation.}\fi\fbox{\parbox[c][3cm][c]{.88\linewidth}{\centering Repository figure pending in standalone draft\\[4pt]\texttt{\detokenize{#1}}}}}}}
+\caption{#2}\label{#3}\end{figure}}
+\begin{document}
+\begin{titlepage}\centering
+{\Large Universidad Distrital Francisco José de Caldas\par}
+\vspace{.3cm}{\large School of Engineering\par Computer Engineering Program\par}
+\vfill
+{\huge\bfseries Multi-Agent Reinforcement Learning for Medical Real Estate Negotiation\par}
+\vspace{.5cm}{\Large Perception, Latent Representations and Generative Augmentation\par}
+\vfill
+{\large Group 1\par Dilan Steven Arboleda Zambrano\par Luisa Fernanda Guerrero Ordoñez\par Miguel Angel Chavez Porras\par}
+\vfill
+{\large Machine Learning -- Final Project\par Professor: Eng. Carlos Andrés Sierra, M.Sc.\par Bogotá, Colombia\par Semester 2026-III\par}
+\end{titlepage}
+\pagenumbering{roman}
+\input{sections/00_abstract}
+\tableofcontents
+\listoffigures
+\clearpage\pagenumbering{arabic}
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_system_design}
+% Complete report.
+\input{sections/04_implementation}
+\input{sections/05_experimental_results}
+\input{sections/06_multi_agent_dynamics}
+\input{sections/07_medical_integration}
+\input{sections/08_conclusions}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
