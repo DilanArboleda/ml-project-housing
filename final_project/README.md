@@ -320,3 +320,20 @@ python -m src.experimental_analysis
 Outputs are stored in `results/analysis/` and `results/figures/`.
 
 All planned evaluation configurations and policy diagnostics have been completed. Ablation differences are reported descriptively across three training seeds.
+
+
+### Representation and Generative Model Analysis
+
+The `src/representation_analysis.py` module evaluates the trained MLP, autoencoder and Ames WGAN-GP without modifying existing checkpoints or property pool data.
+
+```bash
+python -m src.representation_analysis
+```
+
+The analysis includes price prediction errors, noisy oracle comparisons, autoencoder reconstruction metrics, latent-space PCA, synthetic distribution fidelity and categorical feature consistency.
+
+On the held-out test set, the MLP achieved an MAE of $15,693.59, a MAPE of 8.81% and an R² of 0.8444. The noisy oracle exhibited lower valuation errors under the simulated conditions.
+
+Synthetic properties exhibited distribution differences, reduced latent diversity and fractional binary features. These findings provide evidence of representation limitations that may contribute to the observed performance degradation in the combined architecture.
+
+Outputs are stored in `results/analysis/representation/` and `results/figures/`.

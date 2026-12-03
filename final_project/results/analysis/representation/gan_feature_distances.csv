@@ -1,0 +1,994 @@
+space,comparison,feature,standardized_wasserstein
+preprocessed,train_vs_val,MS SubClass,0.07421872509490059
+preprocessed,train_vs_val,Lot Frontage,0.07726939021830224
+preprocessed,train_vs_val,Lot Area,0.09372374628378893
+preprocessed,train_vs_val,Overall Qual,0.05879535235997701
+preprocessed,train_vs_val,Overall Cond,0.05000295101440153
+preprocessed,train_vs_val,Year Built,0.022076621068033656
+preprocessed,train_vs_val,Year Remod/Add,0.033758215405890746
+preprocessed,train_vs_val,Mas Vnr Area,0.10083609039280526
+preprocessed,train_vs_val,Exter Qual,0.02692851476463965
+preprocessed,train_vs_val,Exter Cond,0.08060958958262526
+preprocessed,train_vs_val,Bsmt Qual,0.05106480933667913
+preprocessed,train_vs_val,Bsmt Cond,0.03652925846915947
+preprocessed,train_vs_val,Bsmt Exposure,0.06586124953923345
+preprocessed,train_vs_val,BsmtFin Type 1,0.043278276715010305
+preprocessed,train_vs_val,BsmtFin SF 1,0.0665645007395203
+preprocessed,train_vs_val,BsmtFin Type 2,0.08286046528937964
+preprocessed,train_vs_val,BsmtFin SF 2,0.08416076484342942
+preprocessed,train_vs_val,Bsmt Unf SF,0.06061339154954828
+preprocessed,train_vs_val,Total Bsmt SF,0.0447236122888134
+preprocessed,train_vs_val,Heating QC,0.03324781471829921
+preprocessed,train_vs_val,Central Air,0.002629745199815054
+preprocessed,train_vs_val,1st Flr SF,0.05782492435002413
+preprocessed,train_vs_val,2nd Flr SF,0.048730174304603927
+preprocessed,train_vs_val,Low Qual Fin SF,0.0516607276809756
+preprocessed,train_vs_val,Gr Liv Area,0.06628096288404488
+preprocessed,train_vs_val,Bsmt Full Bath,0.017572522475653878
+preprocessed,train_vs_val,Bsmt Half Bath,0.06698537186014625
+preprocessed,train_vs_val,Full Bath,0.032555809646199564
+preprocessed,train_vs_val,Half Bath,0.024572695150426045
+preprocessed,train_vs_val,Bedroom AbvGr,0.0684534446195115
+preprocessed,train_vs_val,Kitchen AbvGr,0.031628931033514225
+preprocessed,train_vs_val,Kitchen Qual,0.02911016407056613
+preprocessed,train_vs_val,TotRms AbvGrd,0.08097656849770667
+preprocessed,train_vs_val,Fireplaces,0.07827604037499886
+preprocessed,train_vs_val,Fireplace Qu,0.07344078448572533
+preprocessed,train_vs_val,Garage Yr Blt,0.03319623365358683
+preprocessed,train_vs_val,Garage Finish,0.04777980045295132
+preprocessed,train_vs_val,Garage Cars,0.043951668448279045
+preprocessed,train_vs_val,Garage Area,0.07260357632191558
+preprocessed,train_vs_val,Garage Qual,0.05406619338376507
+preprocessed,train_vs_val,Garage Cond,0.06376913002283062
+preprocessed,train_vs_val,Wood Deck SF,0.09374360015333992
+preprocessed,train_vs_val,Open Porch SF,0.04549909161326041
+preprocessed,train_vs_val,Enclosed Porch,0.06422080564622502
+preprocessed,train_vs_val,3Ssn Porch,0.03309742581902862
+preprocessed,train_vs_val,Screen Porch,0.026773757172875327
+preprocessed,train_vs_val,Pool Area,0.0671752511642627
+preprocessed,train_vs_val,Pool QC,0.10064130205602059
+preprocessed,train_vs_val,Misc Val,0.03950882158776004
+preprocessed,train_vs_val,Mo Sold,0.09740852213322299
+preprocessed,train_vs_val,Yr Sold,0.08514459965364506
+preprocessed,train_vs_val,TotalSF,0.050876979235057
+preprocessed,train_vs_val,TotalBath,0.046427172109620746
+preprocessed,train_vs_val,HouseAge,0.024675972518626896
+preprocessed,train_vs_val,RemodAge,0.03205187596436435
+preprocessed,train_vs_val,IsRemodeled,0.015513810423814507
+preprocessed,train_vs_val,TotalPorchSF,0.0821371884686637
+preprocessed,train_vs_val,HasPool,0.0972003091672746
+preprocessed,train_vs_val,HasGarage,0.06686544934598682
+preprocessed,train_vs_val,HasFireplace,0.0956415614224209
+preprocessed,train_vs_val,HasBsmt,0.031033595658672815
+preprocessed,train_vs_val,OverallScore,0.06386815351581847
+preprocessed,train_vs_val,MS Zoning_A (agr),0.03126526997403612
+preprocessed,train_vs_val,MS Zoning_C (all),0.02997273825036959
+preprocessed,train_vs_val,MS Zoning_FV,0.054386051244532996
+preprocessed,train_vs_val,MS Zoning_I (all),0.02210248368512676
+preprocessed,train_vs_val,MS Zoning_RH,0.006861229238036983
+preprocessed,train_vs_val,MS Zoning_RL,0.00017071565333612356
+preprocessed,train_vs_val,MS Zoning_RM,0.016250721109791585
+preprocessed,train_vs_val,Street_Grvl,0.0022816885565752963
+preprocessed,train_vs_val,Street_Pave,0.0022816885565756896
+preprocessed,train_vs_val,Alley_Grvl,0.024986761420885267
+preprocessed,train_vs_val,Alley_None,0.07546518765099408
+preprocessed,train_vs_val,Alley_Pave,0.08813603395130713
+preprocessed,train_vs_val,Lot Shape_IR1,0.004941669765731813
+preprocessed,train_vs_val,Lot Shape_IR2,0.03247324167088355
+preprocessed,train_vs_val,Lot Shape_IR3,0.11955191011625566
+preprocessed,train_vs_val,Lot Shape_Reg,0.020661780062384682
+preprocessed,train_vs_val,Land Contour_Bnk,0.09221342355375574
+preprocessed,train_vs_val,Land Contour_HLS,0.1065370954376688
+preprocessed,train_vs_val,Land Contour_Low,0.0003758360640909771
+preprocessed,train_vs_val,Land Contour_Lvl,0.007247092369134104
+preprocessed,train_vs_val,Utilities_AllPub,0.03830134025118018
+preprocessed,train_vs_val,Utilities_NoSeWa,0.02210248368512676
+preprocessed,train_vs_val,Utilities_NoSewr,0.03126526997403612
+preprocessed,train_vs_val,Lot Config_Corner,0.09027690694416292
+preprocessed,train_vs_val,Lot Config_CulDSac,0.015058247604061402
+preprocessed,train_vs_val,Lot Config_FR2,0.03959474780637403
+preprocessed,train_vs_val,Lot Config_FR3,0.0972003091672746
+preprocessed,train_vs_val,Lot Config_Inside,0.07210212864556904
+preprocessed,train_vs_val,Land Slope_Gtl,0.06854597239760585
+preprocessed,train_vs_val,Land Slope_Mod,0.06538671115972042
+preprocessed,train_vs_val,Land Slope_Sev,0.019798535098591544
+preprocessed,train_vs_val,Neighborhood_Blmngtn,0.06343893082221329
+preprocessed,train_vs_val,Neighborhood_Blueste,0.012155295919621768
+preprocessed,train_vs_val,Neighborhood_BrDale,0.016018402192648787
+preprocessed,train_vs_val,Neighborhood_BrkSide,0.0012368619359450343
+preprocessed,train_vs_val,Neighborhood_ClearCr,0.03403833859504855
+preprocessed,train_vs_val,Neighborhood_CollgCr,0.045595703788714005
+preprocessed,train_vs_val,Neighborhood_Crawfor,0.006487291844669306
+preprocessed,train_vs_val,Neighborhood_Edwards,0.05879779125786881
+preprocessed,train_vs_val,Neighborhood_Gilbert,3.765336272736366e-05
+preprocessed,train_vs_val,Neighborhood_Greens,0.042635019998587154
+preprocessed,train_vs_val,Neighborhood_GrnHill,0.08077453128564699
+preprocessed,train_vs_val,Neighborhood_IDOTRR,0.009015734044559862
+preprocessed,train_vs_val,Neighborhood_Landmrk,0.02210248368512676
+preprocessed,train_vs_val,Neighborhood_MeadowV,0.05580735343228106
+preprocessed,train_vs_val,Neighborhood_Mitchel,0.02577188955852824
+preprocessed,train_vs_val,Neighborhood_NAmes,0.05039823421631717
+preprocessed,train_vs_val,Neighborhood_NPkVill,0.011293628301659447
+preprocessed,train_vs_val,Neighborhood_NWAmes,0.06248330618416825
+preprocessed,train_vs_val,Neighborhood_NoRidge,0.00702939978466933
+preprocessed,train_vs_val,Neighborhood_NridgHt,0.018546935066598796
+preprocessed,train_vs_val,Neighborhood_OldTown,0.046351549439469744
+preprocessed,train_vs_val,Neighborhood_SWISU,0.12471587015985945
+preprocessed,train_vs_val,Neighborhood_Sawyer,0.07131798612719331
+preprocessed,train_vs_val,Neighborhood_SawyerW,0.0029822393789662124
+preprocessed,train_vs_val,Neighborhood_Somerst,0.07687130845162181
+preprocessed,train_vs_val,Neighborhood_StoneBr,0.01642853117999746
+preprocessed,train_vs_val,Neighborhood_Timber,0.06527143248146532
+preprocessed,train_vs_val,Neighborhood_Veenker,0.08215890156874399
+preprocessed,train_vs_val,Condition 1_Artery,0.0014100588010479854
+preprocessed,train_vs_val,Condition 1_Feedr,0.10491302449340376
+preprocessed,train_vs_val,Condition 1_Norm,0.0645806634358026
+preprocessed,train_vs_val,Condition 1_PosA,0.08873565094161139
+preprocessed,train_vs_val,Condition 1_PosN,0.039448665099840956
+preprocessed,train_vs_val,Condition 1_RRAe,0.051933271520241575
+preprocessed,train_vs_val,Condition 1_RRAn,0.06572933754870801
+preprocessed,train_vs_val,Condition 1_RRNe,0.05871508859977767
+preprocessed,train_vs_val,Condition 1_RRNn,0.06643740208852753
+preprocessed,train_vs_val,Condition 2_Artery,0.04149754014735839
+preprocessed,train_vs_val,Condition 2_Feedr,0.0022816885565752963
+preprocessed,train_vs_val,Condition 2_Norm,0.0019446380592737988
+preprocessed,train_vs_val,Condition 2_PosA,0.04149754014735839
+preprocessed,train_vs_val,Condition 2_PosN,0.03830134025118018
+preprocessed,train_vs_val,Condition 2_RRAe,0.02210248368512676
+preprocessed,train_vs_val,Condition 2_RRAn,0.02210248368512676
+preprocessed,train_vs_val,Condition 2_RRNn,0.02210248368512676
+preprocessed,train_vs_val,Bldg Type_1Fam,0.024680289447125105
+preprocessed,train_vs_val,Bldg Type_2fmCon,0.031695508071701385
+preprocessed,train_vs_val,Bldg Type_Duplex,0.0013706959642558938
+preprocessed,train_vs_val,Bldg Type_Twnhs,0.022977710246661405
+preprocessed,train_vs_val,Bldg Type_TwnhsE,0.03406261942935717
+preprocessed,train_vs_val,House Style_1.5Fin,0.024109266912668445
+preprocessed,train_vs_val,House Style_1.5Unf,0.00021549034379822157
+preprocessed,train_vs_val,House Style_1Story,0.06329976027826116
+preprocessed,train_vs_val,House Style_2.5Fin,0.06262242910851495
+preprocessed,train_vs_val,House Style_2.5Unf,0.003233939984776364
+preprocessed,train_vs_val,House Style_2Story,0.035059901849994544
+preprocessed,train_vs_val,House Style_SFoyer,0.11813576009653257
+preprocessed,train_vs_val,House Style_SLvl,0.0073630649839376665
+preprocessed,train_vs_val,Roof Style_Flat,0.00021549034379822157
+preprocessed,train_vs_val,Roof Style_Gable,0.002930973449655165
+preprocessed,train_vs_val,Roof Style_Gambrel,0.014520379244990358
+preprocessed,train_vs_val,Roof Style_Hip,0.009975285661243116
+preprocessed,train_vs_val,Roof Style_Mansard,0.019318371305545697
+preprocessed,train_vs_val,Roof Style_Shed,0.00723884653969965
+preprocessed,train_vs_val,Roof Matl_CompShg,0.024940068072427168
+preprocessed,train_vs_val,Roof Matl_Membran,0.02210248368512676
+preprocessed,train_vs_val,Roof Matl_Metal,0.02210248368512676
+preprocessed,train_vs_val,Roof Matl_Roll,0.02210248368512676
+preprocessed,train_vs_val,Roof Matl_Tar&Grv,0.0825328016747943
+preprocessed,train_vs_val,Roof Matl_WdShake,0.06643740208852753
+preprocessed,train_vs_val,Roof Matl_WdShngl,0.042635019998587154
+preprocessed,train_vs_val,Exterior 1st_AsbShng,0.03436040663720255
+preprocessed,train_vs_val,Exterior 1st_AsphShn,0.08077453128564699
+preprocessed,train_vs_val,Exterior 1st_BrkComm,0.08054887919490551
+preprocessed,train_vs_val,Exterior 1st_BrkFace,0.09951652101909976
+preprocessed,train_vs_val,Exterior 1st_CBlock,0.03126526997403612
+preprocessed,train_vs_val,Exterior 1st_CemntBd,0.06205640274265085
+preprocessed,train_vs_val,Exterior 1st_HdBoard,0.00021977644034257973
+preprocessed,train_vs_val,Exterior 1st_ImStucc,0.02210248368512676
+preprocessed,train_vs_val,Exterior 1st_MetalSd,0.06857788617629915
+preprocessed,train_vs_val,Exterior 1st_Plywood,0.021284897393329057
+preprocessed,train_vs_val,Exterior 1st_PreCast,0.02210248368512676
+preprocessed,train_vs_val,Exterior 1st_Stone,0.03126526997403612
+preprocessed,train_vs_val,Exterior 1st_Stucco,0.008405545940972854
+preprocessed,train_vs_val,Exterior 1st_VinylSd,0.013537268569759122
+preprocessed,train_vs_val,Exterior 1st_Wd Sdng,0.02201612533738991
+preprocessed,train_vs_val,Exterior 1st_WdShing,0.017930099234326608
+preprocessed,train_vs_val,Exterior 2nd_AsbShng,0.039448665099840956
+preprocessed,train_vs_val,Exterior 2nd_AsphShn,0.04149754014735839
+preprocessed,train_vs_val,Exterior 2nd_Brk Cmn,0.0059346873889767095
+preprocessed,train_vs_val,Exterior 2nd_BrkFace,0.01642853117999746
+preprocessed,train_vs_val,Exterior 2nd_CBlock,0.18365154625641572
+preprocessed,train_vs_val,Exterior 2nd_CmentBd,0.07338767171705805
+preprocessed,train_vs_val,Exterior 2nd_HdBoard,0.030607886613917647
+preprocessed,train_vs_val,Exterior 2nd_ImStucc,0.017215495058771724
+preprocessed,train_vs_val,Exterior 2nd_MetalSd,0.06110700250261033
+preprocessed,train_vs_val,Exterior 2nd_Plywood,0.008559900780029028
+preprocessed,train_vs_val,Exterior 2nd_PreCast,0.02210248368512676
+preprocessed,train_vs_val,Exterior 2nd_Stone,0.00723884653969965
+preprocessed,train_vs_val,Exterior 2nd_Stucco,0.010493115338507011
+preprocessed,train_vs_val,Exterior 2nd_VinylSd,0.02768600950677684
+preprocessed,train_vs_val,Exterior 2nd_Wd Sdng,0.04826229345465745
+preprocessed,train_vs_val,Exterior 2nd_Wd Shng,0.04741660957153079
+preprocessed,train_vs_val,Mas Vnr Type_BrkCmn,0.008708591008426076
+preprocessed,train_vs_val,Mas Vnr Type_BrkFace,0.01664139086532711
+preprocessed,train_vs_val,Mas Vnr Type_CBlock,0.02210248368512676
+preprocessed,train_vs_val,Mas Vnr Type_None,0.037848472717566105
+preprocessed,train_vs_val,Mas Vnr Type_Stone,0.03916769610975365
+preprocessed,train_vs_val,Foundation_BrkTil,0.03565290327917613
+preprocessed,train_vs_val,Foundation_CBlock,0.014069808704620762
+preprocessed,train_vs_val,Foundation_PConc,0.004603390693364498
+preprocessed,train_vs_val,Foundation_Slab,0.029995426539100232
+preprocessed,train_vs_val,Foundation_Stone,0.0022816885565752963
+preprocessed,train_vs_val,Foundation_Wood,0.04947101476629373
+preprocessed,train_vs_val,Heating_Floor,0.02210248368512676
+preprocessed,train_vs_val,Heating_GasA,0.13021730857664252
+preprocessed,train_vs_val,Heating_GasW,0.06917355382273888
+preprocessed,train_vs_val,Heating_Grav,0.16166757271993623
+preprocessed,train_vs_val,Heating_OthW,0.03126526997403612
+preprocessed,train_vs_val,Heating_Wall,0.08054887919490551
+preprocessed,train_vs_val,Electrical_FuseA,0.01615981139965256
+preprocessed,train_vs_val,Electrical_FuseF,0.008425322088169656
+preprocessed,train_vs_val,Electrical_FuseP,0.019622597625317803
+preprocessed,train_vs_val,Electrical_SBrkr,0.02223052862721452
+preprocessed,train_vs_val,Functional_Maj1,0.04234081217157217
+preprocessed,train_vs_val,Functional_Maj2,0.029895457532044166
+preprocessed,train_vs_val,Functional_Min1,0.04701517148792879
+preprocessed,train_vs_val,Functional_Min2,0.05510868848066049
+preprocessed,train_vs_val,Functional_Mod,0.05902009584704806
+preprocessed,train_vs_val,Functional_Sal,0.02210248368512676
+preprocessed,train_vs_val,Functional_Sev,0.03126526997403612
+preprocessed,train_vs_val,Functional_Typ,0.07390521637098664
+preprocessed,train_vs_val,Garage Type_2Types,0.02565070201994464
+preprocessed,train_vs_val,Garage Type_Attchd,0.026662437753904134
+preprocessed,train_vs_val,Garage Type_Basment,0.05902009584704806
+preprocessed,train_vs_val,Garage Type_BuiltIn,0.011627623142471002
+preprocessed,train_vs_val,Garage Type_CarPort,0.0022816885565752963
+preprocessed,train_vs_val,Garage Type_Detchd,0.08992858566255801
+preprocessed,train_vs_val,Garage Type_None,0.06497895466280719
+preprocessed,train_vs_val,Paved Drive_N,0.03009508939654687
+preprocessed,train_vs_val,Paved Drive_P,0.03992176275328579
+preprocessed,train_vs_val,Paved Drive_Y,0.046618008000775424
+preprocessed,train_vs_val,Fence_GdPrv,0.026623723144310836
+preprocessed,train_vs_val,Fence_GdWo,0.002875733161929314
+preprocessed,train_vs_val,Fence_MnPrv,0.02346630218606276
+preprocessed,train_vs_val,Fence_MnWw,0.0022816885565752963
+preprocessed,train_vs_val,Fence_None,0.03349192615306834
+preprocessed,train_vs_val,Misc Feature_Gar2,0.04947101476629373
+preprocessed,train_vs_val,Misc Feature_None,0.0028757331619290237
+preprocessed,train_vs_val,Misc Feature_Othr,0.04423739552038088
+preprocessed,train_vs_val,Misc Feature_Shed,0.027405962756724904
+preprocessed,train_vs_val,Sale Type_COD,0.048983264189120544
+preprocessed,train_vs_val,Sale Type_CWD,0.042390728523977156
+preprocessed,train_vs_val,Sale Type_Con,0.00723884653969965
+preprocessed,train_vs_val,Sale Type_ConLD,0.003233939984776364
+preprocessed,train_vs_val,Sale Type_ConLI,0.019318371305545697
+preprocessed,train_vs_val,Sale Type_ConLw,0.04947101476629373
+preprocessed,train_vs_val,Sale Type_New,0.006746969815108332
+preprocessed,train_vs_val,Sale Type_Oth,0.012155295919621768
+preprocessed,train_vs_val,Sale Type_VWD,0.02210248368512676
+preprocessed,train_vs_val,Sale Type_WD ,0.03480631550716621
+preprocessed,train_vs_val,Sale Condition_Abnorml,0.05623973047838871
+preprocessed,train_vs_val,Sale Condition_AdjLand,0.029895457532044166
+preprocessed,train_vs_val,Sale Condition_Alloca,0.011293628301659447
+preprocessed,train_vs_val,Sale Condition_Family,0.034478762862741735
+preprocessed,train_vs_val,Sale Condition_Normal,0.012349936388284032
+preprocessed,train_vs_val,Sale Condition_Partial,0.018402782370268288
+preprocessed,train_vs_val,log_price,0.09343261062037178
+preprocessed,train_vs_test,MS SubClass,0.03853812709019848
+preprocessed,train_vs_test,Lot Frontage,0.07610382815358939
+preprocessed,train_vs_test,Lot Area,0.09343216072263553
+preprocessed,train_vs_test,Overall Qual,0.14940883373701083
+preprocessed,train_vs_test,Overall Cond,0.0823611359947334
+preprocessed,train_vs_test,Year Built,0.1323308946490179
+preprocessed,train_vs_test,Year Remod/Add,0.11539555856715211
+preprocessed,train_vs_test,Mas Vnr Area,0.06572663053150937
+preprocessed,train_vs_test,Exter Qual,0.10000693241902392
+preprocessed,train_vs_test,Exter Cond,0.05590704069103803
+preprocessed,train_vs_test,Bsmt Qual,0.11909191306393943
+preprocessed,train_vs_test,Bsmt Cond,0.03055146332532417
+preprocessed,train_vs_test,Bsmt Exposure,0.0876624464808369
+preprocessed,train_vs_test,BsmtFin Type 1,0.053448988872847124
+preprocessed,train_vs_test,BsmtFin SF 1,0.1091611643411285
+preprocessed,train_vs_test,BsmtFin Type 2,0.019795658813829237
+preprocessed,train_vs_test,BsmtFin SF 2,0.03370403775018741
+preprocessed,train_vs_test,Bsmt Unf SF,0.0606097149317185
+preprocessed,train_vs_test,Total Bsmt SF,0.07877509432428842
+preprocessed,train_vs_test,Heating QC,0.049273336210752736
+preprocessed,train_vs_test,Central Air,0.04751072994332496
+preprocessed,train_vs_test,1st Flr SF,0.08689347606507684
+preprocessed,train_vs_test,2nd Flr SF,0.04045887812171576
+preprocessed,train_vs_test,Low Qual Fin SF,0.03278434571099464
+preprocessed,train_vs_test,Gr Liv Area,0.08564537747283842
+preprocessed,train_vs_test,Bsmt Full Bath,0.054556552337204516
+preprocessed,train_vs_test,Bsmt Half Bath,0.034157152085254494
+preprocessed,train_vs_test,Full Bath,0.11662602046867715
+preprocessed,train_vs_test,Half Bath,0.06593967835330175
+preprocessed,train_vs_test,Bedroom AbvGr,0.06992138351390667
+preprocessed,train_vs_test,Kitchen AbvGr,0.043845396459157485
+preprocessed,train_vs_test,Kitchen Qual,0.19257388369938805
+preprocessed,train_vs_test,TotRms AbvGrd,0.09179923965803535
+preprocessed,train_vs_test,Fireplaces,0.021582508590687742
+preprocessed,train_vs_test,Fireplace Qu,0.038031923034613536
+preprocessed,train_vs_test,Garage Yr Blt,0.13339800455093112
+preprocessed,train_vs_test,Garage Finish,0.06868779013573731
+preprocessed,train_vs_test,Garage Cars,0.1957546061773635
+preprocessed,train_vs_test,Garage Area,0.1503294142600618
+preprocessed,train_vs_test,Garage Qual,0.06519123248372312
+preprocessed,train_vs_test,Garage Cond,0.08341732139795602
+preprocessed,train_vs_test,Wood Deck SF,0.0541046169827657
+preprocessed,train_vs_test,Open Porch SF,0.07764749662504297
+preprocessed,train_vs_test,Enclosed Porch,0.1325628135240699
+preprocessed,train_vs_test,3Ssn Porch,0.027302340666528917
+preprocessed,train_vs_test,Screen Porch,0.04183679394275654
+preprocessed,train_vs_test,Pool Area,0.021083718521764275
+preprocessed,train_vs_test,Pool QC,0.03750439942570183
+preprocessed,train_vs_test,Misc Val,0.047444031083684876
+preprocessed,train_vs_test,Mo Sold,0.12051465259192248
+preprocessed,train_vs_test,Yr Sold,0.030900230958601803
+preprocessed,train_vs_test,TotalSF,0.09965686207095353
+preprocessed,train_vs_test,TotalBath,0.1351903383057003
+preprocessed,train_vs_test,HouseAge,0.13305059193180208
+preprocessed,train_vs_test,RemodAge,0.11740040139044242
+preprocessed,train_vs_test,IsRemodeled,0.03831252149440308
+preprocessed,train_vs_test,TotalPorchSF,0.05462255825916628
+preprocessed,train_vs_test,HasPool,0.019622597625317803
+preprocessed,train_vs_test,HasGarage,0.07426869108747415
+preprocessed,train_vs_test,HasFireplace,0.013541224415437552
+preprocessed,train_vs_test,HasBsmt,0.010416493847171917
+preprocessed,train_vs_test,OverallScore,0.11675669053642705
+preprocessed,train_vs_test,MS Zoning_A (agr),0.03126526997403612
+preprocessed,train_vs_test,MS Zoning_C (all),0.053084247262703325
+preprocessed,train_vs_test,MS Zoning_FV,0.07668041332395709
+preprocessed,train_vs_test,MS Zoning_I (all),0.08077453128564699
+preprocessed,train_vs_test,MS Zoning_RH,0.02997273825036959
+preprocessed,train_vs_test,MS Zoning_RL,0.02748522018711943
+preprocessed,train_vs_test,MS Zoning_RM,0.008660563944739193
+preprocessed,train_vs_test,Street_Grvl,0.03207785676597528
+preprocessed,train_vs_test,Street_Pave,0.03207785676597592
+preprocessed,train_vs_test,Alley_Grvl,0.009589513842609823
+preprocessed,train_vs_test,Alley_None,0.0164429381275715
+preprocessed,train_vs_test,Alley_Pave,0.013958195422152786
+preprocessed,train_vs_test,Lot Shape_IR1,0.02899238193355217
+preprocessed,train_vs_test,Lot Shape_IR2,0.12450073098172809
+preprocessed,train_vs_test,Lot Shape_IR3,0.010247306581392935
+preprocessed,train_vs_test,Lot Shape_Reg,0.011207953974859202
+preprocessed,train_vs_test,Land Contour_Bnk,0.0338414311682715
+preprocessed,train_vs_test,Land Contour_HLS,0.023280499003039
+preprocessed,train_vs_test,Land Contour_Low,0.0003758360640909771
+preprocessed,train_vs_test,Land Contour_Lvl,0.007247092369134104
+preprocessed,train_vs_test,Utilities_AllPub,0.03830134025118018
+preprocessed,train_vs_test,Utilities_NoSeWa,0.02210248368512676
+preprocessed,train_vs_test,Utilities_NoSewr,0.03126526997403612
+preprocessed,train_vs_test,Lot Config_Corner,0.09612924631557497
+preprocessed,train_vs_test,Lot Config_CulDSac,0.024623784543614326
+preprocessed,train_vs_test,Lot Config_FR2,0.12910853272231076
+preprocessed,train_vs_test,Lot Config_FR3,0.0582593402364111
+preprocessed,train_vs_test,Lot Config_Inside,0.01613752162629604
+preprocessed,train_vs_test,Land Slope_Gtl,0.028224812163720057
+preprocessed,train_vs_test,Land Slope_Mod,0.02577188955852824
+preprocessed,train_vs_test,Land Slope_Sev,0.011296096712693568
+preprocessed,train_vs_test,Neighborhood_Blmngtn,0.04187137930762253
+preprocessed,train_vs_test,Neighborhood_Blueste,0.07194621098371215
+preprocessed,train_vs_test,Neighborhood_BrDale,0.016018402192648787
+preprocessed,train_vs_test,Neighborhood_BrkSide,0.0255935277514766
+preprocessed,train_vs_test,Neighborhood_ClearCr,0.014802544598729395
+preprocessed,train_vs_test,Neighborhood_CollgCr,0.009241545331672277
+preprocessed,train_vs_test,Neighborhood_Crawfor,0.07817420028648352
+preprocessed,train_vs_test,Neighborhood_Edwards,0.01202266831810994
+preprocessed,train_vs_test,Neighborhood_Gilbert,0.07707643350298357
+preprocessed,train_vs_test,Neighborhood_Greens,0.003417997383852162
+preprocessed,train_vs_test,Neighborhood_GrnHill,0.02210248368512676
+preprocessed,train_vs_test,Neighborhood_IDOTRR,0.04880931879296112
+preprocessed,train_vs_test,Neighborhood_Landmrk,0.02210248368512676
+preprocessed,train_vs_test,Neighborhood_MeadowV,0.023895198749944353
+preprocessed,train_vs_test,Neighborhood_Mitchel,0.059956364827871554
+preprocessed,train_vs_test,Neighborhood_NAmes,0.06976696736611754
+preprocessed,train_vs_test,Neighborhood_NPkVill,0.014520379244990358
+preprocessed,train_vs_test,Neighborhood_NWAmes,0.019685376062035437
+preprocessed,train_vs_test,Neighborhood_NoRidge,0.00702939978466933
+preprocessed,train_vs_test,Neighborhood_NridgHt,0.09187202719036225
+preprocessed,train_vs_test,Neighborhood_OldTown,0.020452091131983006
+preprocessed,train_vs_test,Neighborhood_SWISU,0.02617493571256342
+preprocessed,train_vs_test,Neighborhood_Sawyer,0.028932833605866737
+preprocessed,train_vs_test,Neighborhood_SawyerW,0.0425970609801584
+preprocessed,train_vs_test,Neighborhood_Somerst,0.126641300772348
+preprocessed,train_vs_test,Neighborhood_StoneBr,0.05252899454548513
+preprocessed,train_vs_test,Neighborhood_Timber,0.008532937692822972
+preprocessed,train_vs_test,Neighborhood_Veenker,0.08215890156874399
+preprocessed,train_vs_test,Condition 1_Artery,0.0654371732486331
+preprocessed,train_vs_test,Condition 1_Feedr,0.012583151142448073
+preprocessed,train_vs_test,Condition 1_Norm,0.017991070490167196
+preprocessed,train_vs_test,Condition 1_PosA,0.014520379244990358
+preprocessed,train_vs_test,Condition 1_PosN,0.01926562714178226
+preprocessed,train_vs_test,Condition 1_RRAe,0.003233939984776364
+preprocessed,train_vs_test,Condition 1_RRAn,0.04099398430627663
+preprocessed,train_vs_test,Condition 1_RRNe,0.04423739552038088
+preprocessed,train_vs_test,Condition 1_RRNn,0.06643740208852753
+preprocessed,train_vs_test,Condition 2_Artery,0.11426035026874935
+preprocessed,train_vs_test,Condition 2_Feedr,0.0022816885565752963
+preprocessed,train_vs_test,Condition 2_Norm,0.06917355382273924
+preprocessed,train_vs_test,Condition 2_PosA,0.04149754014735839
+preprocessed,train_vs_test,Condition 2_PosN,0.021123769471864118
+preprocessed,train_vs_test,Condition 2_RRAe,0.02210248368512676
+preprocessed,train_vs_test,Condition 2_RRAn,0.02210248368512676
+preprocessed,train_vs_test,Condition 2_RRNn,0.08077453128564699
+preprocessed,train_vs_test,Bldg Type_1Fam,0.024680289447125105
+preprocessed,train_vs_test,Bldg Type_2fmCon,0.0003758360640909771
+preprocessed,train_vs_test,Bldg Type_Duplex,0.022829177611573298
+preprocessed,train_vs_test,Bldg Type_Twnhs,0.05259779925841775
+preprocessed,train_vs_test,Bldg Type_TwnhsE,0.08309746801744722
+preprocessed,train_vs_test,House Style_1.5Fin,0.04644451056638315
+preprocessed,train_vs_test,House Style_1.5Unf,0.027798254349996183
+preprocessed,train_vs_test,House Style_1Story,0.02306490563855843
+preprocessed,train_vs_test,House Style_2.5Fin,0.06262242910851495
+preprocessed,train_vs_test,House Style_2.5Unf,0.045465391550687656
+preprocessed,train_vs_test,House Style_2Story,0.0345163374802272
+preprocessed,train_vs_test,House Style_SFoyer,0.02805095920590032
+preprocessed,train_vs_test,House Style_SLvl,0.014812754261804477
+preprocessed,train_vs_test,Roof Style_Flat,0.00021549034379822157
+preprocessed,train_vs_test,Roof Style_Gable,0.008530445114667983
+preprocessed,train_vs_test,Roof Style_Gambrel,0.03710763584831051
+preprocessed,train_vs_test,Roof Style_Hip,0.0016587604858102675
+preprocessed,train_vs_test,Roof Style_Mansard,0.019318371305545697
+preprocessed,train_vs_test,Roof Style_Shed,0.04423739552038088
+preprocessed,train_vs_test,Roof Matl_CompShg,0.068130739894648
+preprocessed,train_vs_test,Roof Matl_Membran,0.02210248368512676
+preprocessed,train_vs_test,Roof Matl_Metal,0.02210248368512676
+preprocessed,train_vs_test,Roof Matl_Roll,0.02210248368512676
+preprocessed,train_vs_test,Roof Matl_Tar&Grv,0.00021549034379822157
+preprocessed,train_vs_test,Roof Matl_WdShake,0.06643740208852753
+preprocessed,train_vs_test,Roof Matl_WdShngl,0.04947101476629373
+preprocessed,train_vs_test,Exterior 1st_AsbShng,0.0022906937758132052
+preprocessed,train_vs_test,Exterior 1st_AsphShn,0.02210248368512676
+preprocessed,train_vs_test,Exterior 1st_BrkComm,0.021123769471864118
+preprocessed,train_vs_test,Exterior 1st_BrkFace,0.0499440246821187
+preprocessed,train_vs_test,Exterior 1st_CBlock,0.03126526997403612
+preprocessed,train_vs_test,Exterior 1st_CemntBd,0.08525009392464011
+preprocessed,train_vs_test,Exterior 1st_HdBoard,0.10605434226748511
+preprocessed,train_vs_test,Exterior 1st_ImStucc,0.02210248368512676
+preprocessed,train_vs_test,Exterior 1st_MetalSd,0.03130413063249323
+preprocessed,train_vs_test,Exterior 1st_Plywood,0.03868764368976178
+preprocessed,train_vs_test,Exterior 1st_PreCast,0.02210248368512676
+preprocessed,train_vs_test,Exterior 1st_Stone,0.03126526997403612
+preprocessed,train_vs_test,Exterior 1st_Stucco,0.08960629163489603
+preprocessed,train_vs_test,Exterior 1st_VinylSd,0.11419612864033245
+preprocessed,train_vs_test,Exterior 1st_Wd Sdng,0.04261837106595694
+preprocessed,train_vs_test,Exterior 1st_WdShing,0.03499368809673323
+preprocessed,train_vs_test,Exterior 2nd_AsbShng,0.0003058036054248421
+preprocessed,train_vs_test,Exterior 2nd_AsphShn,0.04149754014735839
+preprocessed,train_vs_test,Exterior 2nd_Brk Cmn,0.020719347200111714
+preprocessed,train_vs_test,Exterior 2nd_BrkFace,0.01967193218549021
+preprocessed,train_vs_test,Exterior 2nd_CBlock,0.02210248368512676
+preprocessed,train_vs_test,Exterior 2nd_CmentBd,0.09658136289904731
+preprocessed,train_vs_test,Exterior 2nd_HdBoard,0.08673083345008659
+preprocessed,train_vs_test,Exterior 2nd_ImStucc,0.04699364867394295
+preprocessed,train_vs_test,Exterior 2nd_MetalSd,0.04866692883209888
+preprocessed,train_vs_test,Exterior 2nd_Plywood,0.04564272182707983
+preprocessed,train_vs_test,Exterior 2nd_PreCast,0.02210248368512676
+preprocessed,train_vs_test,Exterior 2nd_Stone,0.00723884653969965
+preprocessed,train_vs_test,Exterior 2nd_Stucco,0.0483274466998862
+preprocessed,train_vs_test,Exterior 2nd_VinylSd,0.10942923431918741
+preprocessed,train_vs_test,Exterior 2nd_Wd Sdng,0.05126896694592523
+preprocessed,train_vs_test,Exterior 2nd_Wd Shng,0.021085941502464393
+preprocessed,train_vs_test,Mas Vnr Type_BrkCmn,0.008708591008426076
+preprocessed,train_vs_test,Mas Vnr Type_BrkFace,0.06243417408174894
+preprocessed,train_vs_test,Mas Vnr Type_CBlock,0.02210248368512676
+preprocessed,train_vs_test,Mas Vnr Type_None,0.005240557760893773
+preprocessed,train_vs_test,Mas Vnr Type_Stone,0.11538591556657185
+preprocessed,train_vs_test,Foundation_BrkTil,0.008833578797846131
+preprocessed,train_vs_test,Foundation_CBlock,0.14238073592436865
+preprocessed,train_vs_test,Foundation_PConc,0.1650951440495718
+preprocessed,train_vs_test,Foundation_Slab,0.01270076619223201
+preprocessed,train_vs_test,Foundation_Stone,0.06643740208852753
+preprocessed,train_vs_test,Foundation_Wood,0.04947101476629373
+preprocessed,train_vs_test,Heating_Floor,0.02210248368512676
+preprocessed,train_vs_test,Heating_GasA,0.062140631386545506
+preprocessed,train_vs_test,Heating_GasW,0.07306282994128639
+preprocessed,train_vs_test,Heating_Grav,0.00723884653969965
+preprocessed,train_vs_test,Heating_OthW,0.03126526997403612
+preprocessed,train_vs_test,Heating_Wall,0.021123769471864118
+preprocessed,train_vs_test,Electrical_FuseA,0.04443027872296274
+preprocessed,train_vs_test,Electrical_FuseF,0.009110307623793435
+preprocessed,train_vs_test,Electrical_FuseP,0.05856356655618321
+preprocessed,train_vs_test,Electrical_SBrkr,0.02223052862721452
+preprocessed,train_vs_test,Functional_Maj1,0.012562658556400949
+preprocessed,train_vs_test,Functional_Maj2,0.012155295919621768
+preprocessed,train_vs_test,Functional_Min1,0.01369546609547492
+preprocessed,train_vs_test,Functional_Min2,0.03324929221484509
+preprocessed,train_vs_test,Functional_Mod,0.039448665099840956
+preprocessed,train_vs_test,Functional_Sal,0.08077453128564699
+preprocessed,train_vs_test,Functional_Sev,0.03126526997403612
+preprocessed,train_vs_test,Functional_Typ,0.014422213092003916
+preprocessed,train_vs_test,Garage Type_2Types,0.07306282994128639
+preprocessed,train_vs_test,Garage Type_Attchd,0.06373281964120607
+preprocessed,train_vs_test,Garage Type_Basment,0.0198772343526329
+preprocessed,train_vs_test,Garage Type_BuiltIn,0.12280270376919143
+preprocessed,train_vs_test,Garage Type_CarPort,0.07100077920167812
+preprocessed,train_vs_test,Garage Type_Detchd,0.02368240456882969
+preprocessed,train_vs_test,Garage Type_None,0.07676454717012117
+preprocessed,train_vs_test,Paved Drive_N,0.021290126098814182
+preprocessed,train_vs_test,Paved Drive_P,0.05412705256733861
+preprocessed,train_vs_test,Paved Drive_Y,0.008090224047285842
+preprocessed,train_vs_test,Fence_GdPrv,0.050371713126692357
+preprocessed,train_vs_test,Fence_GdWo,0.002875733161929314
+preprocessed,train_vs_test,Fence_MnPrv,0.07618207107797659
+preprocessed,train_vs_test,Fence_MnWw,0.03207785676597528
+preprocessed,train_vs_test,Fence_None,0.04096440667085386
+preprocessed,train_vs_test,Misc Feature_Gar2,0.04947101476629373
+preprocessed,train_vs_test,Misc Feature_None,0.08024223177640677
+preprocessed,train_vs_test,Misc Feature_Othr,0.04423739552038088
+preprocessed,train_vs_test,Misc Feature_Shed,0.0733613832500471
+preprocessed,train_vs_test,Sale Type_COD,0.00979665283782411
+preprocessed,train_vs_test,Sale Type_CWD,0.07348536033526226
+preprocessed,train_vs_test,Sale Type_Con,0.04423739552038088
+preprocessed,train_vs_test,Sale Type_ConLD,0.003233939984776364
+preprocessed,train_vs_test,Sale Type_ConLI,0.05856356655618321
+preprocessed,train_vs_test,Sale Type_ConLw,0.08868803738102872
+preprocessed,train_vs_test,Sale Type_New,0.1899374229768422
+preprocessed,train_vs_test,Sale Type_Oth,0.054206049371289755
+preprocessed,train_vs_test,Sale Type_VWD,0.02210248368512676
+preprocessed,train_vs_test,Sale Type_WD ,0.11392598262360773
+preprocessed,train_vs_test,Sale Condition_Abnorml,0.10923618815618275
+preprocessed,train_vs_test,Sale Condition_AdjLand,0.11399696443537809
+preprocessed,train_vs_test,Sale Condition_Alloca,0.040334386791641426
+preprocessed,train_vs_test,Sale Condition_Family,0.05577239555097876
+preprocessed,train_vs_test,Sale Condition_Normal,0.065788064182456
+preprocessed,train_vs_test,Sale Condition_Partial,0.19128763693131923
+preprocessed,train_vs_test,log_price,0.14294498669498149
+preprocessed,train_vs_synth,MS SubClass,0.16451467807432316
+preprocessed,train_vs_synth,Lot Frontage,0.5013137171159735
+preprocessed,train_vs_synth,Lot Area,0.553183015696262
+preprocessed,train_vs_synth,Overall Qual,0.22080650988897685
+preprocessed,train_vs_synth,Overall Cond,0.38229544177135383
+preprocessed,train_vs_synth,Year Built,0.12424706148324847
+preprocessed,train_vs_synth,Year Remod/Add,0.10254530314693289
+preprocessed,train_vs_synth,Mas Vnr Area,0.14333695141461145
+preprocessed,train_vs_synth,Exter Qual,0.47038350348979097
+preprocessed,train_vs_synth,Exter Cond,0.7581408036641921
+preprocessed,train_vs_synth,Bsmt Qual,0.3714383217231203
+preprocessed,train_vs_synth,Bsmt Cond,0.6517367039291434
+preprocessed,train_vs_synth,Bsmt Exposure,0.4197928660024818
+preprocessed,train_vs_synth,BsmtFin Type 1,0.23575498981599657
+preprocessed,train_vs_synth,BsmtFin SF 1,0.18288134081984175
+preprocessed,train_vs_synth,BsmtFin Type 2,0.516085246950932
+preprocessed,train_vs_synth,BsmtFin SF 2,0.16720678475043005
+preprocessed,train_vs_synth,Bsmt Unf SF,0.12429186121497995
+preprocessed,train_vs_synth,Total Bsmt SF,0.19275126219608638
+preprocessed,train_vs_synth,Heating QC,0.2776661680354602
+preprocessed,train_vs_synth,Central Air,0.15493356580500808
+preprocessed,train_vs_synth,1st Flr SF,0.19459115037399238
+preprocessed,train_vs_synth,2nd Flr SF,0.27318975677008617
+preprocessed,train_vs_synth,Low Qual Fin SF,0.14826039993240897
+preprocessed,train_vs_synth,Gr Liv Area,0.11319240038423037
+preprocessed,train_vs_synth,Bsmt Full Bath,0.4654508811579857
+preprocessed,train_vs_synth,Bsmt Half Bath,0.2641004569830968
+preprocessed,train_vs_synth,Full Bath,0.46330005998454016
+preprocessed,train_vs_synth,Half Bath,0.42155282884434486
+preprocessed,train_vs_synth,Bedroom AbvGr,0.3688520615571357
+preprocessed,train_vs_synth,Kitchen AbvGr,0.9865163381511058
+preprocessed,train_vs_synth,Kitchen Qual,0.4508357255356781
+preprocessed,train_vs_synth,TotRms AbvGrd,0.17695199894994063
+preprocessed,train_vs_synth,Fireplaces,0.3956539624150408
+preprocessed,train_vs_synth,Fireplace Qu,0.2374824693725749
+preprocessed,train_vs_synth,Garage Yr Blt,0.42145036035100925
+preprocessed,train_vs_synth,Garage Finish,0.31476481851920823
+preprocessed,train_vs_synth,Garage Cars,0.36120997910327257
+preprocessed,train_vs_synth,Garage Area,0.19670577956362895
+preprocessed,train_vs_synth,Garage Qual,0.6007545821658372
+preprocessed,train_vs_synth,Garage Cond,0.6080885928774495
+preprocessed,train_vs_synth,Wood Deck SF,0.2167185361245548
+preprocessed,train_vs_synth,Open Porch SF,0.08832850768057053
+preprocessed,train_vs_synth,Enclosed Porch,0.21525196778285474
+preprocessed,train_vs_synth,3Ssn Porch,0.12071445995646807
+preprocessed,train_vs_synth,Screen Porch,0.21175811950312856
+preprocessed,train_vs_synth,Pool Area,0.14774544982340057
+preprocessed,train_vs_synth,Pool QC,0.12976896702074622
+preprocessed,train_vs_synth,Misc Val,0.1951696060811214
+preprocessed,train_vs_synth,Mo Sold,0.15564346513211721
+preprocessed,train_vs_synth,Yr Sold,0.21396965822922775
+preprocessed,train_vs_synth,TotalSF,0.1002434717983443
+preprocessed,train_vs_synth,TotalBath,0.2800514257529246
+preprocessed,train_vs_synth,HouseAge,0.0946769312720431
+preprocessed,train_vs_synth,RemodAge,0.07431738402943382
+preprocessed,train_vs_synth,IsRemodeled,0.23654351360233922
+preprocessed,train_vs_synth,TotalPorchSF,0.12904082257907276
+preprocessed,train_vs_synth,HasPool,0.14550753040501102
+preprocessed,train_vs_synth,HasGarage,0.20275983357903
+preprocessed,train_vs_synth,HasFireplace,0.22751343801762655
+preprocessed,train_vs_synth,HasBsmt,0.203811818961488
+preprocessed,train_vs_synth,OverallScore,0.2742196329453505
+preprocessed,train_vs_synth,MS Zoning_A (agr),0.12854086947501175
+preprocessed,train_vs_synth,MS Zoning_C (all),0.14925308674619156
+preprocessed,train_vs_synth,MS Zoning_FV,0.22147520448687746
+preprocessed,train_vs_synth,MS Zoning_I (all),0.20030866460249436
+preprocessed,train_vs_synth,MS Zoning_RH,0.14407722273789536
+preprocessed,train_vs_synth,MS Zoning_RL,0.1691518528458698
+preprocessed,train_vs_synth,MS Zoning_RM,0.15240818021659633
+preprocessed,train_vs_synth,Street_Grvl,0.20950030862929386
+preprocessed,train_vs_synth,Street_Pave,0.11320826735107906
+preprocessed,train_vs_synth,Alley_Grvl,0.14512054846501418
+preprocessed,train_vs_synth,Alley_None,0.16609719509885537
+preprocessed,train_vs_synth,Alley_Pave,0.18494480090664273
+preprocessed,train_vs_synth,Lot Shape_IR1,0.17932842171000418
+preprocessed,train_vs_synth,Lot Shape_IR2,0.2395143384080069
+preprocessed,train_vs_synth,Lot Shape_IR3,0.12428657026837656
+preprocessed,train_vs_synth,Lot Shape_Reg,0.1733265115353529
+preprocessed,train_vs_synth,Land Contour_Bnk,0.18594734151839826
+preprocessed,train_vs_synth,Land Contour_HLS,0.16781483870213293
+preprocessed,train_vs_synth,Land Contour_Low,0.21311245018781327
+preprocessed,train_vs_synth,Land Contour_Lvl,0.1945763776856557
+preprocessed,train_vs_synth,Utilities_AllPub,0.11660726408746495
+preprocessed,train_vs_synth,Utilities_NoSeWa,0.26174483506722357
+preprocessed,train_vs_synth,Utilities_NoSewr,0.10847316959545979
+preprocessed,train_vs_synth,Lot Config_Corner,0.21723086570260297
+preprocessed,train_vs_synth,Lot Config_CulDSac,0.23925699839277603
+preprocessed,train_vs_synth,Lot Config_FR2,0.19991185834120975
+preprocessed,train_vs_synth,Lot Config_FR3,0.14226102217111508
+preprocessed,train_vs_synth,Lot Config_Inside,0.22851399435697406
+preprocessed,train_vs_synth,Land Slope_Gtl,0.20398879728333902
+preprocessed,train_vs_synth,Land Slope_Mod,0.22155940319666478
+preprocessed,train_vs_synth,Land Slope_Sev,0.13740955753365192
+preprocessed,train_vs_synth,Neighborhood_Blmngtn,0.1725711708957959
+preprocessed,train_vs_synth,Neighborhood_Blueste,0.15563514202271203
+preprocessed,train_vs_synth,Neighborhood_BrDale,0.2007839779878286
+preprocessed,train_vs_synth,Neighborhood_BrkSide,0.18521127596455464
+preprocessed,train_vs_synth,Neighborhood_ClearCr,0.16653126428689155
+preprocessed,train_vs_synth,Neighborhood_CollgCr,0.21284838136825862
+preprocessed,train_vs_synth,Neighborhood_Crawfor,0.18441584565628888
+preprocessed,train_vs_synth,Neighborhood_Edwards,0.19969684439915264
+preprocessed,train_vs_synth,Neighborhood_Gilbert,0.2103347468423189
+preprocessed,train_vs_synth,Neighborhood_Greens,0.1327572303028464
+preprocessed,train_vs_synth,Neighborhood_GrnHill,0.05372768204898164
+preprocessed,train_vs_synth,Neighborhood_IDOTRR,0.1806011407554047
+preprocessed,train_vs_synth,Neighborhood_Landmrk,0.07181612682910522
+preprocessed,train_vs_synth,Neighborhood_MeadowV,0.19378975159982895
+preprocessed,train_vs_synth,Neighborhood_Mitchel,0.20263337376644036
+preprocessed,train_vs_synth,Neighborhood_NAmes,0.20028773173516315
+preprocessed,train_vs_synth,Neighborhood_NPkVill,0.22748850829381426
+preprocessed,train_vs_synth,Neighborhood_NWAmes,0.22480064989790005
+preprocessed,train_vs_synth,Neighborhood_NoRidge,0.22919310157458817
+preprocessed,train_vs_synth,Neighborhood_NridgHt,0.19317746660142388
+preprocessed,train_vs_synth,Neighborhood_OldTown,0.140886794934455
+preprocessed,train_vs_synth,Neighborhood_SWISU,0.16339734014161306
+preprocessed,train_vs_synth,Neighborhood_Sawyer,0.23300542878633237
+preprocessed,train_vs_synth,Neighborhood_SawyerW,0.23350620180831977
+preprocessed,train_vs_synth,Neighborhood_Somerst,0.20557497162592156
+preprocessed,train_vs_synth,Neighborhood_StoneBr,0.18018305074675803
+preprocessed,train_vs_synth,Neighborhood_Timber,0.17751181563376306
+preprocessed,train_vs_synth,Neighborhood_Veenker,0.13859705709146156
+preprocessed,train_vs_synth,Condition 1_Artery,0.16865225735067801
+preprocessed,train_vs_synth,Condition 1_Feedr,0.24628747060851797
+preprocessed,train_vs_synth,Condition 1_Norm,0.2828899112754679
+preprocessed,train_vs_synth,Condition 1_PosA,0.18031208530323878
+preprocessed,train_vs_synth,Condition 1_PosN,0.1898385691035221
+preprocessed,train_vs_synth,Condition 1_RRAe,0.163432024171472
+preprocessed,train_vs_synth,Condition 1_RRAn,0.230228494169975
+preprocessed,train_vs_synth,Condition 1_RRNe,0.13705614963689206
+preprocessed,train_vs_synth,Condition 1_RRNn,0.10967786100613139
+preprocessed,train_vs_synth,Condition 2_Artery,0.26712328499306737
+preprocessed,train_vs_synth,Condition 2_Feedr,0.09389071903122824
+preprocessed,train_vs_synth,Condition 2_Norm,0.14614925238343435
+preprocessed,train_vs_synth,Condition 2_PosA,0.2317872368004821
+preprocessed,train_vs_synth,Condition 2_PosN,0.15871981511076744
+preprocessed,train_vs_synth,Condition 2_RRAe,0.02635520973075967
+preprocessed,train_vs_synth,Condition 2_RRAn,0.2590048638284821
+preprocessed,train_vs_synth,Condition 2_RRNn,0.1863566525460824
+preprocessed,train_vs_synth,Bldg Type_1Fam,0.2063918640882396
+preprocessed,train_vs_synth,Bldg Type_2fmCon,0.18030879693494933
+preprocessed,train_vs_synth,Bldg Type_Duplex,0.1969048230544097
+preprocessed,train_vs_synth,Bldg Type_Twnhs,0.19967592778766463
+preprocessed,train_vs_synth,Bldg Type_TwnhsE,0.20451752275271287
+preprocessed,train_vs_synth,House Style_1.5Fin,0.19978580500700582
+preprocessed,train_vs_synth,House Style_1.5Unf,0.13610079108653028
+preprocessed,train_vs_synth,House Style_1Story,0.19358905142883598
+preprocessed,train_vs_synth,House Style_2.5Fin,0.19064175301451433
+preprocessed,train_vs_synth,House Style_2.5Unf,0.17089107617442162
+preprocessed,train_vs_synth,House Style_2Story,0.22389853819756178
+preprocessed,train_vs_synth,House Style_SFoyer,0.2459579241376459
+preprocessed,train_vs_synth,House Style_SLvl,0.2722097931672314
+preprocessed,train_vs_synth,Roof Style_Flat,0.13692927795658472
+preprocessed,train_vs_synth,Roof Style_Gable,0.20180045531339957
+preprocessed,train_vs_synth,Roof Style_Gambrel,0.1440493774187266
+preprocessed,train_vs_synth,Roof Style_Hip,0.19824307403471636
+preprocessed,train_vs_synth,Roof Style_Mansard,0.1608341258568117
+preprocessed,train_vs_synth,Roof Style_Shed,0.18310747762785362
+preprocessed,train_vs_synth,Roof Matl_CompShg,0.2029943752955578
+preprocessed,train_vs_synth,Roof Matl_Membran,0.13115844784034364
+preprocessed,train_vs_synth,Roof Matl_Metal,0.12770844885743152
+preprocessed,train_vs_synth,Roof Matl_Roll,0.1506415376174234
+preprocessed,train_vs_synth,Roof Matl_Tar&Grv,0.1379031633698408
+preprocessed,train_vs_synth,Roof Matl_WdShake,0.23136845318689117
+preprocessed,train_vs_synth,Roof Matl_WdShngl,0.1315797750810844
+preprocessed,train_vs_synth,Exterior 1st_AsbShng,0.1311279799223482
+preprocessed,train_vs_synth,Exterior 1st_AsphShn,0.09276884634305668
+preprocessed,train_vs_synth,Exterior 1st_BrkComm,0.06602725974462459
+preprocessed,train_vs_synth,Exterior 1st_BrkFace,0.1791383644617242
+preprocessed,train_vs_synth,Exterior 1st_CBlock,0.09271350728388308
+preprocessed,train_vs_synth,Exterior 1st_CemntBd,0.23628501253805329
+preprocessed,train_vs_synth,Exterior 1st_HdBoard,0.16772427251553573
+preprocessed,train_vs_synth,Exterior 1st_ImStucc,0.2600348626260578
+preprocessed,train_vs_synth,Exterior 1st_MetalSd,0.1748547649304519
+preprocessed,train_vs_synth,Exterior 1st_Plywood,0.20621000702180786
+preprocessed,train_vs_synth,Exterior 1st_PreCast,0.0897166328778491
+preprocessed,train_vs_synth,Exterior 1st_Stone,0.16218333133312596
+preprocessed,train_vs_synth,Exterior 1st_Stucco,0.21890823001915488
+preprocessed,train_vs_synth,Exterior 1st_VinylSd,0.13727709452480882
+preprocessed,train_vs_synth,Exterior 1st_Wd Sdng,0.1906372462492503
+preprocessed,train_vs_synth,Exterior 1st_WdShing,0.22267184631248121
+preprocessed,train_vs_synth,Exterior 2nd_AsbShng,0.1454214209627121
+preprocessed,train_vs_synth,Exterior 2nd_AsphShn,0.09192919149308947
+preprocessed,train_vs_synth,Exterior 2nd_Brk Cmn,0.16501619469794895
+preprocessed,train_vs_synth,Exterior 2nd_BrkFace,0.19677834990590945
+preprocessed,train_vs_synth,Exterior 2nd_CBlock,0.08528253416002382
+preprocessed,train_vs_synth,Exterior 2nd_CmentBd,0.25401579314106765
+preprocessed,train_vs_synth,Exterior 2nd_HdBoard,0.18029472154434417
+preprocessed,train_vs_synth,Exterior 2nd_ImStucc,0.13837287944351853
+preprocessed,train_vs_synth,Exterior 2nd_MetalSd,0.18305296406704086
+preprocessed,train_vs_synth,Exterior 2nd_Plywood,0.18776132022836592
+preprocessed,train_vs_synth,Exterior 2nd_PreCast,0.06786445802456245
+preprocessed,train_vs_synth,Exterior 2nd_Stone,0.07191984738955304
+preprocessed,train_vs_synth,Exterior 2nd_Stucco,0.2061430703764789
+preprocessed,train_vs_synth,Exterior 2nd_VinylSd,0.13642782902952877
+preprocessed,train_vs_synth,Exterior 2nd_Wd Sdng,0.17498176136867927
+preprocessed,train_vs_synth,Exterior 2nd_Wd Shng,0.18315323040672732
+preprocessed,train_vs_synth,Mas Vnr Type_BrkCmn,0.14992931166053752
+preprocessed,train_vs_synth,Mas Vnr Type_BrkFace,0.1905328912580943
+preprocessed,train_vs_synth,Mas Vnr Type_CBlock,0.37368444015687413
+preprocessed,train_vs_synth,Mas Vnr Type_None,0.17606587789955372
+preprocessed,train_vs_synth,Mas Vnr Type_Stone,0.23247631981621247
+preprocessed,train_vs_synth,Foundation_BrkTil,0.15981238346588075
+preprocessed,train_vs_synth,Foundation_CBlock,0.16540893633648163
+preprocessed,train_vs_synth,Foundation_PConc,0.1335228349214212
+preprocessed,train_vs_synth,Foundation_Slab,0.1783145991345679
+preprocessed,train_vs_synth,Foundation_Stone,0.166375055471779
+preprocessed,train_vs_synth,Foundation_Wood,0.1027040831527701
+preprocessed,train_vs_synth,Heating_Floor,0.28114283419429836
+preprocessed,train_vs_synth,Heating_GasA,0.15123143158838306
+preprocessed,train_vs_synth,Heating_GasW,0.15206121023806085
+preprocessed,train_vs_synth,Heating_Grav,0.10451401173919196
+preprocessed,train_vs_synth,Heating_OthW,0.08023728368466601
+preprocessed,train_vs_synth,Heating_Wall,0.1362499381212812
+preprocessed,train_vs_synth,Electrical_FuseA,0.18650803344067493
+preprocessed,train_vs_synth,Electrical_FuseF,0.16045698817129933
+preprocessed,train_vs_synth,Electrical_FuseP,0.12907322324945883
+preprocessed,train_vs_synth,Electrical_SBrkr,0.18650118362189338
+preprocessed,train_vs_synth,Functional_Maj1,0.16102475495197915
+preprocessed,train_vs_synth,Functional_Maj2,0.16024643691841667
+preprocessed,train_vs_synth,Functional_Min1,0.1867130547609268
+preprocessed,train_vs_synth,Functional_Min2,0.16199086211298802
+preprocessed,train_vs_synth,Functional_Mod,0.1452309412835457
+preprocessed,train_vs_synth,Functional_Sal,0.24900167528570463
+preprocessed,train_vs_synth,Functional_Sev,0.06195871965941381
+preprocessed,train_vs_synth,Functional_Typ,0.20786093894554097
+preprocessed,train_vs_synth,Garage Type_2Types,0.16426112130042508
+preprocessed,train_vs_synth,Garage Type_Attchd,0.17926415024993475
+preprocessed,train_vs_synth,Garage Type_Basment,0.19073819226340943
+preprocessed,train_vs_synth,Garage Type_BuiltIn,0.21567631386251312
+preprocessed,train_vs_synth,Garage Type_CarPort,0.11812606785726033
+preprocessed,train_vs_synth,Garage Type_Detchd,0.1781877482732801
+preprocessed,train_vs_synth,Garage Type_None,0.20486666326146397
+preprocessed,train_vs_synth,Paved Drive_N,0.14582367222907444
+preprocessed,train_vs_synth,Paved Drive_P,0.17917510737448294
+preprocessed,train_vs_synth,Paved Drive_Y,0.151050162298848
+preprocessed,train_vs_synth,Fence_GdPrv,0.22783214048946637
+preprocessed,train_vs_synth,Fence_GdWo,0.23488298303588492
+preprocessed,train_vs_synth,Fence_MnPrv,0.1846442197322328
+preprocessed,train_vs_synth,Fence_MnWw,0.17809222317515916
+preprocessed,train_vs_synth,Fence_None,0.21716665949895309
+preprocessed,train_vs_synth,Misc Feature_Gar2,0.17608018640695702
+preprocessed,train_vs_synth,Misc Feature_None,0.1891039363838894
+preprocessed,train_vs_synth,Misc Feature_Othr,0.11591294039380866
+preprocessed,train_vs_synth,Misc Feature_Shed,0.1699941206791971
+preprocessed,train_vs_synth,Sale Type_COD,0.18991819180770259
+preprocessed,train_vs_synth,Sale Type_CWD,0.18132911694638773
+preprocessed,train_vs_synth,Sale Type_Con,0.19434533687979172
+preprocessed,train_vs_synth,Sale Type_ConLD,0.18874025685719814
+preprocessed,train_vs_synth,Sale Type_ConLI,0.10748679361223197
+preprocessed,train_vs_synth,Sale Type_ConLw,0.060185840063436045
+preprocessed,train_vs_synth,Sale Type_New,0.1657527840386654
+preprocessed,train_vs_synth,Sale Type_Oth,0.10150592542814604
+preprocessed,train_vs_synth,Sale Type_VWD,0.32057109004601464
+preprocessed,train_vs_synth,Sale Type_WD ,0.17875721212941198
+preprocessed,train_vs_synth,Sale Condition_Abnorml,0.1859164672497021
+preprocessed,train_vs_synth,Sale Condition_AdjLand,0.14835718387043592
+preprocessed,train_vs_synth,Sale Condition_Alloca,0.13172638407490675
+preprocessed,train_vs_synth,Sale Condition_Family,0.18520367096942708
+preprocessed,train_vs_synth,Sale Condition_Normal,0.21413193416588056
+preprocessed,train_vs_synth,Sale Condition_Partial,0.1648740245026446
+preprocessed,train_vs_synth,log_price,0.2639975854575722
+latent,train_vs_val,z0,0.06294978064355826
+latent,train_vs_val,z1,0.0873421985355643
+latent,train_vs_val,z2,0.059885620803785435
+latent,train_vs_val,z3,0.06405706557504644
+latent,train_vs_val,z4,0.07066054174852893
+latent,train_vs_val,z5,0.08377372493452538
+latent,train_vs_val,z6,0.07094503042389676
+latent,train_vs_val,z7,0.07586240527858497
+latent,train_vs_val,z8,0.05277573230712259
+latent,train_vs_val,z9,0.096667589595769
+latent,train_vs_val,z10,0.051498070124653995
+latent,train_vs_val,z11,0.055126509595700986
+latent,train_vs_val,z12,0.11831079123176069
+latent,train_vs_val,z13,0.0711821908673699
+latent,train_vs_val,z14,0.04920149123173676
+latent,train_vs_val,z15,0.05963455728684176
+latent,train_vs_val,z16,0.0428451526198941
+latent,train_vs_val,z17,0.05541291453395147
+latent,train_vs_val,z18,0.06460008726415731
+latent,train_vs_val,z19,0.06530231681268205
+latent,train_vs_val,z20,0.05701762088154861
+latent,train_vs_val,z21,0.06963090791277278
+latent,train_vs_val,z22,0.061231253274290985
+latent,train_vs_val,z23,0.07362579780050704
+latent,train_vs_val,z24,0.07161493011991776
+latent,train_vs_val,z25,0.06419283012241256
+latent,train_vs_val,z26,0.08307478686813646
+latent,train_vs_val,z27,0.05381294181172076
+latent,train_vs_val,z28,0.05789039693903563
+latent,train_vs_val,z29,0.08209420391302297
+latent,train_vs_val,z30,0.06998341573283931
+latent,train_vs_val,z31,0.04491931978549539
+latent,train_vs_val,z32,0.06346020835407508
+latent,train_vs_val,z33,0.0769764711347247
+latent,train_vs_val,z34,0.05196909855135853
+latent,train_vs_val,z35,0.0819144236953613
+latent,train_vs_val,z36,0.07884176070621708
+latent,train_vs_val,z37,0.07761205281940438
+latent,train_vs_val,z38,0.08889960692713098
+latent,train_vs_val,z39,0.05802273287252575
+latent,train_vs_val,z40,0.11578679782139198
+latent,train_vs_val,z41,0.05519450106777059
+latent,train_vs_val,z42,0.05843106793657967
+latent,train_vs_val,z43,0.06242807157241785
+latent,train_vs_val,z44,0.062101281620940904
+latent,train_vs_val,z45,0.07560944291755178
+latent,train_vs_val,z46,0.09680717852326462
+latent,train_vs_val,z47,0.09922795551950117
+latent,train_vs_val,z48,0.04919915858425673
+latent,train_vs_val,z49,0.05756693976621472
+latent,train_vs_val,z50,0.082444587581465
+latent,train_vs_val,z51,0.04884479003824248
+latent,train_vs_val,z52,0.07364705008601578
+latent,train_vs_val,z53,0.04781749436075823
+latent,train_vs_val,z54,0.05438411431208789
+latent,train_vs_val,z55,0.07550338500651231
+latent,train_vs_val,z56,0.07592354778508055
+latent,train_vs_val,z57,0.0735999839343908
+latent,train_vs_val,z58,0.054847656619742134
+latent,train_vs_val,z59,0.10515863632972866
+latent,train_vs_val,z60,0.06620027429843496
+latent,train_vs_val,z61,0.0949574862583227
+latent,train_vs_val,z62,0.051440685407595256
+latent,train_vs_val,z63,0.11020021016728769
+latent,train_vs_test,z0,0.06799512579437986
+latent,train_vs_test,z1,0.09320569171569307
+latent,train_vs_test,z2,0.07097395040996392
+latent,train_vs_test,z3,0.09411590271843107
+latent,train_vs_test,z4,0.07218294492307745
+latent,train_vs_test,z5,0.094566314063437
+latent,train_vs_test,z6,0.09413657747575087
+latent,train_vs_test,z7,0.09132598348246525
+latent,train_vs_test,z8,0.07073384048204019
+latent,train_vs_test,z9,0.056995665105177916
+latent,train_vs_test,z10,0.08187920461882447
+latent,train_vs_test,z11,0.06340480557561047
+latent,train_vs_test,z12,0.10085480230395849
+latent,train_vs_test,z13,0.09528914555552188
+latent,train_vs_test,z14,0.07632712269851374
+latent,train_vs_test,z15,0.06087428463746866
+latent,train_vs_test,z16,0.11978700124267316
+latent,train_vs_test,z17,0.15197917440913095
+latent,train_vs_test,z18,0.057476938540978184
+latent,train_vs_test,z19,0.07595287755969114
+latent,train_vs_test,z20,0.11070650877756288
+latent,train_vs_test,z21,0.07478173040475644
+latent,train_vs_test,z22,0.06510066005016697
+latent,train_vs_test,z23,0.07282857819763548
+latent,train_vs_test,z24,0.07974038715923984
+latent,train_vs_test,z25,0.058185300203731326
+latent,train_vs_test,z26,0.0485383452945433
+latent,train_vs_test,z27,0.047016451714061325
+latent,train_vs_test,z28,0.07071916549162582
+latent,train_vs_test,z29,0.09113864547039974
+latent,train_vs_test,z30,0.07439025530113809
+latent,train_vs_test,z31,0.10053795358591211
+latent,train_vs_test,z32,0.11518172318011459
+latent,train_vs_test,z33,0.09170153231009824
+latent,train_vs_test,z34,0.08862916022958624
+latent,train_vs_test,z35,0.08568291106975755
+latent,train_vs_test,z36,0.15354196336037473
+latent,train_vs_test,z37,0.07664415727590874
+latent,train_vs_test,z38,0.1130126622425577
+latent,train_vs_test,z39,0.14375140698361077
+latent,train_vs_test,z40,0.06334539243524692
+latent,train_vs_test,z41,0.04259808162391589
+latent,train_vs_test,z42,0.09452087240367943
+latent,train_vs_test,z43,0.13580116085403576
+latent,train_vs_test,z44,0.07640704662490443
+latent,train_vs_test,z45,0.09336031586337072
+latent,train_vs_test,z46,0.08710202049549674
+latent,train_vs_test,z47,0.10110411431761715
+latent,train_vs_test,z48,0.08578107119406718
+latent,train_vs_test,z49,0.10453426725947264
+latent,train_vs_test,z50,0.04987300801909042
+latent,train_vs_test,z51,0.06541565483833199
+latent,train_vs_test,z52,0.08759601793831553
+latent,train_vs_test,z53,0.12002296771337075
+latent,train_vs_test,z54,0.06349517989657481
+latent,train_vs_test,z55,0.13207032915292724
+latent,train_vs_test,z56,0.10379592692473896
+latent,train_vs_test,z57,0.11093667826206494
+latent,train_vs_test,z58,0.0917783583374388
+latent,train_vs_test,z59,0.08369686338089434
+latent,train_vs_test,z60,0.05688973644827936
+latent,train_vs_test,z61,0.08800494751147002
+latent,train_vs_test,z62,0.08588125194590662
+latent,train_vs_test,z63,0.10706695459350034
+latent,train_vs_synth,z0,0.2362645573197235
+latent,train_vs_synth,z1,0.2863602130731982
+latent,train_vs_synth,z2,0.2601066555024114
+latent,train_vs_synth,z3,0.2849715216859152
+latent,train_vs_synth,z4,0.3070457259970336
+latent,train_vs_synth,z5,0.292038177617585
+latent,train_vs_synth,z6,0.2523628387944468
+latent,train_vs_synth,z7,0.32729310598894495
+latent,train_vs_synth,z8,0.22319064455026302
+latent,train_vs_synth,z9,0.25955415256477643
+latent,train_vs_synth,z10,0.3976517631329443
+latent,train_vs_synth,z11,0.23187001340271476
+latent,train_vs_synth,z12,0.35574638789243074
+latent,train_vs_synth,z13,0.24197629994594555
+latent,train_vs_synth,z14,0.15724159597673842
+latent,train_vs_synth,z15,0.3058731618859675
+latent,train_vs_synth,z16,0.18295377714496489
+latent,train_vs_synth,z17,0.21586265825666723
+latent,train_vs_synth,z18,0.2684735353069891
+latent,train_vs_synth,z19,0.21143785153898034
+latent,train_vs_synth,z20,0.17442429828486403
+latent,train_vs_synth,z21,0.2503372072093397
+latent,train_vs_synth,z22,0.26466032768609205
+latent,train_vs_synth,z23,0.16425832209405672
+latent,train_vs_synth,z24,0.29473877873561166
+latent,train_vs_synth,z25,0.2255876278399413
+latent,train_vs_synth,z26,0.23434218473192858
+latent,train_vs_synth,z27,0.2813800202485775
+latent,train_vs_synth,z28,0.21249549221477368
+latent,train_vs_synth,z29,0.23967784025515615
+latent,train_vs_synth,z30,0.17566265298039727
+latent,train_vs_synth,z31,0.22585182557455968
+latent,train_vs_synth,z32,0.25204996047412104
+latent,train_vs_synth,z33,0.2757666399782822
+latent,train_vs_synth,z34,0.2837216583297211
+latent,train_vs_synth,z35,0.24598238006048015
+latent,train_vs_synth,z36,0.36288013993654844
+latent,train_vs_synth,z37,0.1797155879459245
+latent,train_vs_synth,z38,0.30352379400710006
+latent,train_vs_synth,z39,0.2671999051941221
+latent,train_vs_synth,z40,0.2919034323132254
+latent,train_vs_synth,z41,0.4063021111305695
+latent,train_vs_synth,z42,0.29333785878747387
+latent,train_vs_synth,z43,0.20820715958458405
+latent,train_vs_synth,z44,0.30647646341550766
+latent,train_vs_synth,z45,0.37091797885029765
+latent,train_vs_synth,z46,0.24886367548998775
+latent,train_vs_synth,z47,0.2859526301231362
+latent,train_vs_synth,z48,0.2584696380990082
+latent,train_vs_synth,z49,0.29362341469006625
+latent,train_vs_synth,z50,0.18638927794288296
+latent,train_vs_synth,z51,0.19825669100762167
+latent,train_vs_synth,z52,0.25398763573705646
+latent,train_vs_synth,z53,0.22618175513214053
+latent,train_vs_synth,z54,0.3625041680917722
+latent,train_vs_synth,z55,0.2889275017319534
+latent,train_vs_synth,z56,0.226719063288105
+latent,train_vs_synth,z57,0.24483273317332557
+latent,train_vs_synth,z58,0.27063971575801443
+latent,train_vs_synth,z59,0.24953468259468786
+latent,train_vs_synth,z60,0.2661521422443056
+latent,train_vs_synth,z61,0.3081594457276532
+latent,train_vs_synth,z62,0.23144182149351683
+latent,train_vs_synth,z63,0.2518680952928556
+environment,val_vs_test,size,0.1022138168125418
+environment,val_vs_test,age,0.14001388117063432
+environment,val_vs_test,location,0.11992590746064599
+environment,val_vs_test,compliance,0.1268322690150901
+environment,val_vs_test,equipment,0.12547577824302192
+environment,val_vs_test,zoning,0.021682740469430098
+environment,val_vs_test,trend,0.08789431468966456
+environment,val_vs_test,demand,0.13439047819208844
+environment,val_vs_synth,size,0.1334889042731764
+environment,val_vs_synth,age,0.08938708972779176
+environment,val_vs_synth,location,0.2177794257212271
+environment,val_vs_synth,compliance,0.12024425427806171
+environment,val_vs_synth,equipment,0.1785630908968621
+environment,val_vs_synth,zoning,0.20128918119842454
+environment,val_vs_synth,trend,0.1628559834448699
+environment,val_vs_synth,demand,0.1771689600749174
+price,val_vs_test,log_price,0.12334994808725532
+price,val_vs_synth,log_price,0.18343831916985884

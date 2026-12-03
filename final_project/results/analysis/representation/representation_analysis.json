@@ -1,0 +1,262 @@
+{
+  "mlp": [
+    {
+      "split": "val",
+      "estimator": "MLP",
+      "n": 440,
+      "mae": 15017.734268465909,
+      "rmse": 21354.895926679554,
+      "mape_pct": 9.235382150089137,
+      "r2": 0.9412086437609213,
+      "bias": -2224.9269886363636,
+      "relative_error_std": 0.14257815054139142
+    },
+    {
+      "split": "test",
+      "estimator": "MLP",
+      "n": 440,
+      "mae": 15693.593581321024,
+      "rmse": 34573.03119267527,
+      "mape_pct": 8.81235467439256,
+      "r2": 0.8444136813164053,
+      "bias": -40.72905717329545,
+      "relative_error_std": 0.1873025922335524
+    },
+    {
+      "split": "synth",
+      "estimator": "MLP",
+      "n": 2000,
+      "mae": 49216.45677148437,
+      "rmse": 63665.644288907795,
+      "mape_pct": 30.954582031627346,
+      "r2": 0.48540612051462895,
+      "bias": -3272.210095703125,
+      "relative_error_std": 0.421407000733319
+    }
+  ],
+  "autoencoder": [
+    {
+      "split": "val",
+      "n": 440,
+      "mse": 0.49063414335250854,
+      "mae": 0.38732871413230896,
+      "flattened_pearson": 0.7291345796605623,
+      "median_row_mse": 0.2518903613090515,
+      "p95_row_mse": 1.5064685344696045
+    },
+    {
+      "split": "test",
+      "n": 440,
+      "mse": 0.4217105507850647,
+      "mae": 0.3664625883102417,
+      "flattened_pearson": 0.7513384736399221,
+      "median_row_mse": 0.24550026655197144,
+      "p95_row_mse": 0.997064471244812
+    },
+    {
+      "split": "synth",
+      "n": 2000,
+      "mse": 0.37943288683891296,
+      "mae": 0.39674898982048035,
+      "flattened_pearson": 0.5750457245085585,
+      "median_row_mse": 0.3099396824836731,
+      "p95_row_mse": 0.8226393461227417
+    }
+  ],
+  "oracle_noise": 0.1,
+  "oracle_trials": 100,
+  "oracle": [
+    {
+      "split": "test",
+      "mae_mean": 15202.837032569283,
+      "mae_std": 582.2156990970611,
+      "rmse_mean": 21025.979037193483,
+      "rmse_std": 939.2797258114548,
+      "mape_pct_mean": 7.9869055292718505,
+      "mape_pct_std": 0.2827458122926607,
+      "r2_mean": 0.9423411314504878,
+      "r2_std": 0.005171942901660683,
+      "bias_mean": -189.32603209885036,
+      "bias_std": 1000.9608736355175,
+      "relative_error_std_mean": 0.10022051284685748,
+      "relative_error_std_std": 0.003358168775668231
+    },
+    {
+      "split": "val",
+      "mae_mean": 14543.046585625323,
+      "mae_std": 529.0685305239025,
+      "rmse_mean": 20251.45450141761,
+      "rmse_std": 967.7141233903685,
+      "mape_pct_mean": 7.995836986951044,
+      "mape_pct_std": 0.26239503659162555,
+      "r2_mean": 0.9470078372754485,
+      "r2_std": 0.005096576117377072,
+      "bias_mean": 54.34644030816643,
+      "bias_std": 1081.6242651529803,
+      "relative_error_std_mean": 0.1002284795657283,
+      "relative_error_std_std": 0.003079929760952877
+    }
+  ],
+  "gan_fidelity": [
+    {
+      "space": "preprocessed",
+      "comparison": "train_vs_val",
+      "reference_rows": 2048,
+      "sample_rows": 440,
+      "active_dimensions": 261,
+      "constant_reference_dimensions": 0,
+      "mean_standardized_wasserstein": 0.04195988468874881,
+      "mean_absolute_correlation_error": 0.03223522431251393,
+      "constant_reference_columns_changed": 0,
+      "diversity_ratio": 1.01793479609336
+    },
+    {
+      "space": "preprocessed",
+      "comparison": "train_vs_test",
+      "reference_rows": 2048,
+      "sample_rows": 440,
+      "active_dimensions": 261,
+      "constant_reference_dimensions": 0,
+      "mean_standardized_wasserstein": 0.05154673040319458,
+      "mean_absolute_correlation_error": 0.031322218086443164,
+      "constant_reference_columns_changed": 0,
+      "diversity_ratio": 0.9786498408847841
+    },
+    {
+      "space": "preprocessed",
+      "comparison": "train_vs_synth",
+      "reference_rows": 2048,
+      "sample_rows": 2000,
+      "active_dimensions": 261,
+      "constant_reference_dimensions": 0,
+      "mean_standardized_wasserstein": 0.20199247943123594,
+      "mean_absolute_correlation_error": 0.07307476013081468,
+      "constant_reference_columns_changed": 0,
+      "diversity_ratio": 0.7361892522686102
+    },
+    {
+      "space": "latent",
+      "comparison": "train_vs_val",
+      "reference_rows": 2048,
+      "sample_rows": 440,
+      "active_dimensions": 64,
+      "constant_reference_dimensions": 0,
+      "mean_standardized_wasserstein": 0.06987720045551848,
+      "mean_absolute_correlation_error": 0.07715938553123249,
+      "constant_reference_columns_changed": 0,
+      "diversity_ratio": 0.9643040619836334
+    },
+    {
+      "space": "latent",
+      "comparison": "train_vs_test",
+      "reference_rows": 2048,
+      "sample_rows": 440,
+      "active_dimensions": 64,
+      "constant_reference_dimensions": 0,
+      "mean_standardized_wasserstein": 0.08723382921328562,
+      "mean_absolute_correlation_error": 0.07572413278302641,
+      "constant_reference_columns_changed": 0,
+      "diversity_ratio": 0.8960289316225437
+    },
+    {
+      "space": "latent",
+      "comparison": "train_vs_synth",
+      "reference_rows": 2048,
+      "sample_rows": 2000,
+      "active_dimensions": 64,
+      "constant_reference_dimensions": 0,
+      "mean_standardized_wasserstein": 0.2615965683290623,
+      "mean_absolute_correlation_error": 0.13463663357984162,
+      "constant_reference_columns_changed": 0,
+      "diversity_ratio": 0.5916527905984705
+    },
+    {
+      "space": "environment",
+      "comparison": "val_vs_test",
+      "reference_rows": 440,
+      "sample_rows": 440,
+      "active_dimensions": 8,
+      "constant_reference_dimensions": 0,
+      "mean_standardized_wasserstein": 0.10730364825663966,
+      "mean_absolute_correlation_error": 0.03911793708167782,
+      "constant_reference_columns_changed": 0,
+      "diversity_ratio": 1.0122716337022566
+    },
+    {
+      "space": "environment",
+      "comparison": "val_vs_synth",
+      "reference_rows": 440,
+      "sample_rows": 2000,
+      "active_dimensions": 8,
+      "constant_reference_dimensions": 0,
+      "mean_standardized_wasserstein": 0.16009711120191636,
+      "mean_absolute_correlation_error": 0.06643829728887667,
+      "constant_reference_columns_changed": 0,
+      "diversity_ratio": 0.8598859208701669
+    },
+    {
+      "space": "price",
+      "comparison": "val_vs_test",
+      "reference_rows": 440,
+      "sample_rows": 440,
+      "active_dimensions": 1,
+      "constant_reference_dimensions": 0,
+      "mean_standardized_wasserstein": 0.12334994808725532,
+      "mean_absolute_correlation_error": null,
+      "constant_reference_columns_changed": 0,
+      "diversity_ratio": 0.983667346893437
+    },
+    {
+      "space": "price",
+      "comparison": "val_vs_synth",
+      "reference_rows": 440,
+      "sample_rows": 2000,
+      "active_dimensions": 1,
+      "constant_reference_dimensions": 0,
+      "mean_standardized_wasserstein": 0.18343831916985884,
+      "mean_absolute_correlation_error": null,
+      "constant_reference_columns_changed": 0,
+      "diversity_ratio": 1.1214465539888603
+    }
+  ],
+  "distribution": [
+    {
+      "split": "val",
+      "n": 440,
+      "price_median": 157500.0,
+      "compliance_mean": 0.7094195485115051,
+      "below_compliance_threshold": 0.475,
+      "latent_rms": 0.965201735496521
+    },
+    {
+      "split": "test",
+      "n": 440,
+      "price_median": 167500.0,
+      "compliance_mean": 0.7274641394615173,
+      "below_compliance_threshold": 0.3977272727272727,
+      "latent_rms": 0.8979084491729736
+    },
+    {
+      "split": "synth",
+      "n": 2000,
+      "price_median": 168180.296875,
+      "compliance_mean": 0.7145780324935913,
+      "below_compliance_threshold": 0.453,
+      "latent_rms": 0.6182786822319031
+    }
+  ],
+  "latent_dim": 64,
+  "input_dim": 260,
+  "pca_first_two_variance": 0.25376278162002563,
+  "binary_training_columns": 200,
+  "synthetic_fractional_binary_cells": 0.5379475,
+  "mlp_best_epoch": 59,
+  "ae_best_epoch": 50,
+  "notes": [
+    "No retraining; stored predictions and codes checked against checkpoints.",
+    "Oracle is an independent Monte Carlo noisy-value reference, not the exact RL evaluation draws.",
+    "Synthetic price labels and compliance are simulated; fidelity does not establish clinical validity.",
+    "Flattened Pearson correlation is over all standardized reconstruction cells.",
+    "Correlation errors exclude constant reference columns; constant-column shifts are separately counted."
+  ]
+}
