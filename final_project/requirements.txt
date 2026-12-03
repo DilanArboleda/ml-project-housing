@@ -1,0 +1,10 @@
+# Direct dependencies recorded in the project environment (Python 3.11.0).
+gymnasium==1.4.0
+matplotlib==3.11.2
+numpy==2.4.6
+pandas==3.0.6
+pillow==13.0.0
+scikit-learn==1.9.1
+scipy==1.17.1
+seaborn==0.13.2
+torch==2.14.1

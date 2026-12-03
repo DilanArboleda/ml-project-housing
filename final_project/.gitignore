@@ -37,3 +37,7 @@ Thumbs.db
 
 # Temporary merge validation results
 /results/merge_validation/
+
+
+/results/reproduction/
+/results/reproduction_*/

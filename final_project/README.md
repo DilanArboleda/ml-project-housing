@@ -1,82 +1,111 @@
-# Final Project — Medical Real Estate Market Simulator
-## Group 1 — Multi-Agent Learning System (Machine Learning 2026-III)
+# Medical Real Estate Market Simulator
 
-A turn-based multi-agent reinforcement learning simulator in which a buyer, a seller and an optional broker negotiate property transactions using independent Deep Q-Networks (DQN).
+**Group 1 — Multi-Agent Learning Systems | Machine Learning 2026-III**  
+Universidad Distrital Francisco José de Caldas
 
-The system integrates classical machine learning baselines (W1), an MLP-based price predictor (W2), multi-agent reinforcement learning (W3), autoencoder-based property representations (W4), and WGAN-GP synthetic training scenarios (W5).
+A turn-based negotiation simulator with independent Deep Q-Network (DQN) buyer, seller and optional broker policies. It integrates the six workshops into a controlled experimental system for studying individual incentives, negotiation outcomes and interactions between learned and heuristic strategies.
 
-The medical real estate adaptation (W6) uses residential properties from Ames Housing as a simulation substrate, incorporating synthetic regulatory compliance scores, infrastructure proxies and remediation costs. These variables represent experimental assumptions rather than observed medical infrastructure or actual regulatory certification.
-
-## Structure
-
-```
-final_project/
-├── src/
-│   ├── agents/
-│   │   ├── rl_agents.py           # Independent DQN agents
-│   │   ├── heuristic.py           # W1 rule-based baseline suite
-│   │   └── property_gan.py        # W5 medical property generator and GANMarketEnv
-│   ├── environment/
-│   │   └── market_env.py          # Turn-based negotiation environment
-│   ├── models/
-│   │   ├── common.py              # Shared preprocessing helpers
-│   │   ├── price_model.py         # W2 MLP valuation
-│   │   ├── autoencoder.py         # W4 latent representations
-│   │   └── gan.py                 # W5 Ames feature-space augmentation
-│   ├── data/
-│   │   ├── ames_preprocessing.py   # W1 preprocessing
-│   │   ├── build_property_pool.py  # Build the Ames property pool
-│   │   └── validate_property_pool.py # Data integrity checks
-│   ├── utils/config.py             # MarketConfig
-│   ├── train.py                   # Multi-agent training
-│   ├── evaluate.py                # Held-out evaluation and diagnostics
-│   ├── multi_agent_analysis.py    # Game theory, emergent behavior and robustness
-│   ├── plots.py                   # Learning and evaluation figures
-│   └── plots_miguel.py             # Multi-agent and generative diagnostics
-├── tests/                        # Automated environment tests
-├── data/                         # Raw dataset, fixed splits and generated pool
-├── notebooks/                    # Analysis and visualization
-├── results/                      # Checkpoints, logs, summaries and figures
-└── report/                       # Final report
-```
+The medical adaptation uses Ames residential properties and simulated infrastructure and compliance proxies. It is a research prototype, not a clinical property valuation tool or a regulatory certification system.
 
 ## Setup
 
-Tested with Python 3.11. CPU PyTorch is sufficient for the existing models.
+The project environment uses Python 3.11.0. CPU execution is sufficient. From the repository's `final_project/` directory:
 
-```bash
-python -m venv venv
-# Windows PowerShell: .\venv\Scripts\Activate.ps1
-# Linux/macOS: source venv/bin/activate
-python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-python -m pip install gymnasium numpy pandas matplotlib seaborn scikit-learn
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## Reproduce
+On Linux/macOS, activate with `source .venv/bin/activate`. The requirements record the direct dependency versions reported by the development environment; installation in a fresh environment and platform-specific PyTorch availability should be verified. Load checkpoints only from the trusted project repository.
 
-Run all commands from `final_project/`. Existing checkpoints and evaluation results
-should be preserved before rerunning commands that overwrite artifacts.
-The `base` configuration uses a buyer and seller; `broker` adds the third agent.
+## Reproduce the main results
 
-### Synthetic MVP
+The repository contains 103 checkpoints, 36 main training logs, six evaluation summaries, analysis tables and 40 result figures. No new DQN training is required to regenerate the main analysis.
 
 ```bash
-python -m src.train --episodes 2000 --seed 42
-python -m src.train --episodes 2000 --seed 43
-python -m src.train --episodes 2000 --seed 44
-python -m src.train --episodes 2000 --seed 42 --broker
-python -m src.train --episodes 2000 --seed 43 --broker
-python -m src.train --episodes 2000 --seed 44 --broker
-python -m src.evaluate --seeds 42 43 44 --diagnose --broker
-python -m src.plots
+python reproduce.py
 ```
 
-### Ames property pool: W1, W2, W4 and W5
+This regenerates the consolidated analysis from saved logs and evaluation summaries, without requiring the dataset. Outputs are isolated under `results/reproduction/`. Select a new directory with `--out` for subsequent runs.
 
-Place the original `AmesHousing.csv` in `data/raw/` and use the repository's
-fixed `data/splits.json`. Run the following commands in order only when building
-or regenerating the pool. The builder replaces the existing pool, and the model
-scripts overwrite their corresponding checkpoints.
+### Restore the property pool and evaluate saved models
+
+Obtain the original `AmesHousing.csv` used in Workshop 1 (2,930 rows, in the original row order), and place it at `data/raw/AmesHousing.csv`. Retain the versioned `data/splits.json`. The raw CSV and enriched NPZ pool are intentionally excluded from Git. If the pool does not exist, use:
+
+```bash
+python reproduce.py --restore-pool --evaluate --full --out results/reproduction_full
+```
+
+If the enriched pool already exists, omit `--restore-pool`:
+
+```bash
+python reproduce.py --evaluate --full --out results/reproduction_full
+```
+
+The restoration mode reconstructs real validation/test rows, applies the saved MLP and AE, and generates 2,000 synthetic rows using the saved Ames WGAN-GP, generation seed 43 and a Ridge mapping fitted on real training rows. It refuses to overwrite an existing pool. It does not train the neural networks. Restoration assumes the original CSV, preprocessing, default GAN seed and original dependency versions; numerical equivalence should be checked against the published results.
+
+`--evaluate` runs six evaluations (both agent counts, three seeds, 500 episodes per seed). `--full` additionally regenerates representation, medical and interaction analyses and runs the environment tests. The script preserves the original results and checks SHA-256 hashes of protected inputs, recording them in a manifest. Computational timing is platform-dependent. The separate medical-generator studies are not automatically rerun by this script.
+
+## Workshop integration
+
+| Workshop | Implementation |
+|---|---|
+| W1 | Train-fitted Ames preprocessing and fixed/adaptive heuristic baselines |
+| W2 | MLP valuation: 260 → 64 → 32 → 1, standardized log-price target |
+| W3 | Independent DQN policies, replay buffers, target networks and epsilon-greedy exploration |
+| W4 | Symmetric autoencoder: 260 → 192 → 128 → 64 → 128 → 192 → 260 |
+| W5 | Ames feature-space WGAN-GP augmentation; separate medical-property WGAN-GP study |
+| W6 | Simulated medical property features, remediation costs and interpretability |
+
+The learned components reproduce workshop methods within the final-project preprocessing and simulation pipeline; they are not necessarily identical to the original workshop checkpoints.
+
+## Repository structure
+
+```text
+final_project/
+├── requirements.txt
+├── reproduce.py
+├── data/                       # Fixed splits; local CSV and generated pool
+├── src/
+│   ├── agents/                 # DQN, heuristics, separate medical GAN
+│   ├── environment/market_env.py
+│   ├── data/                   # Preprocessing, pool construction and validation
+│   ├── models/                 # MLP, AE, Ames GAN and shared helpers
+│   ├── utils/config.py
+│   ├── train.py
+│   ├── evaluate.py
+│   ├── experimental_analysis.py
+│   ├── representation_analysis.py
+│   ├── medical_analysis.py
+│   ├── interaction_analysis.py
+│   ├── multi_agent_analysis.py
+│   ├── plots.py
+│   └── plots_miguel.py
+├── tests/
+├── results/                    # Checkpoints, logs, summaries, tables and figures
+└── report/                     # Report assets
+```
+
+## Experimental design
+
+Ames partitions are fixed: 2,050 training rows before removal of two atypical outliers, 440 validation rows and 440 test rows. Preprocessing and model fitting use the training split; MLP and AE selection uses validation. RL training samples validation properties, optionally augmented with 2,000 generated rows. Evaluation samples only real test properties for Ames runs. Episodes sample properties with replacement.
+
+The main matrix comprises six architectures, two agent configurations and three training seeds (42, 43, 44), with 2,000 training episodes per run: 36 runs and 72,000 training negotiations. The seed controls network initialization and exploration; training scenario seeds are `seed + episode`, so scenario ranges overlap across runs. Evaluation uses common scenario seeds starting at 1,000,000. Reported standard deviations describe three training seeds, not independent property samples or statistical significance.
+
+| Suffix | Architecture | Extra flags (Ames runs also require `--pool data/property_pool.npz`) |
+|---|---|---|
+| empty | Uniform synthetic MVP | none; omit pool |
+| `_ames` | MLP | none |
+| `_ames_nomlp` | Noisy oracle | `--no-mlp` |
+| `_ames_ae` | MLP + AE | `--ae` |
+| `_ames_synth` | MLP + GAN | `--synth` |
+| `_ames_ae_synth` | MLP + AE + GAN | `--ae --synth` |
+
+### Optional full retraining
+
+These commands overwrite artifacts. Use a separate working copy for retraining; the saved-model workflow above is preferred for evaluation.
 
 ```bash
 python -m src.data.build_property_pool --csv data/raw/AmesHousing.csv --splits data/splits.json --out data/property_pool.npz
@@ -86,288 +115,106 @@ python -m src.models.gan --pool data/property_pool.npz --n-synth 2000
 python -m src.data.validate_property_pool
 ```
 
-Preprocessing and model fitting use the original training partition; MLP and AE
-model selection uses the validation partition. RL agents train on validation
-properties, optionally augmented with synthetic rows, and are evaluated on real
-test properties only. The fixed partitions contain 2,050 training rows before
-outlier removal, 440 validation rows and 440 test rows.
+For each architecture in the table, run `python -m src.train --episodes 2000 --seed 42` with its corresponding flags, both with and without `--broker`, and repeat for seeds 43 and 44. Evaluate with `python -m src.evaluate --seeds 42 43 44 --episodes 500 --diagnose --broker` plus the same architecture flags. Evaluation with `--broker` evaluates both agent counts.
 
-### Ames experiments and ablations
+## Environment contract
 
-The commands below are examples for seed 42. Repeat the applicable training
-commands for seeds 43 and 44 before evaluating all three seeds. Omit `--broker`
-for the two-agent runs. Train both agent configurations before evaluation with
-`--broker`, which evaluates both configurations.
+One negotiation lasts up to 20 rounds. A buyer proposes an offer, an optional broker forwards or withholds it, and the seller decides. The custom turn API is `step_buyer`, `step_broker` (optional), `step_seller`; it is not a complete PettingZoo or standard Gymnasium step implementation.
 
-```bash
-python -m src.train --seed 42 --pool data/property_pool.npz
-python -m src.train --seed 42 --pool data/property_pool.npz --broker
-python -m src.train --seed 42 --pool data/property_pool.npz --broker --ae
-python -m src.train --seed 42 --pool data/property_pool.npz --broker --synth
-python -m src.train --seed 42 --pool data/property_pool.npz --broker --no-mlp
-```
-
-| Suffix | Configuration |
+| Observation index | Content |
 |---|---|
-| `_ames` | MLP valuation and real properties |
-| `_ames_nomlp` | No MLP: simulated noisy valuation |
-| `_ames_ae` | MLP and AE representation |
-| `_ames_synth` | MLP and GAN augmentation |
-| `_ames_ae_synth` | MLP, AE and GAN augmentation (full training pending) |
+| 0–7 | Normalized property size, age, location, compliance, equipment, zoning, trend and demand |
+| 8 | Bid visible to the agent |
+| 9 | Listing price |
+| 10 | Fraction of remaining rounds |
+| 11 | Private buyer estimate, seller reservation or broker estimate |
+| 12–13 | Agent-specific relative price ratios, scaled by 10 |
+| 14–77 | Optional 64-dimensional standardized AE code |
 
-The broker no-MLP run remains pending in the existing experiment inventory.
-Evaluate available checkpoints with matching flags:
+Buyer ratios are bid/estimate−1 and estimate/listing−1 (no-bid ratio is zero). Seller ratios are net bid/reservation−1 and listing/reservation−1. Broker ratios are offer/estimate−1 and listing/estimate−1. Prices are normalized by USD 2,000,000. The AE augments the original 14-dimensional observation to 78 dimensions rather than replacing it.
+
+- Buyer: pass or bid 65%, 75% or 85% of listing price.
+- Broker: withhold or forward at a seller-paid 2%, 4% or 6% commission.
+- Seller: hold, accept a positive forwarded offer, concede halfway towards the offer, or withdraw.
+
+For true value V, transaction price P, reservation S, commission fraction f and remediation C, deal rewards are `(V-P-C)/1e6`, `(P*(1-f)-S)/1e6` and `P*f/1e6`, respectively (f=0 without a broker). Non-deal rounds cost buyer and seller 0.02 and broker 0.002; expiry incurs 0.05 per agent; withdrawal charges the remaining waiting cost and expiry penalty. Joint reward is the sum of cumulative undiscounted rewards, including negotiation costs.
+
+Compliance is `(feature[3]+1)/2`. Remediation is `rate * max(0, 0.7-compliance) * V`, with rate 0.3 in the uniform MVP and 1.0 in the Ames pool. Ames property values are residential sale prices scaled by three for simulation. Compliance is a soft economic constraint, not a legal authorization rule.
+
+## Main held-out results
+
+Means over three training seeds; 500 evaluation episodes per seed. Rewards are normalized, cumulative and undiscounted.
+
+| Architecture | Agents | Deal rate | SD (pp) | Joint reward | Rounds |
+|---|---:|---:|---:|---:|---:|
+| Uniform | 2 | 91.07% | 2.23 | -0.062668 | 4.78 |
+| Uniform | 3 | 84.13% | 5.46 | -0.137705 | 5.83 |
+| MLP | 2 | 92.60% | 4.06 | -0.046853 | 3.84 |
+| MLP | 3 | 90.73% | 1.75 | -0.101418 | 4.87 |
+| Noisy oracle | 2 | 96.53% | 0.81 | -0.007009 | 3.07 |
+| Noisy oracle | 3 | 93.67% | 1.40 | -0.053569 | 3.84 |
+| MLP + AE | 2 | 85.00% | 3.30 | -0.116954 | 5.18 |
+| MLP + AE | 3 | 72.47% | 14.45 | -0.276351 | 7.74 |
+| MLP + GAN | 2 | 93.20% | 4.36 | -0.053228 | 4.09 |
+| MLP + GAN | 3 | 88.80% | 3.70 | -0.107471 | 4.85 |
+| MLP + AE + GAN | 2 | 78.13% | 4.10 | -0.172687 | 6.21 |
+| MLP + AE + GAN | 3 | 78.47% | 2.39 | -0.216196 | 6.76 |
+
+The standard Ames heuristic baseline achieved 65.4% and 52.0% deal rates for two and three agents. The learned MLP configuration offers a favorable balance among learned-valuation variants. AE augmentation reduced agreement rates in the observed contrasts. The GAN effect depended on representation and agent configuration. The noisy oracle is a privileged true-value-based estimate, not an information-free baseline or a deployable valuation method.
+
+## Analysis modules
+
+| Module | Purpose | Main outputs |
+|---|---|---|
+| `src.experimental_analysis` | Learning curves, seed statistics, ablations and policy diagnostics | `results/analysis/` |
+| `src.representation_analysis` | MLP errors, AE reconstruction, PCA and GAN fidelity | `results/analysis/representation/` |
+| `src.medical_analysis` | Compliance, costs, saliency and frozen-policy counterfactuals | `results/analysis/medical/` |
+| `src.interaction_analysis` | Cross-seed play, role substitution and evaluation timing | `results/analysis/interaction/` |
+
+Each can be executed with `python -m <module>` from `final_project/`; figures are written to `results/figures/`. Use `reproduce.py` to keep regenerated outputs separate.
+
+### Representation and generative quality
+
+On real test properties the MLP achieved MAE USD 15,693.59, MAPE 8.81% and R² 0.8444. The simulated noisy oracle achieved lower average error (100 Monte Carlo trials). The AE achieved test reconstruction MSE 0.421711 and flattened Pearson correlation 0.751338. Generated rows exhibited reduced latent diversity (ratio 0.591653), distribution shift and fractional binary values. These are plausible contributors to the combined architecture's weaker results, not demonstrated causal mechanisms.
+
+### Medical integration and interpretability
+
+At threshold 0.7, approximately 34–36% of completed deals in the MLP and combined configurations involved properties below the simulated threshold. Mean remediation costs on deals were approximately USD 18,105–19,355. Increasing the threshold from 0.5 to 0.9 increased the proportion of negative buyer transaction margins in every evaluated configuration. These counterfactuals hold policies fixed. Gradient-based saliency describes local model sensitivity, not causal importance or clinical validity.
+
+### Multi-agent interaction
+
+Cross-seed play showed small changes in deal rates relative to same-seed profiles. The MLP three-agent heuristic-buyer/RL-seller/heuristic-broker profile achieved a 99.33% agreement rate and joint reward 0.066349 in the separate 100-episode-per-profile interaction study. This demonstrates the value of hybrid strategies in the tested settings, not global optimality. Cross-play does not establish adaptation during training. Comparing two and three agents gives limited evidence about scalability.
+
+## Separate medical-generator study
+
+`src.agents.property_gan` implements a separate eight-feature medical scenario generator and `GANMarketEnv`, not an interchangeable replacement for the Ames GAN. Its saved outputs are `results/gan_property_metrics.json`, `results/miguel_evaluation_report.json`, `results/multi_agent_analysis.json`, `results/synthetic_medical_properties.npz` and `fig1_` through `fig5_` figures. Its nine DQN checkpoints and generator checkpoint are versioned separately from the main matrix.
+
+Original entry points (run in a separate working copy; they may write outputs or train missing agents):
 
 ```bash
-python -m src.evaluate --seeds 42 43 44 --diagnose --broker --pool data/property_pool.npz
-python -m src.evaluate --seeds 42 43 44 --diagnose --broker --pool data/property_pool.npz --ae
-python -m src.evaluate --seeds 42 43 44 --diagnose --broker --pool data/property_pool.npz --synth
-python -m src.evaluate --seeds 42 43 44 --diagnose --pool data/property_pool.npz --no-mlp
-python -m src.plots --suffix _ames
-```
-
-The existing outputs include `results/checkpoints/<role>_dqn_<run>_seed<N>.pt`,
-`results/train_log_<run>_seed<N>.json` and `results/eval_summary<suffix>.json`.
-Training scenario seeds are `seed + episode`; evaluation seeds start at 1,000,000.
-Training runs use different initializations but overlapping scenario seed ranges.
-
-### Extended evaluation and medical-property generator
-
-The incoming contribution adds a W1 heuristic suite (`FixedBuyer`, `CMABuyer`,
-`Markup120Seller`, `HeuristicBroker`), a medical property WGAN-GP and
-`GANMarketEnv`, comparative evaluation, ablations, six-regime failure analysis,
-and multi-agent analysis modules covering Nash/Pareto/Price of Anarchy,
-emergent behavior and robustness.
-
-The two generative modules have separate entry points:
-
-- `src.models.gan`: generates Ames feature-space scenarios, with MLP estimates
-  and AE codes stored in the enriched property pool.
-- `src.agents.property_gan`: additional synthetic medical-property generation
-  and `GANMarketEnv` workflow. Its compatibility with the enriched Ames workflow
-  remains to be verified; the two generators are not assumed interchangeable.
-
-The following commands are preserved from the incoming contribution. Their
-compatibility with the merged evaluator must be checked before execution.
-
-```bash
-python -m src.evaluate --seeds 42 43 44 --diagnose --broker --full
 python -m src.agents.property_gan --epochs 250 --seed 42
+python -m src.evaluate --seeds 42 43 44 --diagnose --broker --full
 python -m src.multi_agent_analysis --seeds 42 43 44 --episodes 250
 python -m src.plots_miguel
 ```
 
-Incoming artifacts include `results/gan_property_metrics.json`,
-`results/miguel_evaluation_report.json`, `results/multi_agent_analysis.json` and
-`results/synthetic_medical_properties.npz`. Their results must be interpreted
-according to their original experimental settings.
+This study uses distinct synthetic scenarios and experimental settings. Its GAN reference can use the full residential dataset, so its fidelity results are not held-out validation. Empirical Nash and Pareto calculations apply only to the restricted tested strategy sets. The shifted Price of Anarchy is sensitive to the chosen payoff offset and should not be interpreted as a general welfare guarantee. Broker withholding is not proof of collusion; episode-window changes are not proof of equilibrium or persistent market bubbles.
 
-### Property pool validation and environment testing
+## Validation and limitations
 
 ```bash
 python -m src.data.validate_property_pool
 python -m unittest discover -s tests -v
 ```
 
-The validator checks dimensions, finite values, positive prices, compliance
-consistency and original dataset partition disjointness. It writes
-`results/property_pool_validation.json`. Pool-dependent tests require the
-enriched pool.
+All 14 environment tests passed in the development environment after integration. The enriched pool contains 2,880 rows (440 validation, 440 test, 2,000 synthetic), 260 model inputs and 64 latent dimensions. The tests cover reward conservation, bidding, commissions, blocking, compliance, termination, observation bounds, reproducibility and exclusion of synthetic rows during evaluation.
 
-Before the merge, the pool passed all integrity checks (2,880 rows: 440 validation,
-440 test and 2,000 synthetic; 260 input features and 64 latent dimensions).
-All 14 environment tests passed with no failures or skips. They cover observation
-bounds, reproducibility, bidding, concessions, commissions, blocked offers,
-rewards, termination, compliance, surplus conservation and combined workshop
-compatibility. The tests and validator must be rerun after resolving the merge.
-These checks do not demonstrate policy convergence or real-world medical validity.
+The fixed heuristic comparison is not exhaustive; the learned/noisy-oracle comparison replaces rather than removes valuation information. The uniform and Ames domains differ in more than valuation. Synthetic rows do not guarantee valid physical or categorical properties. Training uses overlapping scenario seed ranges and only three policy seeds; results are descriptive. Joint rewards are not clinical utility. Independent DQN training and learning curves do not prove convergence to Nash equilibrium, and the simulator has no persistent market-wide state for demonstrating bubbles or crashes. Medical proxies, regulatory thresholds and cost rates require external validation before real deployment.
 
-## Environment interface (shared contract for all modules)
+## Project status
 
-One negotiation = up to `max_steps_per_episode` rounds. Each round:
-`env.step_buyer(a_buyer)` → (`env.step_broker(a_broker)` if `config.use_broker`)
-→ `env.step_seller(a_seller)`.
-
-**Observation:** 14 dimensions by default, or 78 dimensions
-when the 64-dimensional autoencoder representation is enabled.
-Prices are normalized by 2,000,000 USD.
-
-| Index | Content |
-|---|---|
-| 0–7 | Property features in [-1, 1]: size, age, location, compliance, equipment, zoning, trend, demand |
-| 8 | Bid visible to the agent (buyer: its own last bid; broker: the offered bid; seller: the bid forwarded by the broker) |
-| 9 | Listing price |
-| 10 | Time remaining (fraction) |
-| 11 | Private value: buyer's value estimate / seller's reservation price / broker's (less noisy) value estimate |
-| 12–13 | Relative price ratios, x10 scaled. Buyer: last bid/estimate−1, estimate/listing−1. Broker: offered bid/estimate−1, listing/estimate−1. Seller: bid·(1−commission)/reservation−1 (≥ 0 ⇔ acceptable net of the fee), listing/reservation−1 |
-| 14–77 | Optional standardized AE latent code (64 dimensions) |
-
-Index 11 contains the MLP-based private value estimate for the buyer when W2 is enabled. The corresponding relative-price features are derived from this estimate.
-
-The W4 autoencoder receives the 260-dimensional W1-preprocessed property vector. Its standardized 64-dimensional latent representation is appended to the original 14-dimensional observation of each agent, producing a total observation dimension of 78.
-
-The autoencoder compresses the original property representation but augments, rather than replaces, the negotiation state.
-
-**Buyer actions:** 0 = pass, 1 = bid 65% of listing, 2 = 75%, 3 = 85%.
-**Broker actions:** 0 = withhold the bid (the seller sees no bid), 1/2/3 = forward it and charge a 2% / 4% / 6% commission, paid by the seller out of its proceeds.
-**Seller actions:** 0 = hold, 1 = accept, 2 = concede (listing moves halfway to the bid), 3 = withdraw.
-
-**Rewards** (units of 1M USD). On a deal: buyer = true value − price − compliance
-remediation cost; seller = price·(1 − commission) − reservation; broker =
-price·commission. Every round without a deal costs the buyer and seller 0.02 and
-the broker 0.002; reaching the deadline costs everybody 0.05; withdrawing costs
-the undiscounted cost of waiting out the deadline. The broker's trade-off: a higher
-commission raises its income per deal but lowers the seller's net, so the seller
-rejects more bids; withholding low bids delays the deal but can push the buyer to
-bid higher (a potential strategic interaction to be investigated, not proof of collusion).
-
-**Compliance (W6):** c = (feature[3] + 1) / 2. If c < 0.7 the buyer pays
-`rate · (0.7 − c) · true_value` as remediation; rate = 0.3 with the original synthetic MVP
-and `pool_remediation_rate` = 1.0 with the Ames pool (including its generated rows).
-The compliance threshold is a simulated remediation rule, not a regulatory authorization requirement.
-
-## Status
-
-- [x] Turn-based multi-agent market environment
-- [x] Independent DQN buyer, seller and broker policies
-- [x] Experience replay and target networks
-- [x] W1 preprocessing and heuristic baselines
-- [x] Fixed dataset partitions and real Ames property pool
-- [x] W2 MLP-based property valuation
-- [x] W4 autoencoder-based latent representations
-- [x] W5 WGAN-GP synthetic property generation
-- [x] Multi-seed training with seeds 42, 43 and 44
-- [x] Held-out greedy evaluation and policy diagnostics
-- [x] Initial MLP, autoencoder and synthetic-data ablations
-- [x] Initial W6 compliance and remediation model
-- [x] Property pool and environment validation before merge (14/14 tests)
-- [ ] Post-merge integration validation
-- [x] Combined MLP, autoencoder and GAN experiments
-      (two-agent and three-agent configurations, seeds 42, 43 and 44)
-- [x] Extended heuristic suite and analysis modules contributed
-- [ ] Verify merged heuristic and evaluation compatibility
-- [ ] Extended adaptive baseline evaluation
-- [ ] Representation and generative quality analysis
-- [ ] Medical constraint validation and interpretability
-- [x] Incoming ablation, failure, game-theoretic and robustness analysis artifacts
-- [ ] Validate and consolidate emergent behavior and game-theoretic analysis
-- [ ] Robustness, scalability and generalization experiments
-- [ ] Final report and reproducibility package
-- [ ] Video demonstration
-
-
-
-## Preliminary Experimental Results
-
-The following pre-merge Ames experiments evaluate greedy policies over 500 held-out episodes per training seed, using seeds 42, 43 and 44.
-
-| Configuration | Agents | Deal rate | Buyer reward | Seller reward | Broker reward | Mean rounds |
-|---|---:|---:|---:|---:|---:|---:|
-| Heuristic baseline | 2 | 65.4% | -0.126 | -0.119 | — | 7.6 |
-| MLP + AE + DQN | 2 | 85.0% | -0.039 | -0.078 | — | 5.2 |
-| MLP + GAN + DQN | 2 | 93.2% | -0.010 | -0.043 | — | 4.1 |
-| Heuristic baseline | 3 | 52.0% | -0.193 | -0.191 | -0.032 | 10.1 |
-| MLP + AE + DQN | 3 | 72.5% | -0.106 | -0.159 | -0.012 | 7.7 |
-| MLP + GAN + DQN | 3 | 88.8% | -0.031 | -0.084 | +0.007 | 4.8 |
-| MLP + AE + GAN + DQN | 2 | 78.1% | -0.070 | -0.103 | — | 6.2 |
-| MLP + AE + GAN + DQN | 3 | 78.5% | -0.092 | -0.121 | -0.004 | 6.8 |
-| Ames without MLP + DQN | 2 | 96.5% | +0.011 | -0.018 | — | 3.1 |
-| Ames without MLP + DQN | 3 | 93.7% | -0.003 | -0.064 | +0.013 | 3.8 |
-
-The evaluated DQN policies achieve higher agreement rates and shorter negotiations than the current fixed-rule heuristic baselines.
-
-Synthetic-data augmentation produces favorable results on held-out real properties. However, these preliminary comparisons do not establish the isolated causal contribution of each workshop component.
-
-The autoencoder configuration exhibits greater variability across training seeds in the three-agent setting. This behavior motivates further analysis of representation complexity, policy stability and inter-agent adaptation.
-
-All rewards are cumulative undiscounted episode rewards, expressed in normalized units. Negative rewards may reflect negotiation costs, unsuccessful transactions or unfavorable transaction surplus.
-
-
-### Combined Workshop Integration
-
-The combined MLP, autoencoder and WGAN-GP configuration was trained for 2,000 episodes using three independent agent-training seeds (42, 43 and 44) in both two-agent and three-agent settings.
-
-Held-out evaluation yielded mean deal completion rates of 78.1% without the broker and 78.5% with the broker.
-
-Although the combined configuration outperformed the standard heuristic baselines, it did not outperform the MLP and GAN configuration without latent augmentation. This suggests that increasing representation dimensionality does not necessarily improve negotiation policies under the current training budget.
-
-The combined three-agent configuration exhibited lower between-seed variability than the configurations using the autoencoder or GAN individually. Further analysis is required to determine the contributions of representation complexity, synthetic-to-real distribution differences and training duration.
-
-
-### W2 Price Estimation Ablation
-
-The price estimation ablation was completed for both two-agent and three-agent configurations using training seeds 42, 43 and 44.
-
-The configuration without the learned MLP achieved mean held-out deal rates of 96.5% and 93.7%, respectively.
-
-In this ablation, the learned price predictor is replaced by a noisy estimate derived from the true property value. Therefore, the experiment compares learned valuation against noisy oracle valuation rather than the complete removal of valuation information.
-
-Further prediction-error analysis is required to establish whether differences in valuation accuracy explain the observed negotiation performance.
-
-The main experimental matrix now includes all twelve planned configurations, with three training seeds and 2,000 training episodes per configuration and seed.
-
-
-### Consolidated Experimental Analysis
-
-The `src/experimental_analysis.py` module consolidates the twelve experimental configurations using evaluation summaries and episode-level training logs.
-
-The analysis includes architecture comparisons, seed-level statistics, paired ablation differences, learning dynamics and agent policy diagnostics. All tables and figures are generated automatically from the original experimental results.
-
-```bash
-python -m src.experimental_analysis
-```
-
-Outputs are stored in `results/analysis/` and `results/figures/`.
-
-All planned evaluation configurations and policy diagnostics have been completed. Ablation differences are reported descriptively across three training seeds.
-
-
-### Representation and Generative Model Analysis
-
-The `src/representation_analysis.py` module evaluates the trained MLP, autoencoder and Ames WGAN-GP without modifying existing checkpoints or property pool data.
-
-```bash
-python -m src.representation_analysis
-```
-
-The analysis includes price prediction errors, noisy oracle comparisons, autoencoder reconstruction metrics, latent-space PCA, synthetic distribution fidelity and categorical feature consistency.
-
-On the held-out test set, the MLP achieved an MAE of $15,693.59, a MAPE of 8.81% and an R² of 0.8444. The noisy oracle exhibited lower valuation errors under the simulated conditions.
-
-Synthetic properties exhibited distribution differences, reduced latent diversity and fractional binary features. These findings provide evidence of representation limitations that may contribute to the observed performance degradation in the combined architecture.
-
-Outputs are stored in `results/analysis/representation/` and `results/figures/`.
-
-
-### Medical Compliance and Interpretability (W6)
-
-The `src/medical_analysis.py` module evaluates simulated compliance, remediation costs, transaction margins, regulatory threshold sensitivity and gradient-based model interpretability.
-
-```bash
-python -m src.medical_analysis
-```
-
-The analysis reproduces the held-out negotiation results and evaluates counterfactual compliance thresholds between 0.5 and 0.9.
-
-Higher compliance thresholds increase remediation costs and the proportion of transactions with negative buyer margins.
-
-Compliance is modeled as a soft economic constraint. The medical attributes are simulated proxies rather than validated clinical or regulatory measurements.
-
-Outputs are stored in `results/analysis/medical/` and `results/figures/`.
-
-
-### Extended Multi-Agent Interaction Analysis
-
-The `src/interaction_analysis.py` module evaluates cross-seed policy generalization, role substitution and computational performance.
-
-```bash
-python -m src.interaction_analysis
-```
-
-Cross-play experiments showed limited performance degradation when agents trained with different random seeds interacted.
-
-Role substitution experiments identified the learned seller as a major contributor to negotiation performance. In the MLP three-agent configuration, a heuristic buyer, RL seller and heuristic broker achieved a 99.33% deal completion rate and a positive mean joint reward of 0.0663.
-
-These findings demonstrate that hybrid heuristic and learned policies can outperform fully learned configurations under the evaluated simulation conditions.
-
-Outputs are stored in `results/analysis/interaction/` and `results/figures/`.
+- Main 36-run experimental matrix, saved checkpoints and policy diagnostics: complete.
+- Consolidated, representation, medical and interaction analyses: executed.
+- Environment tests: 14/14 passed in the development environment.
+- Reproduction from a fresh installation and reconstructed pool: pending independent verification.
+- Final report, demonstration video and `v1.0-final` release: pending final submission.
