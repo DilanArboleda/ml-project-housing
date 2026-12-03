@@ -1,0 +1,793 @@
+architecture,group,seed,role,condition,action,frequency,decisions
+Uniform,no_broker,42,buyer,all,pass,0.393,2498
+Uniform,no_broker,42,buyer,all,bid_65,0.333,2498
+Uniform,no_broker,42,buyer,all,bid_75,0.237,2498
+Uniform,no_broker,42,buyer,all,bid_85,0.036,2498
+Uniform,no_broker,42,seller,no_bid,hold,0.276,982
+Uniform,no_broker,42,seller,no_bid,accept,0.405,982
+Uniform,no_broker,42,seller,no_bid,concede,0.318,982
+Uniform,no_broker,42,seller,no_bid,withdraw,0.001,982
+Uniform,no_broker,42,seller,acceptable,hold,0.34,427
+Uniform,no_broker,42,seller,acceptable,accept,0.66,427
+Uniform,no_broker,42,seller,acceptable,concede,0.0,427
+Uniform,no_broker,42,seller,acceptable,withdraw,0.0,427
+Uniform,no_broker,42,seller,unacceptable,hold,0.79,1089
+Uniform,no_broker,42,seller,unacceptable,accept,0.155,1089
+Uniform,no_broker,42,seller,unacceptable,concede,0.051,1089
+Uniform,no_broker,42,seller,unacceptable,withdraw,0.004,1089
+Uniform,no_broker,43,buyer,all,pass,0.239,2073
+Uniform,no_broker,43,buyer,all,bid_65,0.336,2073
+Uniform,no_broker,43,buyer,all,bid_75,0.328,2073
+Uniform,no_broker,43,buyer,all,bid_85,0.097,2073
+Uniform,no_broker,43,seller,no_bid,hold,0.365,496
+Uniform,no_broker,43,seller,no_bid,accept,0.466,496
+Uniform,no_broker,43,seller,no_bid,concede,0.165,496
+Uniform,no_broker,43,seller,no_bid,withdraw,0.004,496
+Uniform,no_broker,43,seller,acceptable,hold,0.453,590
+Uniform,no_broker,43,seller,acceptable,accept,0.547,590
+Uniform,no_broker,43,seller,acceptable,concede,0.0,590
+Uniform,no_broker,43,seller,acceptable,withdraw,0.0,590
+Uniform,no_broker,43,seller,unacceptable,hold,0.849,987
+Uniform,no_broker,43,seller,unacceptable,accept,0.147,987
+Uniform,no_broker,43,seller,unacceptable,concede,0.0,987
+Uniform,no_broker,43,seller,unacceptable,withdraw,0.004,987
+Uniform,no_broker,44,buyer,all,pass,0.373,2600
+Uniform,no_broker,44,buyer,all,bid_65,0.362,2600
+Uniform,no_broker,44,buyer,all,bid_75,0.194,2600
+Uniform,no_broker,44,buyer,all,bid_85,0.072,2600
+Uniform,no_broker,44,seller,no_bid,hold,0.316,969
+Uniform,no_broker,44,seller,no_bid,accept,0.413,969
+Uniform,no_broker,44,seller,no_bid,concede,0.27,969
+Uniform,no_broker,44,seller,no_bid,withdraw,0.001,969
+Uniform,no_broker,44,seller,acceptable,hold,0.327,495
+Uniform,no_broker,44,seller,acceptable,accept,0.673,495
+Uniform,no_broker,44,seller,acceptable,concede,0.0,495
+Uniform,no_broker,44,seller,acceptable,withdraw,0.0,495
+Uniform,no_broker,44,seller,unacceptable,hold,0.824,1136
+Uniform,no_broker,44,seller,unacceptable,accept,0.1,1136
+Uniform,no_broker,44,seller,unacceptable,concede,0.072,1136
+Uniform,no_broker,44,seller,unacceptable,withdraw,0.004,1136
+Uniform,broker,42,buyer,all,pass,0.402,3122
+Uniform,broker,42,buyer,all,bid_65,0.348,3122
+Uniform,broker,42,buyer,all,bid_75,0.176,3122
+Uniform,broker,42,buyer,all,bid_85,0.075,3122
+Uniform,broker,42,seller,no_bid,hold,0.175,1501
+Uniform,broker,42,seller,no_bid,accept,0.439,1501
+Uniform,broker,42,seller,no_bid,concede,0.384,1501
+Uniform,broker,42,seller,no_bid,withdraw,0.003,1501
+Uniform,broker,42,seller,acceptable,hold,0.23,309
+Uniform,broker,42,seller,acceptable,accept,0.77,309
+Uniform,broker,42,seller,acceptable,concede,0.0,309
+Uniform,broker,42,seller,acceptable,withdraw,0.0,309
+Uniform,broker,42,seller,unacceptable,hold,0.822,1312
+Uniform,broker,42,seller,unacceptable,accept,0.133,1312
+Uniform,broker,42,seller,unacceptable,concede,0.042,1312
+Uniform,broker,42,seller,unacceptable,withdraw,0.002,1312
+Uniform,broker,42,broker,65%L,withhold,0.098,1085
+Uniform,broker,42,broker,65%L,fee_2,0.233,1085
+Uniform,broker,42,broker,65%L,fee_4,0.33,1085
+Uniform,broker,42,broker,65%L,fee_6,0.339,1085
+Uniform,broker,42,broker,75%L,withhold,0.102,549
+Uniform,broker,42,broker,75%L,fee_2,0.107,549
+Uniform,broker,42,broker,75%L,fee_4,0.399,549
+Uniform,broker,42,broker,75%L,fee_6,0.392,549
+Uniform,broker,42,broker,85%L,withhold,0.361,233
+Uniform,broker,42,broker,85%L,fee_2,0.009,233
+Uniform,broker,42,broker,85%L,fee_4,0.159,233
+Uniform,broker,42,broker,85%L,fee_6,0.472,233
+Uniform,broker,43,buyer,all,pass,0.275,3234
+Uniform,broker,43,buyer,all,bid_65,0.547,3234
+Uniform,broker,43,buyer,all,bid_75,0.132,3234
+Uniform,broker,43,buyer,all,bid_85,0.046,3234
+Uniform,broker,43,seller,no_bid,hold,0.431,1570
+Uniform,broker,43,seller,no_bid,accept,0.413,1570
+Uniform,broker,43,seller,no_bid,concede,0.152,1570
+Uniform,broker,43,seller,no_bid,withdraw,0.004,1570
+Uniform,broker,43,seller,acceptable,hold,0.272,268
+Uniform,broker,43,seller,acceptable,accept,0.728,268
+Uniform,broker,43,seller,acceptable,concede,0.0,268
+Uniform,broker,43,seller,acceptable,withdraw,0.0,268
+Uniform,broker,43,seller,unacceptable,hold,0.798,1396
+Uniform,broker,43,seller,unacceptable,accept,0.145,1396
+Uniform,broker,43,seller,unacceptable,concede,0.052,1396
+Uniform,broker,43,seller,unacceptable,withdraw,0.005,1396
+Uniform,broker,43,broker,65%L,withhold,0.322,1769
+Uniform,broker,43,broker,65%L,fee_2,0.111,1769
+Uniform,broker,43,broker,65%L,fee_4,0.239,1769
+Uniform,broker,43,broker,65%L,fee_6,0.328,1769
+Uniform,broker,43,broker,75%L,withhold,0.185,427
+Uniform,broker,43,broker,75%L,fee_2,0.04,427
+Uniform,broker,43,broker,75%L,fee_4,0.234,427
+Uniform,broker,43,broker,75%L,fee_6,0.541,427
+Uniform,broker,43,broker,85%L,withhold,0.22,150
+Uniform,broker,43,broker,85%L,fee_2,0.093,150
+Uniform,broker,43,broker,85%L,fee_4,0.233,150
+Uniform,broker,43,broker,85%L,fee_6,0.453,150
+Uniform,broker,44,buyer,all,pass,0.386,2382
+Uniform,broker,44,buyer,all,bid_65,0.17,2382
+Uniform,broker,44,buyer,all,bid_75,0.338,2382
+Uniform,broker,44,buyer,all,bid_85,0.106,2382
+Uniform,broker,44,seller,no_bid,hold,0.318,1178
+Uniform,broker,44,seller,no_bid,accept,0.393,1178
+Uniform,broker,44,seller,no_bid,concede,0.286,1178
+Uniform,broker,44,seller,no_bid,withdraw,0.003,1178
+Uniform,broker,44,seller,acceptable,hold,0.418,416
+Uniform,broker,44,seller,acceptable,accept,0.582,416
+Uniform,broker,44,seller,acceptable,concede,0.0,416
+Uniform,broker,44,seller,acceptable,withdraw,0.0,416
+Uniform,broker,44,seller,unacceptable,hold,0.514,788
+Uniform,broker,44,seller,unacceptable,accept,0.265,788
+Uniform,broker,44,seller,unacceptable,concede,0.218,788
+Uniform,broker,44,seller,unacceptable,withdraw,0.003,788
+Uniform,broker,44,broker,65%L,withhold,0.207,405
+Uniform,broker,44,broker,65%L,fee_2,0.294,405
+Uniform,broker,44,broker,65%L,fee_4,0.188,405
+Uniform,broker,44,broker,65%L,fee_6,0.311,405
+Uniform,broker,44,broker,75%L,withhold,0.144,804
+Uniform,broker,44,broker,75%L,fee_2,0.118,804
+Uniform,broker,44,broker,75%L,fee_4,0.203,804
+Uniform,broker,44,broker,75%L,fee_6,0.535,804
+Uniform,broker,44,broker,85%L,withhold,0.229,253
+Uniform,broker,44,broker,85%L,fee_2,0.19,253
+Uniform,broker,44,broker,85%L,fee_4,0.257,253
+Uniform,broker,44,broker,85%L,fee_6,0.324,253
+MLP,no_broker,42,buyer,all,pass,0.413,2588
+MLP,no_broker,42,buyer,all,bid_65,0.381,2588
+MLP,no_broker,42,buyer,all,bid_75,0.116,2588
+MLP,no_broker,42,buyer,all,bid_85,0.09,2588
+MLP,no_broker,42,seller,no_bid,hold,0.269,1069
+MLP,no_broker,42,seller,no_bid,accept,0.431,1069
+MLP,no_broker,42,seller,no_bid,concede,0.299,1069
+MLP,no_broker,42,seller,no_bid,withdraw,0.0,1069
+MLP,no_broker,42,seller,acceptable,hold,0.335,511
+MLP,no_broker,42,seller,acceptable,accept,0.665,511
+MLP,no_broker,42,seller,acceptable,concede,0.0,511
+MLP,no_broker,42,seller,acceptable,withdraw,0.0,511
+MLP,no_broker,42,seller,unacceptable,hold,0.883,1008
+MLP,no_broker,42,seller,unacceptable,accept,0.1,1008
+MLP,no_broker,42,seller,unacceptable,concede,0.016,1008
+MLP,no_broker,42,seller,unacceptable,withdraw,0.001,1008
+MLP,no_broker,43,buyer,all,pass,0.454,1346
+MLP,no_broker,43,buyer,all,bid_65,0.225,1346
+MLP,no_broker,43,buyer,all,bid_75,0.215,1346
+MLP,no_broker,43,buyer,all,bid_85,0.105,1346
+MLP,no_broker,43,seller,no_bid,hold,0.118,611
+MLP,no_broker,43,seller,no_bid,accept,0.65,611
+MLP,no_broker,43,seller,no_bid,concede,0.231,611
+MLP,no_broker,43,seller,no_bid,withdraw,0.002,611
+MLP,no_broker,43,seller,acceptable,hold,0.121,348
+MLP,no_broker,43,seller,acceptable,accept,0.879,348
+MLP,no_broker,43,seller,acceptable,concede,0.0,348
+MLP,no_broker,43,seller,acceptable,withdraw,0.0,348
+MLP,no_broker,43,seller,unacceptable,hold,0.535,387
+MLP,no_broker,43,seller,unacceptable,accept,0.452,387
+MLP,no_broker,43,seller,unacceptable,concede,0.01,387
+MLP,no_broker,43,seller,unacceptable,withdraw,0.003,387
+MLP,no_broker,44,buyer,all,pass,0.545,1826
+MLP,no_broker,44,buyer,all,bid_65,0.163,1826
+MLP,no_broker,44,buyer,all,bid_75,0.2,1826
+MLP,no_broker,44,buyer,all,bid_85,0.091,1826
+MLP,no_broker,44,seller,no_bid,hold,0.362,996
+MLP,no_broker,44,seller,no_bid,accept,0.412,996
+MLP,no_broker,44,seller,no_bid,concede,0.219,996
+MLP,no_broker,44,seller,no_bid,withdraw,0.007,996
+MLP,no_broker,44,seller,acceptable,hold,0.228,430
+MLP,no_broker,44,seller,acceptable,accept,0.772,430
+MLP,no_broker,44,seller,acceptable,concede,0.0,430
+MLP,no_broker,44,seller,acceptable,withdraw,0.0,430
+MLP,no_broker,44,seller,unacceptable,hold,0.625,400
+MLP,no_broker,44,seller,unacceptable,accept,0.338,400
+MLP,no_broker,44,seller,unacceptable,concede,0.038,400
+MLP,no_broker,44,seller,unacceptable,withdraw,0.0,400
+MLP,broker,42,buyer,all,pass,0.306,3075
+MLP,broker,42,buyer,all,bid_65,0.381,3075
+MLP,broker,42,buyer,all,bid_75,0.156,3075
+MLP,broker,42,buyer,all,bid_85,0.156,3075
+MLP,broker,42,seller,no_bid,hold,0.143,2117
+MLP,broker,42,seller,no_bid,accept,0.597,2117
+MLP,broker,42,seller,no_bid,concede,0.261,2117
+MLP,broker,42,seller,no_bid,withdraw,0.0,2117
+MLP,broker,42,seller,acceptable,hold,0.024,207
+MLP,broker,42,seller,acceptable,accept,0.976,207
+MLP,broker,42,seller,acceptable,concede,0.0,207
+MLP,broker,42,seller,acceptable,withdraw,0.0,207
+MLP,broker,42,seller,unacceptable,hold,0.655,751
+MLP,broker,42,seller,unacceptable,accept,0.322,751
+MLP,broker,42,seller,unacceptable,concede,0.017,751
+MLP,broker,42,seller,unacceptable,withdraw,0.005,751
+MLP,broker,42,broker,65%L,withhold,0.519,1173
+MLP,broker,42,broker,65%L,fee_2,0.152,1173
+MLP,broker,42,broker,65%L,fee_4,0.19,1173
+MLP,broker,42,broker,65%L,fee_6,0.139,1173
+MLP,broker,42,broker,75%L,withhold,0.471,480
+MLP,broker,42,broker,75%L,fee_2,0.054,480
+MLP,broker,42,broker,75%L,fee_4,0.192,480
+MLP,broker,42,broker,75%L,fee_6,0.283,480
+MLP,broker,42,broker,85%L,withhold,0.709,481
+MLP,broker,42,broker,85%L,fee_2,0.042,481
+MLP,broker,42,broker,85%L,fee_4,0.044,481
+MLP,broker,42,broker,85%L,fee_6,0.206,481
+MLP,broker,43,buyer,all,pass,0.281,1959
+MLP,broker,43,buyer,all,bid_65,0.235,1959
+MLP,broker,43,buyer,all,bid_75,0.315,1959
+MLP,broker,43,buyer,all,bid_85,0.168,1959
+MLP,broker,43,seller,no_bid,hold,0.198,1129
+MLP,broker,43,seller,no_bid,accept,0.49,1129
+MLP,broker,43,seller,no_bid,concede,0.312,1129
+MLP,broker,43,seller,no_bid,withdraw,0.0,1129
+MLP,broker,43,seller,acceptable,hold,0.089,259
+MLP,broker,43,seller,acceptable,accept,0.911,259
+MLP,broker,43,seller,acceptable,concede,0.0,259
+MLP,broker,43,seller,acceptable,withdraw,0.0,259
+MLP,broker,43,seller,unacceptable,hold,0.452,571
+MLP,broker,43,seller,unacceptable,accept,0.385,571
+MLP,broker,43,seller,unacceptable,concede,0.163,571
+MLP,broker,43,seller,unacceptable,withdraw,0.0,571
+MLP,broker,43,broker,65%L,withhold,0.287,460
+MLP,broker,43,broker,65%L,fee_2,0.085,460
+MLP,broker,43,broker,65%L,fee_4,0.135,460
+MLP,broker,43,broker,65%L,fee_6,0.493,460
+MLP,broker,43,broker,75%L,withhold,0.469,618
+MLP,broker,43,broker,75%L,fee_2,0.052,618
+MLP,broker,43,broker,75%L,fee_4,0.084,618
+MLP,broker,43,broker,75%L,fee_6,0.395,618
+MLP,broker,43,broker,85%L,withhold,0.473,330
+MLP,broker,43,broker,85%L,fee_2,0.055,330
+MLP,broker,43,broker,85%L,fee_4,0.091,330
+MLP,broker,43,broker,85%L,fee_6,0.382,330
+MLP,broker,44,buyer,all,pass,0.352,2270
+MLP,broker,44,buyer,all,bid_65,0.283,2270
+MLP,broker,44,buyer,all,bid_75,0.294,2270
+MLP,broker,44,buyer,all,bid_85,0.072,2270
+MLP,broker,44,seller,no_bid,hold,0.392,1135
+MLP,broker,44,seller,no_bid,accept,0.334,1135
+MLP,broker,44,seller,no_bid,concede,0.274,1135
+MLP,broker,44,seller,no_bid,withdraw,0.0,1135
+MLP,broker,44,seller,acceptable,hold,0.336,330
+MLP,broker,44,seller,acceptable,accept,0.664,330
+MLP,broker,44,seller,acceptable,concede,0.0,330
+MLP,broker,44,seller,acceptable,withdraw,0.0,330
+MLP,broker,44,seller,unacceptable,hold,0.614,805
+MLP,broker,44,seller,unacceptable,accept,0.301,805
+MLP,broker,44,seller,unacceptable,concede,0.086,805
+MLP,broker,44,seller,unacceptable,withdraw,0.0,805
+MLP,broker,44,broker,65%L,withhold,0.254,642
+MLP,broker,44,broker,65%L,fee_2,0.123,642
+MLP,broker,44,broker,65%L,fee_4,0.251,642
+MLP,broker,44,broker,65%L,fee_6,0.372,642
+MLP,broker,44,broker,75%L,withhold,0.172,667
+MLP,broker,44,broker,75%L,fee_2,0.031,667
+MLP,broker,44,broker,75%L,fee_4,0.075,667
+MLP,broker,44,broker,75%L,fee_6,0.721,667
+MLP,broker,44,broker,85%L,withhold,0.362,163
+MLP,broker,44,broker,85%L,fee_2,0.123,163
+MLP,broker,44,broker,85%L,fee_4,0.11,163
+MLP,broker,44,broker,85%L,fee_6,0.405,163
+Noisy oracle,no_broker,42,buyer,all,pass,0.462,1615
+Noisy oracle,no_broker,42,buyer,all,bid_65,0.163,1615
+Noisy oracle,no_broker,42,buyer,all,bid_75,0.278,1615
+Noisy oracle,no_broker,42,buyer,all,bid_85,0.097,1615
+Noisy oracle,no_broker,42,seller,no_bid,hold,0.173,746
+Noisy oracle,no_broker,42,seller,no_bid,accept,0.512,746
+Noisy oracle,no_broker,42,seller,no_bid,concede,0.315,746
+Noisy oracle,no_broker,42,seller,no_bid,withdraw,0.0,746
+Noisy oracle,no_broker,42,seller,acceptable,hold,0.12,366
+Noisy oracle,no_broker,42,seller,acceptable,accept,0.88,366
+Noisy oracle,no_broker,42,seller,acceptable,concede,0.0,366
+Noisy oracle,no_broker,42,seller,acceptable,withdraw,0.0,366
+Noisy oracle,no_broker,42,seller,unacceptable,hold,0.636,503
+Noisy oracle,no_broker,42,seller,unacceptable,accept,0.312,503
+Noisy oracle,no_broker,42,seller,unacceptable,concede,0.048,503
+Noisy oracle,no_broker,42,seller,unacceptable,withdraw,0.004,503
+Noisy oracle,no_broker,43,buyer,all,pass,0.432,1707
+Noisy oracle,no_broker,43,buyer,all,bid_65,0.266,1707
+Noisy oracle,no_broker,43,buyer,all,bid_75,0.204,1707
+Noisy oracle,no_broker,43,buyer,all,bid_85,0.097,1707
+Noisy oracle,no_broker,43,seller,no_bid,hold,0.362,738
+Noisy oracle,no_broker,43,seller,no_bid,accept,0.366,738
+Noisy oracle,no_broker,43,seller,no_bid,concede,0.272,738
+Noisy oracle,no_broker,43,seller,no_bid,withdraw,0.0,738
+Noisy oracle,no_broker,43,seller,acceptable,hold,0.148,365
+Noisy oracle,no_broker,43,seller,acceptable,accept,0.852,365
+Noisy oracle,no_broker,43,seller,acceptable,concede,0.0,365
+Noisy oracle,no_broker,43,seller,acceptable,withdraw,0.0,365
+Noisy oracle,no_broker,43,seller,unacceptable,hold,0.647,604
+Noisy oracle,no_broker,43,seller,unacceptable,accept,0.283,604
+Noisy oracle,no_broker,43,seller,unacceptable,concede,0.07,604
+Noisy oracle,no_broker,43,seller,unacceptable,withdraw,0.0,604
+Noisy oracle,no_broker,44,buyer,all,pass,0.166,1287
+Noisy oracle,no_broker,44,buyer,all,bid_65,0.477,1287
+Noisy oracle,no_broker,44,buyer,all,bid_75,0.252,1287
+Noisy oracle,no_broker,44,buyer,all,bid_85,0.105,1287
+Noisy oracle,no_broker,44,seller,no_bid,hold,0.495,214
+Noisy oracle,no_broker,44,seller,no_bid,accept,0.421,214
+Noisy oracle,no_broker,44,seller,no_bid,concede,0.079,214
+Noisy oracle,no_broker,44,seller,no_bid,withdraw,0.005,214
+Noisy oracle,no_broker,44,seller,acceptable,hold,0.329,413
+Noisy oracle,no_broker,44,seller,acceptable,accept,0.671,413
+Noisy oracle,no_broker,44,seller,acceptable,concede,0.0,413
+Noisy oracle,no_broker,44,seller,acceptable,withdraw,0.0,413
+Noisy oracle,no_broker,44,seller,unacceptable,hold,0.656,660
+Noisy oracle,no_broker,44,seller,unacceptable,accept,0.318,660
+Noisy oracle,no_broker,44,seller,unacceptable,concede,0.02,660
+Noisy oracle,no_broker,44,seller,unacceptable,withdraw,0.006,660
+Noisy oracle,broker,42,buyer,all,pass,0.282,1626
+Noisy oracle,broker,42,buyer,all,bid_65,0.375,1626
+Noisy oracle,broker,42,buyer,all,bid_75,0.271,1626
+Noisy oracle,broker,42,buyer,all,bid_85,0.073,1626
+Noisy oracle,broker,42,seller,no_bid,hold,0.461,713
+Noisy oracle,broker,42,seller,no_bid,accept,0.238,713
+Noisy oracle,broker,42,seller,no_bid,concede,0.297,713
+Noisy oracle,broker,42,seller,no_bid,withdraw,0.003,713
+Noisy oracle,broker,42,seller,acceptable,hold,0.325,265
+Noisy oracle,broker,42,seller,acceptable,accept,0.664,265
+Noisy oracle,broker,42,seller,acceptable,concede,0.011,265
+Noisy oracle,broker,42,seller,acceptable,withdraw,0.0,265
+Noisy oracle,broker,42,seller,unacceptable,hold,0.534,648
+Noisy oracle,broker,42,seller,unacceptable,accept,0.461,648
+Noisy oracle,broker,42,seller,unacceptable,concede,0.005,648
+Noisy oracle,broker,42,seller,unacceptable,withdraw,0.0,648
+Noisy oracle,broker,42,broker,65%L,withhold,0.174,610
+Noisy oracle,broker,42,broker,65%L,fee_2,0.298,610
+Noisy oracle,broker,42,broker,65%L,fee_4,0.285,610
+Noisy oracle,broker,42,broker,65%L,fee_6,0.243,610
+Noisy oracle,broker,42,broker,75%L,withhold,0.248,440
+Noisy oracle,broker,42,broker,75%L,fee_2,0.073,440
+Noisy oracle,broker,42,broker,75%L,fee_4,0.17,440
+Noisy oracle,broker,42,broker,75%L,fee_6,0.509,440
+Noisy oracle,broker,42,broker,85%L,withhold,0.339,118
+Noisy oracle,broker,42,broker,85%L,fee_2,0.093,118
+Noisy oracle,broker,42,broker,85%L,fee_4,0.11,118
+Noisy oracle,broker,42,broker,85%L,fee_6,0.458,118
+Noisy oracle,broker,43,buyer,all,pass,0.246,2207
+Noisy oracle,broker,43,buyer,all,bid_65,0.319,2207
+Noisy oracle,broker,43,buyer,all,bid_75,0.267,2207
+Noisy oracle,broker,43,buyer,all,bid_85,0.168,2207
+Noisy oracle,broker,43,seller,no_bid,hold,0.46,1142
+Noisy oracle,broker,43,seller,no_bid,accept,0.38,1142
+Noisy oracle,broker,43,seller,no_bid,concede,0.158,1142
+Noisy oracle,broker,43,seller,no_bid,withdraw,0.003,1142
+Noisy oracle,broker,43,seller,acceptable,hold,0.101,277
+Noisy oracle,broker,43,seller,acceptable,accept,0.899,277
+Noisy oracle,broker,43,seller,acceptable,concede,0.0,277
+Noisy oracle,broker,43,seller,acceptable,withdraw,0.0,277
+Noisy oracle,broker,43,seller,unacceptable,hold,0.72,788
+Noisy oracle,broker,43,seller,unacceptable,accept,0.269,788
+Noisy oracle,broker,43,seller,unacceptable,concede,0.009,788
+Noisy oracle,broker,43,seller,unacceptable,withdraw,0.003,788
+Noisy oracle,broker,43,broker,65%L,withhold,0.328,704
+Noisy oracle,broker,43,broker,65%L,fee_2,0.107,704
+Noisy oracle,broker,43,broker,65%L,fee_4,0.185,704
+Noisy oracle,broker,43,broker,65%L,fee_6,0.381,704
+Noisy oracle,broker,43,broker,75%L,withhold,0.353,590
+Noisy oracle,broker,43,broker,75%L,fee_2,0.053,590
+Noisy oracle,broker,43,broker,75%L,fee_4,0.256,590
+Noisy oracle,broker,43,broker,75%L,fee_6,0.339,590
+Noisy oracle,broker,43,broker,85%L,withhold,0.434,371
+Noisy oracle,broker,43,broker,85%L,fee_2,0.046,371
+Noisy oracle,broker,43,broker,85%L,fee_4,0.21,371
+Noisy oracle,broker,43,broker,85%L,fee_6,0.31,371
+Noisy oracle,broker,44,buyer,all,pass,0.307,1920
+Noisy oracle,broker,44,buyer,all,bid_65,0.31,1920
+Noisy oracle,broker,44,buyer,all,bid_75,0.262,1920
+Noisy oracle,broker,44,buyer,all,bid_85,0.12,1920
+Noisy oracle,broker,44,seller,no_bid,hold,0.19,1075
+Noisy oracle,broker,44,seller,no_bid,accept,0.564,1075
+Noisy oracle,broker,44,seller,no_bid,concede,0.246,1075
+Noisy oracle,broker,44,seller,no_bid,withdraw,0.001,1075
+Noisy oracle,broker,44,seller,acceptable,hold,0.347,323
+Noisy oracle,broker,44,seller,acceptable,accept,0.653,323
+Noisy oracle,broker,44,seller,acceptable,concede,0.0,323
+Noisy oracle,broker,44,seller,acceptable,withdraw,0.0,323
+Noisy oracle,broker,44,seller,unacceptable,hold,0.49,522
+Noisy oracle,broker,44,seller,unacceptable,accept,0.494,522
+Noisy oracle,broker,44,seller,unacceptable,concede,0.004,522
+Noisy oracle,broker,44,seller,unacceptable,withdraw,0.011,522
+Noisy oracle,broker,44,broker,65%L,withhold,0.211,596
+Noisy oracle,broker,44,broker,65%L,fee_2,0.221,596
+Noisy oracle,broker,44,broker,65%L,fee_4,0.346,596
+Noisy oracle,broker,44,broker,65%L,fee_6,0.221,596
+Noisy oracle,broker,44,broker,75%L,withhold,0.493,503
+Noisy oracle,broker,44,broker,75%L,fee_2,0.044,503
+Noisy oracle,broker,44,broker,75%L,fee_4,0.221,503
+Noisy oracle,broker,44,broker,75%L,fee_6,0.243,503
+Noisy oracle,broker,44,broker,85%L,withhold,0.481,231
+Noisy oracle,broker,44,broker,85%L,fee_2,0.078,231
+Noisy oracle,broker,44,broker,85%L,fee_4,0.195,231
+Noisy oracle,broker,44,broker,85%L,fee_6,0.247,231
+MLP + AE,no_broker,42,buyer,all,pass,0.435,2427
+MLP + AE,no_broker,42,buyer,all,bid_65,0.33,2427
+MLP + AE,no_broker,42,buyer,all,bid_75,0.137,2427
+MLP + AE,no_broker,42,buyer,all,bid_85,0.098,2427
+MLP + AE,no_broker,42,seller,no_bid,hold,0.3,1055
+MLP + AE,no_broker,42,seller,no_bid,accept,0.589,1055
+MLP + AE,no_broker,42,seller,no_bid,concede,0.112,1055
+MLP + AE,no_broker,42,seller,no_bid,withdraw,0.0,1055
+MLP + AE,no_broker,42,seller,acceptable,hold,0.449,510
+MLP + AE,no_broker,42,seller,acceptable,accept,0.547,510
+MLP + AE,no_broker,42,seller,acceptable,concede,0.004,510
+MLP + AE,no_broker,42,seller,acceptable,withdraw,0.0,510
+MLP + AE,no_broker,42,seller,unacceptable,hold,0.773,862
+MLP + AE,no_broker,42,seller,unacceptable,accept,0.179,862
+MLP + AE,no_broker,42,seller,unacceptable,concede,0.049,862
+MLP + AE,no_broker,42,seller,unacceptable,withdraw,0.0,862
+MLP + AE,no_broker,43,buyer,all,pass,0.288,2591
+MLP + AE,no_broker,43,buyer,all,bid_65,0.437,2591
+MLP + AE,no_broker,43,buyer,all,bid_75,0.175,2591
+MLP + AE,no_broker,43,buyer,all,bid_85,0.1,2591
+MLP + AE,no_broker,43,seller,no_bid,hold,0.172,746
+MLP + AE,no_broker,43,seller,no_bid,accept,0.728,746
+MLP + AE,no_broker,43,seller,no_bid,concede,0.099,746
+MLP + AE,no_broker,43,seller,no_bid,withdraw,0.001,746
+MLP + AE,no_broker,43,seller,acceptable,hold,0.674,760
+MLP + AE,no_broker,43,seller,acceptable,accept,0.318,760
+MLP + AE,no_broker,43,seller,acceptable,concede,0.008,760
+MLP + AE,no_broker,43,seller,acceptable,withdraw,0.0,760
+MLP + AE,no_broker,43,seller,unacceptable,hold,0.774,1085
+MLP + AE,no_broker,43,seller,unacceptable,accept,0.179,1085
+MLP + AE,no_broker,43,seller,unacceptable,concede,0.041,1085
+MLP + AE,no_broker,43,seller,unacceptable,withdraw,0.006,1085
+MLP + AE,no_broker,44,buyer,all,pass,0.54,2758
+MLP + AE,no_broker,44,buyer,all,bid_65,0.292,2758
+MLP + AE,no_broker,44,buyer,all,bid_75,0.111,2758
+MLP + AE,no_broker,44,buyer,all,bid_85,0.058,2758
+MLP + AE,no_broker,44,seller,no_bid,hold,0.26,1489
+MLP + AE,no_broker,44,seller,no_bid,accept,0.682,1489
+MLP + AE,no_broker,44,seller,no_bid,concede,0.058,1489
+MLP + AE,no_broker,44,seller,no_bid,withdraw,0.0,1489
+MLP + AE,no_broker,44,seller,acceptable,hold,0.469,439
+MLP + AE,no_broker,44,seller,acceptable,accept,0.526,439
+MLP + AE,no_broker,44,seller,acceptable,concede,0.005,439
+MLP + AE,no_broker,44,seller,acceptable,withdraw,0.0,439
+MLP + AE,no_broker,44,seller,unacceptable,hold,0.614,830
+MLP + AE,no_broker,44,seller,unacceptable,accept,0.211,830
+MLP + AE,no_broker,44,seller,unacceptable,concede,0.173,830
+MLP + AE,no_broker,44,seller,unacceptable,withdraw,0.001,830
+MLP + AE,broker,42,buyer,all,pass,0.416,2959
+MLP + AE,broker,42,buyer,all,bid_65,0.265,2959
+MLP + AE,broker,42,buyer,all,bid_75,0.16,2959
+MLP + AE,broker,42,buyer,all,bid_85,0.16,2959
+MLP + AE,broker,42,seller,no_bid,hold,0.349,1854
+MLP + AE,broker,42,seller,no_bid,accept,0.501,1854
+MLP + AE,broker,42,seller,no_bid,concede,0.15,1854
+MLP + AE,broker,42,seller,no_bid,withdraw,0.0,1854
+MLP + AE,broker,42,seller,acceptable,hold,0.232,285
+MLP + AE,broker,42,seller,acceptable,accept,0.768,285
+MLP + AE,broker,42,seller,acceptable,concede,0.0,285
+MLP + AE,broker,42,seller,acceptable,withdraw,0.0,285
+MLP + AE,broker,42,seller,unacceptable,hold,0.763,820
+MLP + AE,broker,42,seller,unacceptable,accept,0.229,820
+MLP + AE,broker,42,seller,unacceptable,concede,0.0,820
+MLP + AE,broker,42,seller,unacceptable,withdraw,0.007,820
+MLP + AE,broker,42,broker,65%L,withhold,0.126,784
+MLP + AE,broker,42,broker,65%L,fee_2,0.316,784
+MLP + AE,broker,42,broker,65%L,fee_4,0.283,784
+MLP + AE,broker,42,broker,65%L,fee_6,0.274,784
+MLP + AE,broker,42,broker,75%L,withhold,0.467,473
+MLP + AE,broker,42,broker,75%L,fee_2,0.057,473
+MLP + AE,broker,42,broker,75%L,fee_4,0.144,473
+MLP + AE,broker,42,broker,75%L,fee_6,0.332,473
+MLP + AE,broker,42,broker,85%L,withhold,0.644,472
+MLP + AE,broker,42,broker,85%L,fee_2,0.066,472
+MLP + AE,broker,42,broker,85%L,fee_4,0.112,472
+MLP + AE,broker,42,broker,85%L,fee_6,0.178,472
+MLP + AE,broker,43,buyer,all,pass,0.336,3332
+MLP + AE,broker,43,buyer,all,bid_65,0.312,3332
+MLP + AE,broker,43,buyer,all,bid_75,0.271,3332
+MLP + AE,broker,43,buyer,all,bid_85,0.08,3332
+MLP + AE,broker,43,seller,no_bid,hold,0.142,1869
+MLP + AE,broker,43,seller,no_bid,accept,0.377,1869
+MLP + AE,broker,43,seller,no_bid,concede,0.479,1869
+MLP + AE,broker,43,seller,no_bid,withdraw,0.002,1869
+MLP + AE,broker,43,seller,acceptable,hold,0.126,183
+MLP + AE,broker,43,seller,acceptable,accept,0.869,183
+MLP + AE,broker,43,seller,acceptable,concede,0.005,183
+MLP + AE,broker,43,seller,acceptable,withdraw,0.0,183
+MLP + AE,broker,43,seller,unacceptable,hold,0.749,1280
+MLP + AE,broker,43,seller,unacceptable,accept,0.189,1280
+MLP + AE,broker,43,seller,unacceptable,concede,0.059,1280
+MLP + AE,broker,43,seller,unacceptable,withdraw,0.002,1280
+MLP + AE,broker,43,broker,65%L,withhold,0.203,1040
+MLP + AE,broker,43,broker,65%L,fee_2,0.21,1040
+MLP + AE,broker,43,broker,65%L,fee_4,0.208,1040
+MLP + AE,broker,43,broker,65%L,fee_6,0.38,1040
+MLP + AE,broker,43,broker,75%L,withhold,0.444,904
+MLP + AE,broker,43,broker,75%L,fee_2,0.105,904
+MLP + AE,broker,43,broker,75%L,fee_4,0.223,904
+MLP + AE,broker,43,broker,75%L,fee_6,0.228,904
+MLP + AE,broker,43,broker,85%L,withhold,0.511,268
+MLP + AE,broker,43,broker,85%L,fee_2,0.112,268
+MLP + AE,broker,43,broker,85%L,fee_4,0.179,268
+MLP + AE,broker,43,broker,85%L,fee_6,0.198,268
+MLP + AE,broker,44,buyer,all,pass,0.692,5322
+MLP + AE,broker,44,buyer,all,bid_65,0.218,5322
+MLP + AE,broker,44,buyer,all,bid_75,0.077,5322
+MLP + AE,broker,44,buyer,all,bid_85,0.013,5322
+MLP + AE,broker,44,seller,no_bid,hold,0.415,4192
+MLP + AE,broker,44,seller,no_bid,accept,0.406,4192
+MLP + AE,broker,44,seller,no_bid,concede,0.179,4192
+MLP + AE,broker,44,seller,no_bid,withdraw,0.0,4192
+MLP + AE,broker,44,seller,acceptable,hold,0.237,135
+MLP + AE,broker,44,seller,acceptable,accept,0.763,135
+MLP + AE,broker,44,seller,acceptable,concede,0.0,135
+MLP + AE,broker,44,seller,acceptable,withdraw,0.0,135
+MLP + AE,broker,44,seller,unacceptable,hold,0.684,995
+MLP + AE,broker,44,seller,unacceptable,accept,0.177,995
+MLP + AE,broker,44,seller,unacceptable,concede,0.129,995
+MLP + AE,broker,44,seller,unacceptable,withdraw,0.01,995
+MLP + AE,broker,44,broker,65%L,withhold,0.313,1158
+MLP + AE,broker,44,broker,65%L,fee_2,0.084,1158
+MLP + AE,broker,44,broker,65%L,fee_4,0.168,1158
+MLP + AE,broker,44,broker,65%L,fee_6,0.436,1158
+MLP + AE,broker,44,broker,75%L,withhold,0.26,412
+MLP + AE,broker,44,broker,75%L,fee_2,0.182,412
+MLP + AE,broker,44,broker,75%L,fee_4,0.102,412
+MLP + AE,broker,44,broker,75%L,fee_6,0.456,412
+MLP + AE,broker,44,broker,85%L,withhold,0.574,68
+MLP + AE,broker,44,broker,85%L,fee_2,0.118,68
+MLP + AE,broker,44,broker,85%L,fee_4,0.118,68
+MLP + AE,broker,44,broker,85%L,fee_6,0.191,68
+MLP + GAN,no_broker,42,buyer,all,pass,0.295,2662
+MLP + GAN,no_broker,42,buyer,all,bid_65,0.524,2662
+MLP + GAN,no_broker,42,buyer,all,bid_75,0.116,2662
+MLP + GAN,no_broker,42,buyer,all,bid_85,0.065,2662
+MLP + GAN,no_broker,42,seller,no_bid,hold,0.338,786
+MLP + GAN,no_broker,42,seller,no_bid,accept,0.52,786
+MLP + GAN,no_broker,42,seller,no_bid,concede,0.141,786
+MLP + GAN,no_broker,42,seller,no_bid,withdraw,0.0,786
+MLP + GAN,no_broker,42,seller,acceptable,hold,0.456,539
+MLP + GAN,no_broker,42,seller,acceptable,accept,0.544,539
+MLP + GAN,no_broker,42,seller,acceptable,concede,0.0,539
+MLP + GAN,no_broker,42,seller,acceptable,withdraw,0.0,539
+MLP + GAN,no_broker,42,seller,unacceptable,hold,0.867,1337
+MLP + GAN,no_broker,42,seller,unacceptable,accept,0.122,1337
+MLP + GAN,no_broker,42,seller,unacceptable,concede,0.01,1337
+MLP + GAN,no_broker,42,seller,unacceptable,withdraw,0.001,1337
+MLP + GAN,no_broker,43,buyer,all,pass,0.301,2178
+MLP + GAN,no_broker,43,buyer,all,bid_65,0.484,2178
+MLP + GAN,no_broker,43,buyer,all,bid_75,0.145,2178
+MLP + GAN,no_broker,43,buyer,all,bid_85,0.069,2178
+MLP + GAN,no_broker,43,seller,no_bid,hold,0.358,656
+MLP + GAN,no_broker,43,seller,no_bid,accept,0.3,656
+MLP + GAN,no_broker,43,seller,no_bid,concede,0.337,656
+MLP + GAN,no_broker,43,seller,no_bid,withdraw,0.005,656
+MLP + GAN,no_broker,43,seller,acceptable,hold,0.397,443
+MLP + GAN,no_broker,43,seller,acceptable,accept,0.603,443
+MLP + GAN,no_broker,43,seller,acceptable,concede,0.0,443
+MLP + GAN,no_broker,43,seller,acceptable,withdraw,0.0,443
+MLP + GAN,no_broker,43,seller,unacceptable,hold,0.784,1079
+MLP + GAN,no_broker,43,seller,unacceptable,accept,0.171,1079
+MLP + GAN,no_broker,43,seller,unacceptable,concede,0.045,1079
+MLP + GAN,no_broker,43,seller,unacceptable,withdraw,0.0,1079
+MLP + GAN,no_broker,44,buyer,all,pass,0.377,1288
+MLP + GAN,no_broker,44,buyer,all,bid_65,0.264,1288
+MLP + GAN,no_broker,44,buyer,all,bid_75,0.273,1288
+MLP + GAN,no_broker,44,buyer,all,bid_85,0.086,1288
+MLP + GAN,no_broker,44,seller,no_bid,hold,0.313,486
+MLP + GAN,no_broker,44,seller,no_bid,accept,0.492,486
+MLP + GAN,no_broker,44,seller,no_bid,concede,0.195,486
+MLP + GAN,no_broker,44,seller,no_bid,withdraw,0.0,486
+MLP + GAN,no_broker,44,seller,acceptable,hold,0.013,299
+MLP + GAN,no_broker,44,seller,acceptable,accept,0.987,299
+MLP + GAN,no_broker,44,seller,acceptable,concede,0.0,299
+MLP + GAN,no_broker,44,seller,acceptable,withdraw,0.0,299
+MLP + GAN,no_broker,44,seller,unacceptable,hold,0.602,503
+MLP + GAN,no_broker,44,seller,unacceptable,accept,0.39,503
+MLP + GAN,no_broker,44,seller,unacceptable,concede,0.008,503
+MLP + GAN,no_broker,44,seller,unacceptable,withdraw,0.0,503
+MLP + GAN,broker,42,buyer,all,pass,0.664,2719
+MLP + GAN,broker,42,buyer,all,bid_65,0.237,2719
+MLP + GAN,broker,42,buyer,all,bid_75,0.045,2719
+MLP + GAN,broker,42,buyer,all,bid_85,0.054,2719
+MLP + GAN,broker,42,seller,no_bid,hold,0.074,1901
+MLP + GAN,broker,42,seller,no_bid,accept,0.604,1901
+MLP + GAN,broker,42,seller,no_bid,concede,0.322,1901
+MLP + GAN,broker,42,seller,no_bid,withdraw,0.0,1901
+MLP + GAN,broker,42,seller,acceptable,hold,0.038,159
+MLP + GAN,broker,42,seller,acceptable,accept,0.962,159
+MLP + GAN,broker,42,seller,acceptable,concede,0.0,159
+MLP + GAN,broker,42,seller,acceptable,withdraw,0.0,159
+MLP + GAN,broker,42,seller,unacceptable,hold,0.531,659
+MLP + GAN,broker,42,seller,unacceptable,accept,0.41,659
+MLP + GAN,broker,42,seller,unacceptable,concede,0.052,659
+MLP + GAN,broker,42,seller,unacceptable,withdraw,0.008,659
+MLP + GAN,broker,42,broker,65%L,withhold,0.06,645
+MLP + GAN,broker,42,broker,65%L,fee_2,0.206,645
+MLP + GAN,broker,42,broker,65%L,fee_4,0.099,645
+MLP + GAN,broker,42,broker,65%L,fee_6,0.634,645
+MLP + GAN,broker,42,broker,75%L,withhold,0.074,121
+MLP + GAN,broker,42,broker,75%L,fee_2,0.124,121
+MLP + GAN,broker,42,broker,75%L,fee_4,0.091,121
+MLP + GAN,broker,42,broker,75%L,fee_6,0.711,121
+MLP + GAN,broker,42,broker,85%L,withhold,0.324,148
+MLP + GAN,broker,42,broker,85%L,fee_2,0.061,148
+MLP + GAN,broker,42,broker,85%L,fee_4,0.061,148
+MLP + GAN,broker,42,broker,85%L,fee_6,0.554,148
+MLP + GAN,broker,43,buyer,all,pass,0.246,2187
+MLP + GAN,broker,43,buyer,all,bid_65,0.448,2187
+MLP + GAN,broker,43,buyer,all,bid_75,0.18,2187
+MLP + GAN,broker,43,buyer,all,bid_85,0.127,2187
+MLP + GAN,broker,43,seller,no_bid,hold,0.375,1166
+MLP + GAN,broker,43,seller,no_bid,accept,0.572,1166
+MLP + GAN,broker,43,seller,no_bid,concede,0.053,1166
+MLP + GAN,broker,43,seller,no_bid,withdraw,0.0,1166
+MLP + GAN,broker,43,seller,acceptable,hold,0.191,262
+MLP + GAN,broker,43,seller,acceptable,accept,0.809,262
+MLP + GAN,broker,43,seller,acceptable,concede,0.0,262
+MLP + GAN,broker,43,seller,acceptable,withdraw,0.0,262
+MLP + GAN,broker,43,seller,unacceptable,hold,0.663,759
+MLP + GAN,broker,43,seller,unacceptable,accept,0.315,759
+MLP + GAN,broker,43,seller,unacceptable,concede,0.022,759
+MLP + GAN,broker,43,seller,unacceptable,withdraw,0.0,759
+MLP + GAN,broker,43,broker,65%L,withhold,0.349,979
+MLP + GAN,broker,43,broker,65%L,fee_2,0.152,979
+MLP + GAN,broker,43,broker,65%L,fee_4,0.157,979
+MLP + GAN,broker,43,broker,65%L,fee_6,0.341,979
+MLP + GAN,broker,43,broker,75%L,withhold,0.308,393
+MLP + GAN,broker,43,broker,75%L,fee_2,0.127,393
+MLP + GAN,broker,43,broker,75%L,fee_4,0.232,393
+MLP + GAN,broker,43,broker,75%L,fee_6,0.333,393
+MLP + GAN,broker,43,broker,85%L,withhold,0.596,277
+MLP + GAN,broker,43,broker,85%L,fee_2,0.076,277
+MLP + GAN,broker,43,broker,85%L,fee_4,0.126,277
+MLP + GAN,broker,43,broker,85%L,fee_6,0.202,277
+MLP + GAN,broker,44,buyer,all,pass,0.222,2368
+MLP + GAN,broker,44,buyer,all,bid_65,0.23,2368
+MLP + GAN,broker,44,buyer,all,bid_75,0.41,2368
+MLP + GAN,broker,44,buyer,all,bid_85,0.138,2368
+MLP + GAN,broker,44,seller,no_bid,hold,0.591,893
+MLP + GAN,broker,44,seller,no_bid,accept,0.158,893
+MLP + GAN,broker,44,seller,no_bid,concede,0.251,893
+MLP + GAN,broker,44,seller,no_bid,withdraw,0.0,893
+MLP + GAN,broker,44,seller,acceptable,hold,0.445,528
+MLP + GAN,broker,44,seller,acceptable,accept,0.555,528
+MLP + GAN,broker,44,seller,acceptable,concede,0.0,528
+MLP + GAN,broker,44,seller,acceptable,withdraw,0.0,528
+MLP + GAN,broker,44,seller,unacceptable,hold,0.777,947
+MLP + GAN,broker,44,seller,unacceptable,accept,0.174,947
+MLP + GAN,broker,44,seller,unacceptable,concede,0.049,947
+MLP + GAN,broker,44,seller,unacceptable,withdraw,0.0,947
+MLP + GAN,broker,44,broker,65%L,withhold,0.118,544
+MLP + GAN,broker,44,broker,65%L,fee_2,0.366,544
+MLP + GAN,broker,44,broker,65%L,fee_4,0.233,544
+MLP + GAN,broker,44,broker,65%L,fee_6,0.283,544
+MLP + GAN,broker,44,broker,75%L,withhold,0.23,972
+MLP + GAN,broker,44,broker,75%L,fee_2,0.245,972
+MLP + GAN,broker,44,broker,75%L,fee_4,0.193,972
+MLP + GAN,broker,44,broker,75%L,fee_6,0.331,972
+MLP + GAN,broker,44,broker,85%L,withhold,0.245,327
+MLP + GAN,broker,44,broker,85%L,fee_2,0.174,327
+MLP + GAN,broker,44,broker,85%L,fee_4,0.229,327
+MLP + GAN,broker,44,broker,85%L,fee_6,0.352,327
+MLP + AE + GAN,no_broker,42,buyer,all,pass,0.455,2669
+MLP + AE + GAN,no_broker,42,buyer,all,bid_65,0.278,2669
+MLP + AE + GAN,no_broker,42,buyer,all,bid_75,0.199,2669
+MLP + AE + GAN,no_broker,42,buyer,all,bid_85,0.067,2669
+MLP + AE + GAN,no_broker,42,seller,no_bid,hold,0.212,1215
+MLP + AE + GAN,no_broker,42,seller,no_bid,accept,0.665,1215
+MLP + AE + GAN,no_broker,42,seller,no_bid,concede,0.123,1215
+MLP + AE + GAN,no_broker,42,seller,no_bid,withdraw,0.0,1215
+MLP + AE + GAN,no_broker,42,seller,acceptable,hold,0.097,309
+MLP + AE + GAN,no_broker,42,seller,acceptable,accept,0.883,309
+MLP + AE + GAN,no_broker,42,seller,acceptable,concede,0.019,309
+MLP + AE + GAN,no_broker,42,seller,acceptable,withdraw,0.0,309
+MLP + AE + GAN,no_broker,42,seller,unacceptable,hold,0.81,1145
+MLP + AE + GAN,no_broker,42,seller,unacceptable,accept,0.113,1145
+MLP + AE + GAN,no_broker,42,seller,unacceptable,concede,0.078,1145
+MLP + AE + GAN,no_broker,42,seller,unacceptable,withdraw,0.0,1145
+MLP + AE + GAN,no_broker,43,buyer,all,pass,0.532,2917
+MLP + AE + GAN,no_broker,43,buyer,all,bid_65,0.246,2917
+MLP + AE + GAN,no_broker,43,buyer,all,bid_75,0.177,2917
+MLP + AE + GAN,no_broker,43,buyer,all,bid_85,0.045,2917
+MLP + AE + GAN,no_broker,43,seller,no_bid,hold,0.307,1552
+MLP + AE + GAN,no_broker,43,seller,no_bid,accept,0.62,1552
+MLP + AE + GAN,no_broker,43,seller,no_bid,concede,0.072,1552
+MLP + AE + GAN,no_broker,43,seller,no_bid,withdraw,0.0,1552
+MLP + AE + GAN,no_broker,43,seller,acceptable,hold,0.502,478
+MLP + AE + GAN,no_broker,43,seller,acceptable,accept,0.485,478
+MLP + AE + GAN,no_broker,43,seller,acceptable,concede,0.013,478
+MLP + AE + GAN,no_broker,43,seller,acceptable,withdraw,0.0,478
+MLP + AE + GAN,no_broker,43,seller,unacceptable,hold,0.717,887
+MLP + AE + GAN,no_broker,43,seller,unacceptable,accept,0.193,887
+MLP + AE + GAN,no_broker,43,seller,unacceptable,concede,0.087,887
+MLP + AE + GAN,no_broker,43,seller,unacceptable,withdraw,0.003,887
+MLP + AE + GAN,no_broker,44,buyer,all,pass,0.375,3729
+MLP + AE + GAN,no_broker,44,buyer,all,bid_65,0.395,3729
+MLP + AE + GAN,no_broker,44,buyer,all,bid_75,0.185,3729
+MLP + AE + GAN,no_broker,44,buyer,all,bid_85,0.045,3729
+MLP + AE + GAN,no_broker,44,seller,no_bid,hold,0.427,1399
+MLP + AE + GAN,no_broker,44,seller,no_bid,accept,0.448,1399
+MLP + AE + GAN,no_broker,44,seller,no_bid,concede,0.124,1399
+MLP + AE + GAN,no_broker,44,seller,no_bid,withdraw,0.0,1399
+MLP + AE + GAN,no_broker,44,seller,acceptable,hold,0.713,767
+MLP + AE + GAN,no_broker,44,seller,acceptable,accept,0.282,767
+MLP + AE + GAN,no_broker,44,seller,acceptable,concede,0.005,767
+MLP + AE + GAN,no_broker,44,seller,acceptable,withdraw,0.0,767
+MLP + AE + GAN,no_broker,44,seller,unacceptable,hold,0.857,1563
+MLP + AE + GAN,no_broker,44,seller,unacceptable,accept,0.097,1563
+MLP + AE + GAN,no_broker,44,seller,unacceptable,concede,0.045,1563
+MLP + AE + GAN,no_broker,44,seller,unacceptable,withdraw,0.002,1563
+MLP + AE + GAN,broker,42,buyer,all,pass,0.287,3209
+MLP + AE + GAN,broker,42,buyer,all,bid_65,0.437,3209
+MLP + AE + GAN,broker,42,buyer,all,bid_75,0.144,3209
+MLP + AE + GAN,broker,42,buyer,all,bid_85,0.132,3209
+MLP + AE + GAN,broker,42,seller,no_bid,hold,0.271,1533
+MLP + AE + GAN,broker,42,seller,no_bid,accept,0.45,1533
+MLP + AE + GAN,broker,42,seller,no_bid,concede,0.279,1533
+MLP + AE + GAN,broker,42,seller,no_bid,withdraw,0.0,1533
+MLP + AE + GAN,broker,42,seller,acceptable,hold,0.292,319
+MLP + AE + GAN,broker,42,seller,acceptable,accept,0.68,319
+MLP + AE + GAN,broker,42,seller,acceptable,concede,0.028,319
+MLP + AE + GAN,broker,42,seller,acceptable,withdraw,0.0,319
+MLP + AE + GAN,broker,42,seller,unacceptable,hold,0.833,1357
+MLP + AE + GAN,broker,42,seller,unacceptable,accept,0.139,1357
+MLP + AE + GAN,broker,42,seller,unacceptable,concede,0.027,1357
+MLP + AE + GAN,broker,42,seller,unacceptable,withdraw,0.001,1357
+MLP + AE + GAN,broker,42,broker,65%L,withhold,0.17,1403
+MLP + AE + GAN,broker,42,broker,65%L,fee_2,0.386,1403
+MLP + AE + GAN,broker,42,broker,65%L,fee_4,0.113,1403
+MLP + AE + GAN,broker,42,broker,65%L,fee_6,0.331,1403
+MLP + AE + GAN,broker,42,broker,75%L,withhold,0.41,461
+MLP + AE + GAN,broker,42,broker,75%L,fee_2,0.121,461
+MLP + AE + GAN,broker,42,broker,75%L,fee_4,0.119,461
+MLP + AE + GAN,broker,42,broker,75%L,fee_6,0.349,461
+MLP + AE + GAN,broker,42,broker,85%L,withhold,0.435,423
+MLP + AE + GAN,broker,42,broker,85%L,fee_2,0.095,423
+MLP + AE + GAN,broker,42,broker,85%L,fee_4,0.189,423
+MLP + AE + GAN,broker,42,broker,85%L,fee_6,0.281,423
+MLP + AE + GAN,broker,43,buyer,all,pass,0.26,3657
+MLP + AE + GAN,broker,43,buyer,all,bid_65,0.307,3657
+MLP + AE + GAN,broker,43,buyer,all,bid_75,0.255,3657
+MLP + AE + GAN,broker,43,buyer,all,bid_85,0.178,3657
+MLP + AE + GAN,broker,43,seller,no_bid,hold,0.269,2411
+MLP + AE + GAN,broker,43,seller,no_bid,accept,0.45,2411
+MLP + AE + GAN,broker,43,seller,no_bid,concede,0.281,2411
+MLP + AE + GAN,broker,43,seller,no_bid,withdraw,0.0,2411
+MLP + AE + GAN,broker,43,seller,acceptable,hold,0.353,320
+MLP + AE + GAN,broker,43,seller,acceptable,accept,0.647,320
+MLP + AE + GAN,broker,43,seller,acceptable,concede,0.0,320
+MLP + AE + GAN,broker,43,seller,acceptable,withdraw,0.0,320
+MLP + AE + GAN,broker,43,seller,unacceptable,hold,0.788,926
+MLP + AE + GAN,broker,43,seller,unacceptable,accept,0.191,926
+MLP + AE + GAN,broker,43,seller,unacceptable,concede,0.021,926
+MLP + AE + GAN,broker,43,seller,unacceptable,withdraw,0.0,926
+MLP + AE + GAN,broker,43,broker,65%L,withhold,0.491,1122
+MLP + AE + GAN,broker,43,broker,65%L,fee_2,0.073,1122
+MLP + AE + GAN,broker,43,broker,65%L,fee_4,0.23,1122
+MLP + AE + GAN,broker,43,broker,65%L,fee_6,0.206,1122
+MLP + AE + GAN,broker,43,broker,75%L,withhold,0.579,931
+MLP + AE + GAN,broker,43,broker,75%L,fee_2,0.038,931
+MLP + AE + GAN,broker,43,broker,75%L,fee_4,0.115,931
+MLP + AE + GAN,broker,43,broker,75%L,fee_6,0.269,931
+MLP + AE + GAN,broker,43,broker,85%L,withhold,0.566,652
+MLP + AE + GAN,broker,43,broker,85%L,fee_2,0.014,652
+MLP + AE + GAN,broker,43,broker,85%L,fee_4,0.166,652
+MLP + AE + GAN,broker,43,broker,85%L,fee_6,0.255,652
+MLP + AE + GAN,broker,44,buyer,all,pass,0.283,3272
+MLP + AE + GAN,broker,44,buyer,all,bid_65,0.278,3272
+MLP + AE + GAN,broker,44,buyer,all,bid_75,0.242,3272
+MLP + AE + GAN,broker,44,buyer,all,bid_85,0.197,3272
+MLP + AE + GAN,broker,44,seller,no_bid,hold,0.274,1763
+MLP + AE + GAN,broker,44,seller,no_bid,accept,0.426,1763
+MLP + AE + GAN,broker,44,seller,no_bid,concede,0.3,1763
+MLP + AE + GAN,broker,44,seller,no_bid,withdraw,0.0,1763
+MLP + AE + GAN,broker,44,seller,acceptable,hold,0.359,382
+MLP + AE + GAN,broker,44,seller,acceptable,accept,0.602,382
+MLP + AE + GAN,broker,44,seller,acceptable,concede,0.039,382
+MLP + AE + GAN,broker,44,seller,acceptable,withdraw,0.0,382
+MLP + AE + GAN,broker,44,seller,unacceptable,hold,0.765,1127
+MLP + AE + GAN,broker,44,seller,unacceptable,accept,0.139,1127
+MLP + AE + GAN,broker,44,seller,unacceptable,concede,0.091,1127
+MLP + AE + GAN,broker,44,seller,unacceptable,withdraw,0.005,1127
+MLP + AE + GAN,broker,44,broker,65%L,withhold,0.241,909
+MLP + AE + GAN,broker,44,broker,65%L,fee_2,0.178,909
+MLP + AE + GAN,broker,44,broker,65%L,fee_4,0.253,909
+MLP + AE + GAN,broker,44,broker,65%L,fee_6,0.328,909
+MLP + AE + GAN,broker,44,broker,75%L,withhold,0.36,792
+MLP + AE + GAN,broker,44,broker,75%L,fee_2,0.12,792
+MLP + AE + GAN,broker,44,broker,75%L,fee_4,0.207,792
+MLP + AE + GAN,broker,44,broker,75%L,fee_6,0.313,792
+MLP + AE + GAN,broker,44,broker,85%L,withhold,0.516,644
+MLP + AE + GAN,broker,44,broker,85%L,fee_2,0.118,644
+MLP + AE + GAN,broker,44,broker,85%L,fee_4,0.123,644
+MLP + AE + GAN,broker,44,broker,85%L,fee_6,0.244,644

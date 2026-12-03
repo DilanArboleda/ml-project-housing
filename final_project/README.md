@@ -305,3 +305,18 @@ In this ablation, the learned price predictor is replaced by a noisy estimate de
 Further prediction-error analysis is required to establish whether differences in valuation accuracy explain the observed negotiation performance.
 
 The main experimental matrix now includes all twelve planned configurations, with three training seeds and 2,000 training episodes per configuration and seed.
+
+
+### Consolidated Experimental Analysis
+
+The `src/experimental_analysis.py` module consolidates the twelve experimental configurations using evaluation summaries and episode-level training logs.
+
+The analysis includes architecture comparisons, seed-level statistics, paired ablation differences, learning dynamics and agent policy diagnostics. All tables and figures are generated automatically from the original experimental results.
+
+```bash
+python -m src.experimental_analysis
+```
+
+Outputs are stored in `results/analysis/` and `results/figures/`.
+
+All planned evaluation configurations and policy diagnostics have been completed. Ablation differences are reported descriptively across three training seeds.
