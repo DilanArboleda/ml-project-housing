@@ -239,3 +239,18 @@ All supplementary artifacts are stored in `results/supplementary/`, independentl
 - Environment tests: 14/14 passed in the development environment.
 - Reproduction from a fresh installation and reconstructed pool: pending independent verification.
 - Final report, demonstration video and `v1.0-final` release: pending final submission.
+
+
+
+### Interactive Policy Demonstration
+
+The interactive demonstration visualizes negotiations using trained DQN checkpoints and held-out property scenarios.
+
+```bash
+python -m src.demo --broker
+python -m src.demo --broker --combined
+```
+
+The interface displays agent decisions, bids, commissions, transaction outcomes, simulated compliance and cumulative rewards.
+
+The demonstration uses frozen greedy policies and does not modify checkpoints, training data or experimental results.
