@@ -1,0 +1,30 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "groups": [
+    "no_broker",
+    "broker"
+  ],
+  "stages": [
+    0,
+    500,
+    1000,
+    1500,
+    2000
+  ],
+  "pool_sha256": "81a5eeac69a02c6c7e0778aa9cd89523d03d2878cb95cefd04c85716a034f0d7",
+  "temporal_episodes_per_profile": 100,
+  "final_episodes_per_profile": 500,
+  "temporal_scenario_seed": 3000000,
+  "final_scenario_seed": 1000000,
+  "limitations": [
+    "Buyer valuation channels 11\u201313 are masked; public listing prices and property features remain informative. Broker valuation is unchanged.",
+    "Temporal profiles share training runs and evaluation scenarios; results are descriptive, not independent samples.",
+    "Temporal cross-play reveals policy-stage interaction, not a causal test of co-adaptation against frozen-opponent training.",
+    "Checkpoint zero is a random untrained network evaluated greedily, not a random-action baseline.",
+    "Snapshots store policy weights, target weights and epsilon, not exact resumable training state."
+  ]
+}

@@ -211,6 +211,27 @@ All 14 environment tests passed in the development environment after integration
 
 The fixed heuristic comparison is not exhaustive; the learned/noisy-oracle comparison replaces rather than removes valuation information. The uniform and Ames domains differ in more than valuation. Synthetic rows do not guarantee valid physical or categorical properties. Training uses overlapping scenario seed ranges and only three policy seeds; results are descriptive. Joint rewards are not clinical utility. Independent DQN training and learning curves do not prove convergence to Nash equilibrium, and the simulator has no persistent market-wide state for demonstrating bubbles or crashes. Medical proxies, regulatory thresholds and cost rates require external validation before real deployment.
 
+### Supplementary Perception Ablation and Temporal Strategy Analysis
+
+The supplementary experiments isolate the contribution of private buyer valuation by masking the corresponding observation channels while preserving the original observation dimensionality, market dynamics and DQN architecture.
+
+Twelve additional training runs were conducted across two perception configurations, two agent configurations and three random seeds, resulting in 24,000 additional training episodes.
+
+```bash
+python -m src.strategy_training
+python -m src.strategy_evolution
+```
+
+Policy checkpoints were stored at episodes 0, 500, 1000, 1500 and 2000.
+
+The masked perception configuration achieved mean deal rates of 93.33% and 94.07% in the two-agent and three-agent settings, respectively.
+
+Temporal greedy evaluation revealed non-monotonic learning dynamics, including an initial deterioration in negotiation performance followed by substantial recovery. These results highlight the complexity of simultaneous multi-agent learning and the potential divergence between individual and collective objectives.
+
+All supplementary artifacts are stored in `results/supplementary/`, independently of the original experimental matrix.
+
+
+
 ## Project status
 
 - Main 36-run experimental matrix, saved checkpoints and policy diagnostics: complete.
