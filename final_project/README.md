@@ -354,3 +354,20 @@ Higher compliance thresholds increase remediation costs and the proportion of tr
 Compliance is modeled as a soft economic constraint. The medical attributes are simulated proxies rather than validated clinical or regulatory measurements.
 
 Outputs are stored in `results/analysis/medical/` and `results/figures/`.
+
+
+### Extended Multi-Agent Interaction Analysis
+
+The `src/interaction_analysis.py` module evaluates cross-seed policy generalization, role substitution and computational performance.
+
+```bash
+python -m src.interaction_analysis
+```
+
+Cross-play experiments showed limited performance degradation when agents trained with different random seeds interacted.
+
+Role substitution experiments identified the learned seller as a major contributor to negotiation performance. In the MLP three-agent configuration, a heuristic buyer, RL seller and heuristic broker achieved a 99.33% deal completion rate and a positive mean joint reward of 0.0663.
+
+These findings demonstrate that hybrid heuristic and learned policies can outperform fully learned configurations under the evaluated simulation conditions.
+
+Outputs are stored in `results/analysis/interaction/` and `results/figures/`.

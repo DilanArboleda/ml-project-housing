@@ -1,0 +1,21 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "episodes_per_profile": 100,
+  "scenario_seed": 2000000,
+  "role_order": [
+    "buyer",
+    "seller",
+    "broker (optional)"
+  ],
+  "evaluations": 136,
+  "total_episodes": 13600,
+  "limitations": [
+    "Cross-play profiles share trained agents and scenarios; profile means and standard deviations are descriptive, not independent statistical replicates.",
+    "Two versus three roles changes the game and is not a large-population scalability test.",
+    "Runtime is hardware-specific. Frozen policies do not establish temporal co-adaptation or Nash equilibrium."
+  ]
+}
